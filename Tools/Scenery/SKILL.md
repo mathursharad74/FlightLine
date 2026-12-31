@@ -113,6 +113,18 @@ Shared-storage implementation is in `Tools/Development`. `prepare_storage.py` ma
 
 Activation lesson: a launched Windows PowerShell5 process exited before the script report because its default policy was Restricted. UAC approval alone did not prove the script ran. Use the installed PowerShell7 host recorded in admin-shell.json under its existing RemoteSigned policy; do not weaken either execution policy. Read back actual SMB shares/account ACLs and exact port/address/interface firewall filters. Host shares were activated31December2026; gamePC was reported not ready. Keep host-loopback SMB tests distinct from a real second-PC test. Automatic backup runs below normal priority and defers when Flightline is already running; no gamePC VR performance qualification follows from that implementation.
 
+For a Git clone, use Clone-On-GamePC.cmd/Configure-Clone.cmd, not the old
+empty-folder Setup-GamePC seed path. Git may only be bundled inside Codex's Appx
+runtime; gamepc_tools locates it without global PATH/policy changes. Scenery core
+is a Git-pinned immutable RuntimeSeed on the existing read-only source share;
+bulk chunks use HTTP into a separate local DevRuntime with the established cache
+controller. Do not mount remote scenery into the render path. Dev-Build does a
+fresh initial editor/game cook; only reuse the cook when Content/Config/module
+rules/engine fingerprints and old core hashes match. It replaces owned payload
+files transactionally and preserves Saved/cache/settings. Dev-Play rejects stale
+source/builds; use its cache launcher, not an inner EXE. First actual target
+compile, scheduled backup and worn-VR performance remain separate acceptance.
+
 Only with user authorization, use `manage_lan.py start/status/verify/verify-installer/stop` and `lan_server.py` for read-only, allowlisted installer and pinned scenery routes. Bind the actual private IPv4, restrict peers to its real subnet, and support HEAD/ranges without exposing project directories. Never use a whole-project generic HTTP server. Keep endpoint proof separate from other-PC acceptance. The embedded Python runtime needs the tool directory inserted into sys.path. Server startup is manual; do not silently install a service or change sleep settings.
 
 LAN client HTTP requires explicit allow_lan_http plus literal RFC1918 IPv4; public/AWS origins remain HTTPS. Bypass proxies only for these local transfers, enforce same-origin redirects and keep all manifest/chunk/member hashes and the whole-install 5GB budget. Build a separate `InstallerRelease-LAN` using `build_installer.py --test --lan-proof Saved/LANServer/endpoint-verification.json`; retain the AWS installer and offline master. Require real installed startup/download and installer full HTTP hash proof. Unit tests cannot qualify another PC, physical joystick, or worn-headset frame pacing.

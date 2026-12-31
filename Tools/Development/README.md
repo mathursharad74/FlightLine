@@ -1,5 +1,69 @@
 # Move development to gamePC
 
+## Recommended: GitHub clone workflow
+
+For a GitHub checkout, use this workflow rather than the older empty-folder seed
+copy below. On gamePC open `\\192.168.1.5\FlightlineSource` in File Explorer and
+authenticate as the host account `Bose-Lenovo-Tst\Bose` with its Windows password
+(not a PIN). Run `Tools\Development\Clone-On-GamePC.cmd` from that share. It finds
+Git, including Git bundled with the current user's Codex runtime, and clones to
+`%USERPROFILE%\Documents\FlightlineDev`. An existing matching clean clone is
+fast-forwarded; local edits and unrelated folders are never overwritten.
+
+If you already cloned manually, run these inside that local clone after updating:
+
+```powershell
+git pull --ff-only
+.\Tools\Development\Configure-Clone.cmd --warm-start
+```
+
+Configuration verifies the shared asset/bootstrap receipt, copies only the small
+immutable scenery indexes/catalog to `DevRuntime`, warms the local Boston cache
+using hashed HTTP chunks, checks a source backup and project-file recovery, and
+registers the existing limited current-user backup task. It preserves source,
+local saves/calibration and existing runtime preferences. No game installer runs.
+Setup proof is written locally and to the authenticated backup share, so the host
+can distinguish actual target execution from host tests. Setup can take several
+minutes; progress is printed. Open the local FlightlineDev folder in Codex.
+
+Install **matching Unreal5.8.3** through Epic Games Launcher and **Visual
+Studio2022** with **Game development with C++**, the MSVC x64/x86 tools and a
+compatible Windows SDK if the report says they are missing. Storage setup can
+finish without them, but building cannot. Codex alone is not a C++ compiler or
+Unreal installation. See [Epic's Visual Studio setup guide](https://dev.epicgames.com/documentation/unreal-engine/setting-up-visual-studio-development-environment-for-cplusplus-projects-in-unreal-engine).
+Do not change the project's engine version to the latest installed engine during
+migration. Use `Configure-Clone.cmd --engine-root "D:\Epic\UE_5.8"` for a different
+install folder. Development storage includes the engine/intermediates separately
+from the5GB compact play-runtime budget.
+
+Once the tools are installed:
+
+```powershell
+.\Tools\Development\Dev-Build.cmd
+.\Tools\Development\Dev-Play.cmd
+```
+
+The first build compiles the editor/game and performs a fresh cook/stage. Later
+C++ edits rebuild and update the owned local runtime; changed assets, config,
+module build rules, engine fingerprint or damaged core files cause another cook.
+Use `Dev-Build.cmd --cook` to request a fresh cook explicitly. Do not keep the
+development game running while deploying. Updated payload files have rollback
+copies under Saved/DevelopmentRollback; personal Saved/scenery/cache/settings
+remain separate. A missing/mismatched build blocks Play rather than silently
+running old code. Use `Dev-Play.cmd --offline` for cached-only scenery and
+`Dev-Play.cmd --vr` only after Meta wired Link/OpenXR is configured on gamePC.
+Use `Backup-Now.cmd` manually as needed; automatic backup remains current-user
+and password-free. These commands never use NSIS to update the game.
+
+The helper's compile/cook logic is fixture-tested and the host bootstrap/chunk
+transfer was exercised. That does not prove a successful first gamePC compile,
+its real scheduled task, a headset session or acceptable VR frame times. Check
+Saved/DevelopmentStorage/clone-setup-proof.json, build logs under
+Saved/DevelopmentBuilds and the target's actual gameplay. The host receives a
+minimal successful build receipt on the private backup share.
+
+## Older alternative: initial source seed copy
+
 The storage host is `Bose-Lenovo-Tst`, currently `192.168.1.5`. Three dedicated encrypted SMB shares are active for the Windows identity `Bose-Lenovo-Tst\Bose` (Windows activation and readback completed31December2026; gamePC is not ready and remains untested):
 
 | Share | Purpose | Network access |

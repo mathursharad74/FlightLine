@@ -778,7 +778,7 @@
     "target": "gamePC",
     "storage_host": "192.168.1.5",
     "specification": "Specifications/GAMEPC-DEVELOPMENT.md",
-    "status": "HOST_READY_GAMEPC_NOT_READY",
+    "status": "CLONE_SETUP_IMPLEMENTED_AWAITING_GAMEPC_EXECUTION",
     "local_build_and_play": true,
     "installer_per_edit_required": false,
     "authenticated_backup_share_configured": true,
@@ -794,11 +794,19 @@
     "gamepc_scheduled_task_installed": false,
     "unchanged_snapshot_new_bytes": 0,
     "activation_report": "Saved/DevelopmentStorage/sharing-status.json",
-    "gamepc_readiness": "USER_REPORTED_NOT_READY",
+    "gamepc_readiness": "USER_READY_ONLY_CODEX_CONFIRMED",
     "smb_validation": "Saved/DevelopmentStorage/smb-validation.json",
     "smb_full_restore_verified_files": 3217,
     "source_share_write_denied": true,
-    "host_network_profile_unchanged": true
+    "host_network_profile_unchanged": true,
+    "clone_setup_specification": "Specifications/GAMEPC-CLONE-SETUP.md",
+    "clone_workflow_tests": {
+      "ran": 22,
+      "passed": 21,
+      "skipped": 1
+    },
+    "host_runtime_seed_proof": "Saved/DevelopmentStorage/CloneSetup/live-runtime-proof.json",
+    "target_build_tested": false
   },
   "source_control": {
     "provider": "GitHub",

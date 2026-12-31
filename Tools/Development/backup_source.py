@@ -7,7 +7,7 @@ STORAGE_ID = 'Flightline-Development-Backup-v1'
 FOLDERS = ('Source', 'Config', 'Content', 'FdmRuntime', 'Docs', 'Build', 'Tools')
 ART = ('Audio', 'CockpitReferences', 'CockpitTextures', 'DerivedGeometry', 'pbr', 'sky', 'SurfaceTextures')
 EXCLUDED = {'__pycache__', '.git', '.aws', '.codex', 'Saved', 'Intermediate', 'Binaries', 'DerivedDataCache', 'node_modules'}
-TOOL_EXCLUDED = {'AWSCLI', 'CityPython', 'NSIS', 'SkillPython'}
+TOOL_EXCLUDED = {'AWSCLI', 'CityPython', 'NSIS', 'SkillPython', 'GitHubCLI'}
 ROOT_SUFFIXES = {'.md', '.txt', '.ps1', '.cmd', '.bat', '.uproject', '.json'}
 
 def digest(path):
@@ -43,7 +43,7 @@ def safe_name(name):
 def selected_files(workspace):
     root = Path(workspace).resolve(); no_link(root)
     for p in sorted(root.iterdir()):
-        if p.is_file() and (p.suffix.lower() in ROOT_SUFFIXES or p.name == '.gitignore'):
+        if p.is_file() and (p.suffix.lower() in ROOT_SUFFIXES or p.name in {'.gitignore','.gitattributes'}):
             if p.name in {'dev-settings.json', 'authoring-manifest.json', '.flightline-workspace.json'}: continue
             no_link(p); yield p
     for folder in [*(root / x for x in FOLDERS), *(root / 'SourceAssets' / x for x in ART)]:
@@ -56,6 +56,11 @@ def selected_files(workspace):
                 if name.lower().endswith(('.pyc', '.log', '.tmp', '.pem', '.key', '.pfx', '.pdb')) or name in {'.env', 'credentials'}: continue
                 p = Path(parent) / name; no_link(p)
                 if p.is_file(): yield p
+    # Keep authored bake scripts in Git's source-only geographic folders too.
+    for p in (root/'SourceAssets').rglob('*'):
+        if len(p.relative_to(root/'SourceAssets').parts)>1 and p.relative_to(root/'SourceAssets').parts[0] in ART:continue
+        if p.is_file() and p.suffix.lower() in {'.py','.ps1','.cmd','.bat','.sh','.cpp','.h','.cs','.js','.ts'}:
+            no_link(p);yield p
 
 def inventory(workspace):
     root = Path(workspace).resolve(); records = {}; stamps = {}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "service_url": "http://192.168.1.5:8766/",
+  "manifest_sha256": "95d6060dd64c0f8cdc9f1809cd002e754372933da505f7ec2989ade24b5b1db1",
+  "seed_share": "\\\\192.168.1.5\\FlightlineSource\\RuntimeSeed\\95d6060dd64c0f8cdc9f1809cd002e754372933da505f7ec2989ade24b5b1db1",
+  "seed_receipt_sha256": "cd692b46ab79e67dee55d653e1decbf71916e670b7742786c425f7396f51a792",
+  "backup_store": "\\\\192.168.1.5\\FlightlineBackups",
+  "bulk_assets": "\\\\192.168.1.5\\FlightlineAssets"
+}

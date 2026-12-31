@@ -37,10 +37,11 @@ credential storage. Verify repository privacy and the remote branch commit after
 pushing. A local commit alone is not a completed upload. If sign-in is pending,
 finish the local preparation but report that the remote push is pending.
 
-On gamePC: clone the private repository to a local SSD directory, open that local
+On gamePC: clone the selected repository to a local SSD directory, open that local
 folder in Codex and follow GAMEPC-DEVELOPMENT.md. The one-time LAN seed setup
-expects a new empty folder, so do not point it at an existing clone. Configure the
-clone's backup separately or use the seed for initial dependency transfer. Detect
+expects a new empty folder, so do not point it at an existing clone. Use the new
+Tools/Development/Configure-Clone.cmd or Clone-On-GamePC.cmd for clone-aware
+scenery/backups and local Dev-Build/Dev-Play iteration. Detect
 the matching Unreal installation, verify external scenery/cache dependencies and
 test locally before claiming target readiness. Do not replace a working gamePC
 workspace with a fresh clone merely to update it; commit/push/pull reviewed changes
