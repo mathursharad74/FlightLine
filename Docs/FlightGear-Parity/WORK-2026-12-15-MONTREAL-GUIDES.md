@@ -1,0 +1,9 @@
+# Logan to Montreal flight guides
+
+User requests sky rectangles at10,000ft. Add offline depth-tested world-space rectangular gates on WGS84 shortest geodesic KBOS airport reference to CYUL reference. Centers3048m MSL, 2NM maximum separation,600m wide/240m high, bounded forward preview. Default visible; H toggles without replacing established controls. Native cube beams/unlit instanced material with restrained luminance; no collision, dynamic lights or animated shimmer. Retain controls, joystick, unlimited fuel, regional DEM.
+
+Reference coordinates: FAA KBOS42-21-46.6N/71-00-23W https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part3_ad_2.0_massachusetts.html ; ECCC aerodrome table CYUL45-28-14N/73-44-27W https://www.canada.ca/content/dam/eccc/documents/pdf/msc-manualscircularsbulletins/AIR_2-2022_ENG.pdf . Independently authored navigation aid; no chart imagery copied. Route is game guidance, not a published airway or approach. Last gate stays10,000ft above destination; no descent/landing path. Quebec is outside existing detailed scenery: gates reach real destination coordinates but do not imply a modeled Montreal airport/city.
+
+Acceptance: endpoints/inverse projection, exactaltitude, finite orientation, spacing and preview bound; current/nearest guide direction and toggling; native regression, cooked start/midpoint/arrival visual inspection, moving-flight performance and preserved settings. Full FlightGear parity stays open.
+
+Installed tested package;31native tests passed (one editor connectivity timeout warning), three cooked start/middle/end images visually inspected. Gate count112. Actual flight9882m/60s median21.32/max37.89ms, no>50ms frames. Unlimited fuel source/backend hashes identical and saved preferences restored byte-for-byte. Rollback WindowsBuild-VR-Previous-Montreal-20261215. VR physical review and full-route human flight not performed. Release identity and image hashes in release.json.

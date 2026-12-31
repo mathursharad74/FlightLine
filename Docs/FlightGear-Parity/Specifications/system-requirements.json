@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "classification": "TARGET",
+  "requirements": [
+    {
+      "id": "SYS-001",
+      "shall": "The Windows package shall start without the editor or system Python and shall display readiness, selected aircraft, start location and unavailable dependencies.",
+      "verification": "V-LIFE"
+    },
+    {
+      "id": "SYS-002",
+      "shall": "Local flying shall work with internet/LAN unavailable; optional services shall not block initialization, pause, reset or exit.",
+      "verification": "V-OFFLINE"
+    },
+    {
+      "id": "SYS-003",
+      "shall": "Every aircraft instance shall have one authoritative dynamics state; cameras, UI, scenery and replay shall not overwrite live flight pose.",
+      "verification": "V-STATE"
+    },
+    {
+      "id": "SYS-004",
+      "shall": "Starting a sortie shall finish PAUSED_READY; only an explicit resume action with all readiness guards true may enter RUNNING.",
+      "verification": "V-LIFE"
+    },
+    {
+      "id": "SYS-005",
+      "shall": "Focus loss, stale controlling input, solver loss and blocking menus shall stop flight advancement and expose a reason; recovery shall not automatically resume.",
+      "verification": "V-FAULT"
+    },
+    {
+      "id": "SYS-006",
+      "shall": "Controls shall normalize multiple devices through named actions with source identity, calibration, monotonic sample time and deterministic arbitration.",
+      "verification": "V-INPUT"
+    },
+    {
+      "id": "SYS-007",
+      "shall": "Looking, leaning, zooming and manipulating menus shall not create flight control commands; cursor release and visible Exit shall remain usable.",
+      "verification": "V-INPUT"
+    },
+    {
+      "id": "SYS-008",
+      "shall": "Invalid or stale external state shall be rejected without applying any part of the invalid frame to aircraft pose or instruments.",
+      "verification": "V-PROTOCOL"
+    },
+    {
+      "id": "SYS-009",
+      "shall": "Reset/retry shall isolate generations; delayed responses from an earlier sortie/backend shall not change the current sortie.",
+      "verification": "V-PROTOCOL"
+    },
+    {
+      "id": "SYS-010",
+      "shall": "Position, attitude, velocity and weather interfaces shall declare units, frame, datum, time and validity. Display conversions shall happen at presentation boundaries.",
+      "verification": "V-GEODESY"
+    },
+    {
+      "id": "SYS-011",
+      "shall": "The modeled region shall cover complete MA, NY, VT, CT, RI and NH land/islands, with Boston/KBOS receiving the highest authored detail tier.",
+      "verification": "V-COVERAGE"
+    },
+    {
+      "id": "SYS-012",
+      "shall": "Terrain/airport physics and rendered surfaces shall resolve from a common versioned surface authority; no-data shall remain distinguishable from zero elevation.",
+      "verification": "V-SURFACE"
+    },
+    {
+      "id": "SYS-013",
+      "shall": "Scenery streaming shall preserve collision and usable visuals during tile/LOD/origin transitions, with bounded commit work and explicit fallback state.",
+      "verification": "V-STREAM"
+    },
+    {
+      "id": "SYS-014",
+      "shall": "Aircraft systems shall causally drive instruments, warnings, animation and sound; decorative components shall not be presented as functional avionics.",
+      "verification": "V-SYSTEMS"
+    },
+    {
+      "id": "SYS-015",
+      "shall": "The aircraft selection shall identify configuration, supported systems, mass/CG, model provenance and limitations; no universal handling claim shall substitute for configuration-specific tests.",
+      "verification": "V-FDM"
+    },
+    {
+      "id": "SYS-016",
+      "shall": "Navigation and guidance shall use a versioned database and consistent true/magnetic reference; mode annunciations shall reflect real control authority.",
+      "verification": "V-NAV"
+    },
+    {
+      "id": "SYS-017",
+      "shall": "Atmospheric state used for forces, precipitation motion and environmental presentation shall share location/time/seed; unsupported icing/surface physics shall be declared.",
+      "verification": "V-WEATHER"
+    },
+    {
+      "id": "SYS-018",
+      "shall": "Traffic and combat entities shall have stable identities and bounded lifecycles; pause/reset/streaming shall not duplicate or silently teleport active entities.",
+      "verification": "V-TRAFFIC"
+    },
+    {
+      "id": "SYS-019",
+      "shall": "Guns-only combat shall retain a nearby clean F-16, detectable contact, head-independent world target marker, physically integrated rounds and explicit victory/defeat.",
+      "verification": "V-COMBAT"
+    },
+    {
+      "id": "SYS-020",
+      "shall": "Replay and recordings shall be isolated from live control authority and include sufficient version/state/event identity to explain reproducibility limits.",
+      "verification": "V-REPLAY"
+    },
+    {
+      "id": "SYS-021",
+      "shall": "Time scaling and pause shall advance all simulation-domain consumers consistently; wall-clock UI, device polling and health monitoring shall remain responsive.",
+      "verification": "V-STATE"
+    },
+    {
+      "id": "SYS-022",
+      "shall": "The release shall meet the declared moving-flight frame-time and memory gates on recorded target hardware/settings, not inferred from a stationary FPS result.",
+      "verification": "V-PERF"
+    },
+    {
+      "id": "SYS-023",
+      "shall": "Every asset/code/data dependency shall retain source, version, hash, rights and required attribution; incompatible imports shall not enter a distributable package.",
+      "verification": "V-PACKAGE"
+    },
+    {
+      "id": "SYS-024",
+      "shall": "New functionality shall expose diagnosable state and test hooks that exercise normal action handlers, without giving test pilots direct pose or hit authority.",
+      "verification": "V-PLAYER"
+    },
+    {
+      "id": "SYS-025",
+      "shall": "Optional network/multi-display modes shall be separately enabled, version negotiated and testable; offline launch shall open no unintended remote listener.",
+      "verification": "V-NETWORK"
+    },
+    {
+      "id": "SYS-026",
+      "shall": "Each required parent criterion shall have design trace, verification procedure and fresh evidence before its status is CHECKED. An unimplemented class/platform/global feature remains an explicit parity gap.",
+      "verification": "V-TRACE"
+    },
+    {
+      "id": "SYS-027",
+      "shall": "The Windows package shall support explicit immersive Quest 3S PC-VR over USB Meta Link through a validated OpenXR runtime, while retaining the offline desktop mode and a safe unavailable-headset fallback.",
+      "verification": "V-VRSETUP"
+    },
+    {
+      "id": "SYS-028",
+      "shall": "Runtime-tracked six-DOF head/eye transforms, seated calibration and recentering shall remain independent of authoritative flight dynamics, physical world scale and desktop camera bindings.",
+      "verification": "V-VRPOSE"
+    },
+    {
+      "id": "SYS-029",
+      "shall": "Stereo cockpit, HUD/target cues, effects, menus, audio and joystick workflows shall remain usable in the physical headset; tracking/focus/Link loss shall pause safely without automatic resume or held-trigger firing.",
+      "verification": "V-VRPLAY"
+    },
+    {
+      "id": "SYS-030",
+      "shall": "VR acceptance shall use actual wired Quest 3S hardware, negotiated refresh/render settings, compositor and application timing, Link diagnostics and an hour-long mixed-flight test; desktop FPS shall not substitute for VR evidence.",
+      "verification": "V-VRPERF"
+    },
+    {
+      "id": "SYS-031",
+      "shall": "The offline Boston scene shall include a geographically placed docked cruise ship and bounded, reproducible moving harbor traffic with stable water contact, wakes, lifecycle behavior and measured rendering performance.",
+      "verification": "V-MARINE"
+    }
+  ]
+}

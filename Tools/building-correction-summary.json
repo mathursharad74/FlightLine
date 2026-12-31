@@ -1,0 +1,16 @@
+{
+  "raw_features": 16098,
+  "output_polygons": 15832,
+  "output_holes": 333,
+  "excluded_categories": {
+    "MOBILE": 139,
+    "FOUNDATION": 4,
+    "RUIN": 10,
+    "OVHD-WALKWAY": 104,
+    "CONSTRUCT": 9
+  },
+  "exact_rounded_duplicate_polygons_removed": 0,
+  "height_unit": "US survey foot converted to meter",
+  "duplicate_policy": "identical outer and hole geometry keep highest roofline",
+  "limitations": "No geographic airport boundary filtering; elevated structures excluded pending geometry-specific models. Municipal data currency not reconciled against current imagery."
+}

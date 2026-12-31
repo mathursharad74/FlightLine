@@ -1,0 +1,4926 @@
+{
+  "schema_version": 1,
+  "baseline_date": "2026-12-13",
+  "purpose": "Normative proposed parent-to-contract trace; not implementation evidence",
+  "parents": [
+    {
+      "parent_id": "PLATFORM-01",
+      "title": "Reproducible Windows package",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Build from recorded engine/toolchain, launch inner executable outside project cwd without editor/system Python",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-platform",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-001",
+        "SYS-002",
+        "SYS-004",
+        "SYS-005",
+        "SYS-023"
+      ],
+      "verification": [
+        "V-LIFE",
+        "V-PACKAGE"
+      ],
+      "boundary_or_failure_fixture": "Launch a clean packaged install from another cwd; remove developer PATH entries.",
+      "open_decisions": [
+        "D-002",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "PLATFORM-02",
+      "title": "Offline operation",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Disable network adapters; spawn, fly, reset, weather and exit succeed with installed scenery",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-platform",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-001",
+        "SYS-002",
+        "SYS-004",
+        "SYS-005",
+        "SYS-023"
+      ],
+      "verification": [
+        "V-LIFE",
+        "V-PACKAGE",
+        "V-OFFLINE"
+      ],
+      "boundary_or_failure_fixture": "Disable external adapters; fly, change weather, reset and exit without downloads.",
+      "open_decisions": [
+        "D-002",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "PLATFORM-03",
+      "title": "Visible runtime health",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Show paused/running/solver unavailable/input disconnected distinctly; retry restores a paused valid state",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-platform",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-001",
+        "SYS-002",
+        "SYS-004",
+        "SYS-005",
+        "SYS-023"
+      ],
+      "verification": [
+        "V-LIFE",
+        "V-PACKAGE",
+        "V-FAULT"
+      ],
+      "boundary_or_failure_fixture": "Kill the owned solver, retry, then inspect separate solver/input/pause indicators.",
+      "open_decisions": [
+        "D-002",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "PLATFORM-04",
+      "title": "Settings persistence",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Save and restore aircraft, airport, input profiles, graphics and audio; invalid settings fall back with explanation",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-platform",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-001",
+        "SYS-002",
+        "SYS-004",
+        "SYS-005",
+        "SYS-023"
+      ],
+      "verification": [
+        "V-LIFE",
+        "V-PACKAGE"
+      ],
+      "boundary_or_failure_fixture": "Interrupt a settings replacement and reload an invalid schema with previous valid values.",
+      "open_decisions": [
+        "D-002",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "PLATFORM-05",
+      "title": "Launch configuration",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Versioned scenario file and command-line overrides resolve deterministically and are shown in diagnostics",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-platform",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-001",
+        "SYS-002",
+        "SYS-004",
+        "SYS-005",
+        "SYS-023"
+      ],
+      "verification": [
+        "V-LIFE",
+        "V-PACKAGE"
+      ],
+      "boundary_or_failure_fixture": "Conflict default, scenario and CLI values; record resolved origins for every override.",
+      "open_decisions": [
+        "D-002",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "PLATFORM-06",
+      "title": "Package rollback",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Keep last accepted package until replacement passes; verify source/package hashes and no missing runtime dependencies",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-platform",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-001",
+        "SYS-002",
+        "SYS-004",
+        "SYS-005",
+        "SYS-023"
+      ],
+      "verification": [
+        "V-LIFE",
+        "V-PACKAGE"
+      ],
+      "boundary_or_failure_fixture": "Corrupt one replacement file; reject update and launch the last accepted package.",
+      "open_decisions": [
+        "D-002",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "PLATFORM-07",
+      "title": "Clean lifecycle",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Exit/restart 20 times without orphan backend, locked device or growing ports/process count",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-platform",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-001",
+        "SYS-002",
+        "SYS-004",
+        "SYS-005",
+        "SYS-023"
+      ],
+      "verification": [
+        "V-LIFE",
+        "V-PACKAGE"
+      ],
+      "boundary_or_failure_fixture": "Repeat start/exit 20 times; compare owned process, device and port counts.",
+      "open_decisions": [
+        "D-002",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "PLATFORM-08",
+      "title": "Licenses and credits",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Every shipped component and asset resolves to source/version/license; incompatible reuse blocks distribution",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-platform",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-001",
+        "SYS-002",
+        "SYS-004",
+        "SYS-005",
+        "SYS-023"
+      ],
+      "verification": [
+        "V-LIFE",
+        "V-PACKAGE"
+      ],
+      "boundary_or_failure_fixture": "Join package inventory to licenses and attribution; an unknown source blocks distribution.",
+      "open_decisions": [
+        "D-002",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "INPUT-01",
+      "title": "Normalized control actions",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Keyboard, mouse, stick, pedals and gamepad route through one action layer with documented signs",
+      "detailed_contract": "AIRCRAFT.md#ac-input-control-pipeline",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-004",
+        "SYS-005",
+        "SYS-006",
+        "SYS-007"
+      ],
+      "verification": [
+        "V-INPUT",
+        "V-FAULT"
+      ],
+      "boundary_or_failure_fixture": "Apply identical signed actions through each device and compare normalized solver commands.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "INPUT-02",
+      "title": "Device setup",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Enumerate devices by stable identity and show live axes/buttons without requiring flight to start",
+      "detailed_contract": "AIRCRAFT.md#ac-input-control-pipeline",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-004",
+        "SYS-005",
+        "SYS-006",
+        "SYS-007"
+      ],
+      "verification": [
+        "V-INPUT",
+        "V-FAULT"
+      ],
+      "boundary_or_failure_fixture": "Attach two devices; replug/reorder them and retain stable profile identities.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "INPUT-03",
+      "title": "Calibration and inversion",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Persist per-device centers/endpoints/deadzones/curves and verify full travel; startup never silently calibrates held axes",
+      "detailed_contract": "AIRCRAFT.md#ac-input-control-pipeline",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-004",
+        "SYS-005",
+        "SYS-006",
+        "SYS-007"
+      ],
+      "verification": [
+        "V-INPUT",
+        "V-FAULT"
+      ],
+      "boundary_or_failure_fixture": "Sweep asymmetric endpoints and deadzone edges; startup with displaced stick must not recalibrate.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "INPUT-04",
+      "title": "Hotplug and focus",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Disconnect pauses and clears controls; reconnect consumes held buttons; focus loss returns cursor and requires resume",
+      "detailed_contract": "AIRCRAFT.md#ac-input-control-pipeline",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-004",
+        "SYS-005",
+        "SYS-006",
+        "SYS-007"
+      ],
+      "verification": [
+        "V-INPUT",
+        "V-FAULT"
+      ],
+      "boundary_or_failure_fixture": "Disconnect while trigger held; reconnect and refocus without auto-resume or phantom fire.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "INPUT-05",
+      "title": "Throttle pickup",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Reconnected/mismatched lever does not replace trim throttle until deliberate movement/pickup",
+      "detailed_contract": "AIRCRAFT.md#ac-input-control-pipeline",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-004",
+        "SYS-005",
+        "SYS-006",
+        "SYS-007"
+      ],
+      "verification": [
+        "V-INPUT",
+        "V-FAULT"
+      ],
+      "boundary_or_failure_fixture": "Start with a mismatched throttle, reconnect and cross pickup from both directions.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "INPUT-06",
+      "title": "Assignable bindings",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Detect collisions, permit reset/import/export and handle multiple simultaneous devices",
+      "detailed_contract": "AIRCRAFT.md#ac-input-control-pipeline",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-004",
+        "SYS-005",
+        "SYS-006",
+        "SYS-007"
+      ],
+      "verification": [
+        "V-INPUT",
+        "V-FAULT"
+      ],
+      "boundary_or_failure_fixture": "Import conflicting bindings on two devices; reject or explicitly resolve without silent overwrite.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "INPUT-07",
+      "title": "Touchpad and access",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Button-free mouse look, keyboard look and visible Fly/Pause/Exit work without held RMB",
+      "detailed_contract": "AIRCRAFT.md#ac-input-control-pipeline",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-004",
+        "SYS-005",
+        "SYS-006",
+        "SYS-007"
+      ],
+      "verification": [
+        "V-INPUT",
+        "V-FAULT"
+      ],
+      "boundary_or_failure_fixture": "Use touchpad without held buttons; toggle look and click every visible lifecycle button.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "INPUT-08",
+      "title": "Input latency",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Proposed warmed input-to-command p95 below 30ms, no device API blocks game thread; distinguish physical and synthetic tests",
+      "detailed_contract": "AIRCRAFT.md#ac-input-control-pipeline",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-004",
+        "SYS-005",
+        "SYS-006",
+        "SYS-007"
+      ],
+      "verification": [
+        "V-INPUT",
+        "V-FAULT",
+        "V-PERF"
+      ],
+      "boundary_or_failure_fixture": "Timestamp physical samples and accepted commands while streaming; inspect p95 and blocking calls.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "FDM-01",
+      "title": "Authoritative six-DOF state",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "One fixed-step solver owns pose/velocities; render interpolation and camera do not inject forces",
+      "detailed_contract": "AIRCRAFT.md#ac-fdm-integration-and-calibration",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-008",
+        "SYS-009",
+        "SYS-010",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-FDM",
+        "V-PROTOCOL",
+        "V-GEODESY"
+      ],
+      "boundary_or_failure_fixture": "Run identical controls while rotating camera; compare authoritative solver state, not render pose.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "FDM-02",
+      "title": "Coordinate and time contract",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Test ECEF/geodetic/local axes and radians/degrees/metres/feet/knots with round trips and named signs",
+      "detailed_contract": "AIRCRAFT.md#ac-fdm-integration-and-calibration",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-008",
+        "SYS-009",
+        "SYS-010",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-FDM",
+        "V-PROTOCOL",
+        "V-GEODESY"
+      ],
+      "boundary_or_failure_fixture": "Round-trip named frames and units at Boston and distant state corners, including rebase.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "FDM-03",
+      "title": "Mass CG and inertia",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Fuel/payload changes update mass and inertia; compare source conditions at matching configuration",
+      "detailed_contract": "AIRCRAFT.md#ac-fdm-integration-and-calibration",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-008",
+        "SYS-009",
+        "SYS-010",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-FDM",
+        "V-PROTOCOL",
+        "V-GEODESY"
+      ],
+      "boundary_or_failure_fixture": "Burn fuel and move allowed payload; compare mass, CG and inertia with configured tables.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "FDM-04",
+      "title": "Trim envelope",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Record residual forces/moments for climb/cruise/approach at multiple altitude/weight points; report unsupported trims",
+      "detailed_contract": "AIRCRAFT.md#ac-fdm-integration-and-calibration",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-008",
+        "SYS-009",
+        "SYS-010",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-FDM",
+        "V-PROTOCOL",
+        "V-GEODESY"
+      ],
+      "boundary_or_failure_fixture": "Trim at envelope matrix points; retain residual forces/moments and unsupported-point failures.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "FDM-05",
+      "title": "Control responses",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Compare roll/pitch/yaw pulses and recovery to compatible public reference traces with stated tolerances",
+      "detailed_contract": "AIRCRAFT.md#ac-fdm-integration-and-calibration",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-008",
+        "SYS-009",
+        "SYS-010",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-FDM",
+        "V-PROTOCOL",
+        "V-GEODESY"
+      ],
+      "boundary_or_failure_fixture": "Run signed pitch/roll/yaw pulses from identical trim states against matched reference traces.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "FDM-06",
+      "title": "Energy and propulsion",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Idle/military/augmentation thrust and energy trends match model tables at specified altitude/Mach and temperature",
+      "detailed_contract": "AIRCRAFT.md#ac-fdm-integration-and-calibration",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-008",
+        "SYS-009",
+        "SYS-010",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-FDM",
+        "V-PROTOCOL",
+        "V-GEODESY"
+      ],
+      "boundary_or_failure_fixture": "Sweep altitude/Mach/temperature at idle, military and augmentation against propulsion tables.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "FDM-07",
+      "title": "High-lift and speedbrakes",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Measured actuator positions drive forces; opposite roll inputs do not invent signed symmetric drag",
+      "detailed_contract": "AIRCRAFT.md#ac-fdm-integration-and-calibration",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-008",
+        "SYS-009",
+        "SYS-010",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-FDM",
+        "V-PROTOCOL",
+        "V-GEODESY"
+      ],
+      "boundary_or_failure_fixture": "Command flap/speedbrake transitions and verify measured actuator lag affects forces symmetrically.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "FDM-08",
+      "title": "Ground contact",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Taxi, brake, turn, slope, gear compression and takeoff/landing transition preserve surface continuity",
+      "detailed_contract": "AIRCRAFT.md#ac-fdm-integration-and-calibration",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-008",
+        "SYS-009",
+        "SYS-010",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-FDM",
+        "V-PROTOCOL",
+        "V-GEODESY"
+      ],
+      "boundary_or_failure_fixture": "Taxi and brake across runway slope/terrain seam; record wheel contact and compression.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "FDM-09",
+      "title": "Atmosphere and wind",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Compute airspeed from air-relative velocity, true wind-FROM conversion, density and gust/turbulence with reproducible seeds",
+      "detailed_contract": "AIRCRAFT.md#ac-fdm-integration-and-calibration",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-008",
+        "SYS-009",
+        "SYS-010",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-FDM",
+        "V-PROTOCOL",
+        "V-GEODESY"
+      ],
+      "boundary_or_failure_fixture": "Fly cardinal crosswinds and seeded gusts; verify TAS from air-relative velocity.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "FDM-10",
+      "title": "Envelope limits",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Document stalls/departures/overspeed/G/gear limits and protect against nonfinite integration; no exact-replica claim without data",
+      "detailed_contract": "AIRCRAFT.md#ac-fdm-integration-and-calibration",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-008",
+        "SYS-009",
+        "SYS-010",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-FDM",
+        "V-PROTOCOL",
+        "V-GEODESY"
+      ],
+      "boundary_or_failure_fixture": "Approach declared stall/G/gear limits and inject nonfinite state; require explicit fault.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "FDM-11",
+      "title": "Backend recovery",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Reject stale/wrong-reset/wrong-sender/nonfinite packets; retry one owned backend without teleport from stale state",
+      "detailed_contract": "AIRCRAFT.md#ac-fdm-integration-and-calibration",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-008",
+        "SYS-009",
+        "SYS-010",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-FDM",
+        "V-PROTOCOL",
+        "V-GEODESY"
+      ],
+      "boundary_or_failure_fixture": "Inject wrong sender/session/reset/sequence and retry; old pose must never reappear.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "FDM-12",
+      "title": "Solver determinism",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Replay same initial state/input/weather seed and compare numeric state with declared integration tolerance",
+      "detailed_contract": "AIRCRAFT.md#ac-fdm-integration-and-calibration",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-008",
+        "SYS-009",
+        "SYS-010",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-FDM",
+        "V-PROTOCOL",
+        "V-GEODESY",
+        "V-REPLAY"
+      ],
+      "boundary_or_failure_fixture": "Repeat fixed initial state/input/seed; compare continuous states and discrete event ticks.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "SYSTEMS-01",
+      "title": "Aircraft capability schema",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Every selectable aircraft declares supported engines, systems, avionics and controls; no decorative feature implied functional",
+      "detailed_contract": "AIRCRAFT.md#ac-systems-causal-subsystem-model",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-014",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-SYSTEMS"
+      ],
+      "boundary_or_failure_fixture": "Attempt every declared capability; distinguish unsupported and decorative controls.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "SYSTEMS-02",
+      "title": "Cold start and shutdown",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Battery/power/fuel/starter/ignition sequence produces causal engine startup and shutdown",
+      "detailed_contract": "AIRCRAFT.md#ac-systems-causal-subsystem-model",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-014",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-SYSTEMS"
+      ],
+      "boundary_or_failure_fixture": "Perform valid and out-of-order cold-start/shutdown sequences with causal dependencies.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "SYSTEMS-03",
+      "title": "Fuel system",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Tank selection, pump/valve state, burn, imbalance and starvation affect propulsion consistently",
+      "detailed_contract": "AIRCRAFT.md#ac-systems-causal-subsystem-model",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-014",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-SYSTEMS"
+      ],
+      "boundary_or_failure_fixture": "Select empty tank and disable pump; verify starvation and conservation through refuel.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "SYSTEMS-04",
+      "title": "Electrical distribution",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Generator/battery/buses/circuit breakers power dependent instruments; failures propagate to expected consumers",
+      "detailed_contract": "AIRCRAFT.md#ac-systems-causal-subsystem-model",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-014",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-SYSTEMS"
+      ],
+      "boundary_or_failure_fixture": "Trip each bus/breaker and inspect exactly its dependent consumers and recovery.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "SYSTEMS-05",
+      "title": "Hydraulics and controls",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Gear/brake/control actuation responds to pressure, locks and alternate procedures appropriate to aircraft",
+      "detailed_contract": "AIRCRAFT.md#ac-systems-causal-subsystem-model",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-014",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-SYSTEMS"
+      ],
+      "boundary_or_failure_fixture": "Deplete pressure during gear/brake actuation; test locks and alternate procedures.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "SYSTEMS-06",
+      "title": "Environmental systems",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Cabin pressure/oxygen/heat/defog behavior tied to altitude/power where aircraft supports it",
+      "detailed_contract": "AIRCRAFT.md#ac-systems-causal-subsystem-model",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-014",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-SYSTEMS"
+      ],
+      "boundary_or_failure_fixture": "Change altitude and supported environmental power; compare pressure/oxygen/defog state.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "SYSTEMS-07",
+      "title": "Fault injection",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Reproducible engine, sensor, bus and actuator faults have clear controls, warnings and recovery/reset behavior",
+      "detailed_contract": "AIRCRAFT.md#ac-systems-causal-subsystem-model",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-014",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-SYSTEMS"
+      ],
+      "boundary_or_failure_fixture": "Inject each supported fault twice from same seed; verify warning, recovery and reset.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "SYSTEMS-08",
+      "title": "Checklist interaction",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Clickable checklist steps correspond to actual system state; autostart is separate assist mode with disclosed actions",
+      "detailed_contract": "AIRCRAFT.md#ac-systems-causal-subsystem-model",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-014",
+        "SYS-015"
+      ],
+      "verification": [
+        "V-SYSTEMS"
+      ],
+      "boundary_or_failure_fixture": "Click checklist without performing action; it must not count as complete; log autostart actions.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "COCKPIT-01",
+      "title": "Known aircraft variant",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Choose a reference block/year/configuration; keep layout, controls and FDM differences explicit",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-geometry-reference-and-view-envelope",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-007",
+        "SYS-014",
+        "SYS-015",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Compare configuration ledger to selected block/year and annotate every known mismatch.",
+      "open_decisions": [
+        "D-001"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "COCKPIT-02",
+      "title": "Reference geometry",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Measure reference proportions for panel/HUD/seat/sills/side controls; compare matched driver-eye images",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-geometry-reference-and-view-envelope",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-007",
+        "SYS-014",
+        "SYS-015",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Fit matched camera/reference landmarks and measure panel/canopy/seat registration errors.",
+      "open_decisions": [
+        "D-001"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "COCKPIT-03",
+      "title": "Continuous interior",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "No unintended exterior holes or clipping at all allowed head translations and rotations; true canopy openings remain transparent",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-geometry-reference-and-view-envelope",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-007",
+        "SYS-014",
+        "SYS-015",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Inspect every legal head extreme for exterior leaks and near-plane clipping.",
+      "open_decisions": [
+        "D-001"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "COCKPIT-04",
+      "title": "Rounded physical forms",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Authored fillets, normals, tangents, seals and joined surfaces reproduce silhouettes without anisotropic primitive distortion",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-geometry-reference-and-view-envelope",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-007",
+        "SYS-014",
+        "SYS-015",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Inspect curved silhouettes under grazing light and cooked normal/tangent/material checks.",
+      "open_decisions": [
+        "D-001"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "COCKPIT-05",
+      "title": "Functional interaction",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Hover labels, click/drag/scroll controls change real properties and reflect actual state; label decorative controls in documentation",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-display-presentation-and-interaction",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-007",
+        "SYS-014",
+        "SYS-015",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Operate each implemented hotspot and compare actual property, animation and tooltip.",
+      "open_decisions": [
+        "D-001"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "COCKPIT-06",
+      "title": "Instrument fidelity",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "IAS/TAS/Mach, altitude/QNH, VSI, heading/variation, fuel and engine units match solver and power/failure state",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-display-presentation-and-interaction",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-007",
+        "SYS-014",
+        "SYS-015",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-PLAYER",
+        "V-SYSTEMS"
+      ],
+      "boundary_or_failure_fixture": "Inject zero/mid/max/invalid signals with power on/off and verify units/flags.",
+      "open_decisions": [
+        "D-001"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "COCKPIT-07",
+      "title": "Glass and sunlight",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Glare/reflections change with sun/view; keep dial and HUD contrast usable; test direct/edge/away sun",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-display-presentation-and-interaction",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-007",
+        "SYS-014",
+        "SYS-015",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Sweep sun/view angle and roughness; retain usable dial/HUD contrast and exterior visibility.",
+      "open_decisions": [
+        "D-001"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "COCKPIT-08",
+      "title": "Night cockpit",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Dimmable instruments/panel lighting independent of exterior lighting with no emissive fallback artifacts",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-display-presentation-and-interaction",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-007",
+        "SYS-014",
+        "SYS-015",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Dim interior/exterior lights independently at night; check emissive fallback artifacts.",
+      "open_decisions": [
+        "D-001"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "COCKPIT-09",
+      "title": "Mirrors and views",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Correct rear/side views and external/chase/free views; camera never steers aircraft",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-geometry-reference-and-view-envelope",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-007",
+        "SYS-014",
+        "SYS-015",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-PLAYER",
+        "V-STATE"
+      ],
+      "boundary_or_failure_fixture": "Use rear/side/chase/mirror views and verify camera never changes control authority.",
+      "open_decisions": [
+        "D-001"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "COCKPIT-10",
+      "title": "Render QA",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "19 or more selected front/side/rear/roof/floor/lean poses plus motion; inspect real packaged pixels, not screenshot-exists flags",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-geometry-reference-and-view-envelope",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-007",
+        "SYS-014",
+        "SYS-015",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Capture at least 19 poses plus moving views and retain artifact-by-artifact reviewer dispositions.",
+      "open_decisions": [
+        "D-001"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AVIONICS-01",
+      "title": "Navigation database",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Cycle-tag airports, fixes, VOR/DME/NDB/ILS/TACAN and frequencies with source/datum provenance",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-nav-receivers-and-route-manager",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-NAV"
+      ],
+      "boundary_or_failure_fixture": "Load mixed/unknown navigation cycles and missing provenance; flag or reject inconsistencies.",
+      "open_decisions": [
+        "D-004",
+        "D-006"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AVIONICS-02",
+      "title": "Radio tuning",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Active/standby tune and swap, channel steps and ident correspond to station database",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-nav-receivers-and-route-manager",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-NAV"
+      ],
+      "boundary_or_failure_fixture": "Tune channel bounds and active/standby swaps; station ident must match valid reception.",
+      "open_decisions": [
+        "D-004",
+        "D-006"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AVIONICS-03",
+      "title": "VOR and DME",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Bearing/course/CDI TO-FROM and slant distance pass synthetic geometric fixtures and distance tests",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-nav-receivers-and-route-manager",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-NAV"
+      ],
+      "boundary_or_failure_fixture": "Cross VOR radials/TO-FROM transition and pass directly above DME with known height.",
+      "open_decisions": [
+        "D-004",
+        "D-006"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AVIONICS-04",
+      "title": "ILS approach",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Localizer/glideslope capture, deviations and flags track runway geometry and receiver validity",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-nav-receivers-and-route-manager",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-NAV"
+      ],
+      "boundary_or_failure_fixture": "Fly both sides of LOC/GS and outside service volume; deviation and flags must agree.",
+      "open_decisions": [
+        "D-004",
+        "D-006"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AVIONICS-05",
+      "title": "ADF and compass",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Relative/absolute bearings, variation and supported modeled errors distinguish true and magnetic headings",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-nav-receivers-and-route-manager",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-NAV"
+      ],
+      "boundary_or_failure_fixture": "Rotate through north with nonzero variation and test overstation bearing singularity.",
+      "open_decisions": [
+        "D-004",
+        "D-006"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AVIONICS-06",
+      "title": "GPS route navigation",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Direct-to, sequenced legs, cross-track/desired track and distance/ETA update on real flight state",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-nav-receivers-and-route-manager",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-NAV"
+      ],
+      "boundary_or_failure_fixture": "Fly direct-to and multi-leg route through a discontinuity and zero groundspeed.",
+      "open_decisions": [
+        "D-004",
+        "D-006"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AVIONICS-07",
+      "title": "Transponder and warnings",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Code/mode/ident state and supported proximity/terrain alerts behave consistently and can fail with power",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-nav-receivers-and-route-manager",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-NAV"
+      ],
+      "boundary_or_failure_fixture": "Test code/mode/ident, power loss and each supported proximity/terrain warning trigger.",
+      "open_decisions": [
+        "D-004",
+        "D-006"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AVIONICS-08",
+      "title": "Flight plan UI",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Search origin/destination/fixes, edit route/altitude and persist route; reject missing fixes visibly",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-nav-receivers-and-route-manager",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-NAV"
+      ],
+      "boundary_or_failure_fixture": "Edit/persist route then remove a fix from the cycle; suspend rather than invent a leg.",
+      "open_decisions": [
+        "D-004",
+        "D-006"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AUTOPILOT-01",
+      "title": "Flight director and mode state",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Clearly show armed/active/captured/reversion modes and references",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-guidance-control-authority-and-modes",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-NAV",
+        "V-FDM"
+      ],
+      "boundary_or_failure_fixture": "Arm/capture/revert each channel and inspect references and actual authority annunciations.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AUTOPILOT-02",
+      "title": "Attitude and heading hold",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Capture targets without runaway controls; test wrap at 359 to 0 degrees",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-guidance-control-authority-and-modes",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-NAV",
+        "V-FDM"
+      ],
+      "boundary_or_failure_fixture": "Capture heading across 359/0 degrees and disturb attitude without direct pose writes.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AUTOPILOT-03",
+      "title": "Altitude and vertical speed",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Capture/hold/climb with source-compatible limits and anti-windup; no direct pose writes",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-guidance-control-authority-and-modes",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-NAV",
+        "V-FDM"
+      ],
+      "boundary_or_failure_fixture": "Step altitude/VS beyond achievable climb; test saturation and anti-windup recovery.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AUTOPILOT-04",
+      "title": "Navigation and approach coupling",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Intercept route/LOC/GS using receiver validity; loss of guidance reverts visibly",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-guidance-control-authority-and-modes",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-NAV",
+        "V-FDM"
+      ],
+      "boundary_or_failure_fixture": "Intercept route/LOC/GS then invalidate receiver; require visible reversion/disconnect.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AUTOPILOT-05",
+      "title": "Autothrottle and energy",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Supported speed hold commands propulsion, honors limits and disconnects explicitly",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-guidance-control-authority-and-modes",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-NAV",
+        "V-FDM"
+      ],
+      "boundary_or_failure_fixture": "Step IAS/Mach reference during climb and engine failure; observe bounded propulsion commands.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AUTOPILOT-06",
+      "title": "Manual override",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Pilot input, disconnect button, faults and incompatible modes cannot leave hidden authority",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-guidance-control-authority-and-modes",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-NAV",
+        "V-FDM"
+      ],
+      "boundary_or_failure_fixture": "Apply pilot override, disconnect and fault together; no hidden commands may persist.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AUTOPILOT-07",
+      "title": "Aircraft compatibility",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Generic assist is labeled separately from aircraft-specific autopilot capability",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-guidance-control-authority-and-modes",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-NAV",
+        "V-FDM"
+      ],
+      "boundary_or_failure_fixture": "Select unsupported AP aircraft; generic assist must remain distinctly labeled.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AUTOPILOT-08",
+      "title": "Envelope acceptance",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Step/disturbance and saturation/recovery tests at recorded altitude, speed and weight",
+      "detailed_contract": "COCKPIT-AVIONICS.md#ca-guidance-control-authority-and-modes",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-003",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-NAV",
+        "V-FDM"
+      ],
+      "boundary_or_failure_fixture": "Run step/disturbance matrix at recorded weight/CG/altitude/speed and reference limits.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WORLD-01",
+      "title": "Six-state coverage",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Use official polygons for MA NY VT CT RI NH; inventory all land and islands, not only city corridors",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-coverage-exact-extent-and-quality-accounting",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-011",
+        "SYS-012",
+        "SYS-013"
+      ],
+      "verification": [
+        "V-COVERAGE",
+        "V-SURFACE",
+        "V-STREAM"
+      ],
+      "boundary_or_failure_fixture": "Compute land/island validity intersection for every state; enumerate each coverage hole.",
+      "open_decisions": [
+        "D-002",
+        "D-005",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WORLD-02",
+      "title": "Earth model",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "WGS84/ECEF/local-tangent transforms with origin rebasing; no Boston flat projection stretched across New York",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-data-schemas-and-conversion",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-011",
+        "SYS-012",
+        "SYS-013"
+      ],
+      "verification": [
+        "V-COVERAGE",
+        "V-SURFACE",
+        "V-STREAM",
+        "V-GEODESY"
+      ],
+      "boundary_or_failure_fixture": "Fly east/west through origin shifts and compare double-precision global pose continuity.",
+      "open_decisions": [
+        "D-002",
+        "D-005",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WORLD-03",
+      "title": "Vertical datum",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Record ellipsoid/orthometric datum/geoid conversion and units per source; holdout checks before runtime import",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-data-schemas-and-conversion",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-011",
+        "SYS-012",
+        "SYS-013"
+      ],
+      "verification": [
+        "V-COVERAGE",
+        "V-SURFACE",
+        "V-STREAM",
+        "V-GEODESY"
+      ],
+      "boundary_or_failure_fixture": "Convert known ellipsoid/orthometric checkpoints; missing geoid metadata must fail import.",
+      "open_decisions": [
+        "D-002",
+        "D-005",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WORLD-04",
+      "title": "Terrain resolution",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Proposed base DEM at most 30m spacing and airport/Boston core at most 10m where available; disclose missing finer sources",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-data-schemas-and-conversion",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-011",
+        "SYS-012",
+        "SYS-013"
+      ],
+      "verification": [
+        "V-COVERAGE",
+        "V-SURFACE",
+        "V-STREAM"
+      ],
+      "boundary_or_failure_fixture": "Check native sample spacing by tier; resampling cannot promote source accuracy.",
+      "open_decisions": [
+        "D-002",
+        "D-005",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WORLD-05",
+      "title": "Seams and LOD",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Adjacent tile heights agree within 0.25m after conversion and no cracks during LOD/rebase transitions",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-stream-tile-lifecycle-and-budgets",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-011",
+        "SYS-012",
+        "SYS-013"
+      ],
+      "verification": [
+        "V-COVERAGE",
+        "V-SURFACE",
+        "V-STREAM"
+      ],
+      "boundary_or_failure_fixture": "Transition adjacent LODs and rebases over seams; measure <=0.25 m height agreement.",
+      "open_decisions": [
+        "D-002",
+        "D-005",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WORLD-06",
+      "title": "Imagery",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Capture acquisition date/resolution/license; regional base and Boston detail are separate quality tiers",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-data-schemas-and-conversion",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-011",
+        "SYS-012",
+        "SYS-013"
+      ],
+      "verification": [
+        "V-COVERAGE",
+        "V-SURFACE",
+        "V-STREAM"
+      ],
+      "boundary_or_failure_fixture": "Inspect imagery native resolution/date/rights and core/base tier boundaries.",
+      "open_decisions": [
+        "D-002",
+        "D-005",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WORLD-07",
+      "title": "Water and coast",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Water masks, rivers/lakes/islands and bridges do not turn into opaque cliffs or fill courtyards",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-data-schemas-and-conversion",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-011",
+        "SYS-012",
+        "SYS-013"
+      ],
+      "verification": [
+        "V-COVERAGE",
+        "V-SURFACE",
+        "V-STREAM"
+      ],
+      "boundary_or_failure_fixture": "Inspect coastline/islands, bridge water and polygon holes; no filled courtyards/cliffs.",
+      "open_decisions": [
+        "D-002",
+        "D-005",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WORLD-08",
+      "title": "Buildings and landmarks",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Footprints/heights/holes/source dates accurate before facade detail; Boston density and Logan terminal counts reviewed",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-data-schemas-and-conversion",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-011",
+        "SYS-012",
+        "SYS-013"
+      ],
+      "verification": [
+        "V-COVERAGE",
+        "V-SURFACE",
+        "V-STREAM"
+      ],
+      "boundary_or_failure_fixture": "Compare footprint/height/holes and building counts against dated Boston/Logan references.",
+      "open_decisions": [
+        "D-002",
+        "D-005",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WORLD-09",
+      "title": "Vegetation and season",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Landcover-driven species/density/LOD with road/runway/water/building exclusions and seasonal changes",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-data-schemas-and-conversion",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-011",
+        "SYS-012",
+        "SYS-013"
+      ],
+      "verification": [
+        "V-COVERAGE",
+        "V-SURFACE",
+        "V-STREAM"
+      ],
+      "boundary_or_failure_fixture": "Check species/season/density and road/runway/water/building vegetation exclusion masks.",
+      "open_decisions": [
+        "D-002",
+        "D-005",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WORLD-10",
+      "title": "Collision alignment",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Physics uses rendered terrain and runways with max proposed 0.1m local mismatch; preserve real datum uncertainty",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-data-schemas-and-conversion",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-011",
+        "SYS-012",
+        "SYS-013"
+      ],
+      "verification": [
+        "V-COVERAGE",
+        "V-SURFACE",
+        "V-STREAM"
+      ],
+      "boundary_or_failure_fixture": "Sample common rendered/collision surface locally; <=0.1 m mismatch does not prove survey accuracy.",
+      "open_decisions": [
+        "D-002",
+        "D-005",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WORLD-11",
+      "title": "Coverage failures",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Missing/corrupt tiles use explicit safe coarse fallback and diagnostics rather than silently flat terrain",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-stream-tile-lifecycle-and-budgets",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-011",
+        "SYS-012",
+        "SYS-013"
+      ],
+      "verification": [
+        "V-COVERAGE",
+        "V-SURFACE",
+        "V-STREAM"
+      ],
+      "boundary_or_failure_fixture": "Remove/corrupt tile; preserve labeled coarse safe fallback and no-data mask.",
+      "open_decisions": [
+        "D-002",
+        "D-005",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WORLD-12",
+      "title": "Storage and streaming",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Per-tile checksums, manifests, selective offline packs, bounded cache and versioned data update/rollback",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-stream-tile-lifecycle-and-budgets",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-011",
+        "SYS-012",
+        "SYS-013"
+      ],
+      "verification": [
+        "V-COVERAGE",
+        "V-SURFACE",
+        "V-STREAM"
+      ],
+      "boundary_or_failure_fixture": "Exceed cache budget and cancel requests; inspect checksums, bounded queues and rollback.",
+      "open_decisions": [
+        "D-002",
+        "D-005",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AIRPORT-01",
+      "title": "Airport inventory",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Import all in-scope facilities and identifiers from a fixed cycle; classify closed/private/heli/seaplane fields",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-airport-geometry-and-operations",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-011",
+        "SYS-012",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-SURFACE",
+        "V-COVERAGE",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Reconcile cycle inventory including private/closed/heli/seaplane classifications.",
+      "open_decisions": [
+        "D-005",
+        "D-006"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AIRPORT-02",
+      "title": "Runway geometry",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Thresholds, displaced thresholds, headings, lengths, elevations, slopes and surfaces match source with stated uncertainty",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-airport-geometry-and-operations",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-011",
+        "SYS-012",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-SURFACE",
+        "V-COVERAGE",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Compare runway endpoints/displaced thresholds/slopes and source vertical uncertainty.",
+      "open_decisions": [
+        "D-005",
+        "D-006"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AIRPORT-03",
+      "title": "Taxiways and markings",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Connected pavement, signs, hold-short lines and parking; taxi route does not cross grass unintentionally",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-airport-geometry-and-operations",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-011",
+        "SYS-012",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-SURFACE",
+        "V-COVERAGE",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Taxi connected routes through hold-short/sign/parking fixtures without grass shortcuts.",
+      "open_decisions": [
+        "D-005",
+        "D-006"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AIRPORT-04",
+      "title": "Airport buildings",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Boston Logan terminals, tower and hangars use verified footprints/heights without random excessive density",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-airport-geometry-and-operations",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-011",
+        "SYS-012",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-SURFACE",
+        "V-COVERAGE",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Count Logan terminals/hangars/tower and inspect verified footprints rather than random fill.",
+      "open_decisions": [
+        "D-005",
+        "D-006"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AIRPORT-05",
+      "title": "Lighting systems",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Per-runway edge/end/threshold/centerline/approach/PAPI configuration and viewing colors use recorded airport data",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-airport-geometry-and-operations",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-011",
+        "SYS-012",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-SURFACE",
+        "V-COVERAGE",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Approach both runway directions at night; validate recorded equipment and directional colors.",
+      "open_decisions": [
+        "D-005",
+        "D-006"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AIRPORT-06",
+      "title": "Ground starts",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Cold/running parking/runway/approach starts avoid collisions and align gear with actual surface",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-airport-geometry-and-operations",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-011",
+        "SYS-012",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-SURFACE",
+        "V-COVERAGE",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Spawn every supported start type; verify wheel-surface contact and collision-free placement.",
+      "open_decisions": [
+        "D-005",
+        "D-006"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AIRPORT-07",
+      "title": "Ground operations",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Parking brake, chocks, pushback/tow/service/refuel where supported; service state feeds aircraft state",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-airport-geometry-and-operations",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-011",
+        "SYS-012",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-SURFACE",
+        "V-COVERAGE",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Operate chocks/tow/refuel interlocks and verify system mass/contact changes.",
+      "open_decisions": [
+        "D-005",
+        "D-006"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AIRPORT-08",
+      "title": "Airport acceptance",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Day/night approach/taxi/takeoff/landing for each airport class and detailed hubs with ground contact logs",
+      "detailed_contract": "WORLD-AIRPORTS.md#wa-airport-geometry-and-operations",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-011",
+        "SYS-012",
+        "SYS-014",
+        "SYS-016"
+      ],
+      "verification": [
+        "V-SURFACE",
+        "V-COVERAGE",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Run day/night taxi/takeoff/landing for every facility class and detailed hub.",
+      "open_decisions": [
+        "D-005",
+        "D-006"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WEATHER-01",
+      "title": "Offline atmosphere editor",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Editable pressure/temperature/visibility/cloud/wind layers with deterministic saved presets",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-weather-coherent-atmosphere",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-017",
+        "SYS-021"
+      ],
+      "verification": [
+        "V-WEATHER"
+      ],
+      "boundary_or_failure_fixture": "Edit/reload every offline field and reject crossed layers/nonfinite/out-of-range values atomically.",
+      "open_decisions": [
+        "D-004",
+        "D-005"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WEATHER-02",
+      "title": "Wind and shear",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Layered wind, gusts, turbulence and crosswind affect the same solver atmosphere used by visuals",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-weather-coherent-atmosphere",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-017",
+        "SYS-021"
+      ],
+      "verification": [
+        "V-WEATHER"
+      ],
+      "boundary_or_failure_fixture": "Cross wind/shear layers with repeated seed and compare forces with visual motion.",
+      "open_decisions": [
+        "D-004",
+        "D-005"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WEATHER-03",
+      "title": "Cloud and fog rendering",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Consistent altitude bases/tops/visibility and no lighting discontinuity when entering cloud",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-weather-coherent-atmosphere",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-017",
+        "SYS-021"
+      ],
+      "verification": [
+        "V-WEATHER"
+      ],
+      "boundary_or_failure_fixture": "Enter/exit fog/cloud vertically and horizontally; measure visibility/light continuity.",
+      "open_decisions": [
+        "D-004",
+        "D-005"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WEATHER-04",
+      "title": "Rain and snow",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Exterior particles, canopy droplets, audio and accumulation respond to intensity and relative motion",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-weather-coherent-atmosphere",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-017",
+        "SYS-021"
+      ],
+      "verification": [
+        "V-WEATHER"
+      ],
+      "boundary_or_failure_fixture": "Vary precipitation and vehicle speed/head pose; check canopy occlusion and droplet direction.",
+      "open_decisions": [
+        "D-004",
+        "D-005"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WEATHER-05",
+      "title": "Surface conditions",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Wet/icy runway braking and rolling resistance modeled separately from visual wetness",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-weather-coherent-atmosphere",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-017",
+        "SYS-021"
+      ],
+      "verification": [
+        "V-WEATHER"
+      ],
+      "boundary_or_failure_fixture": "Compare stopping distance dry/wet/icy with identical mass/brake input independently of visuals.",
+      "open_decisions": [
+        "D-004",
+        "D-005"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WEATHER-06",
+      "title": "Icing support",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Aircraft-specific accumulation, performance loss and anti-ice systems; absent support explicitly labeled",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-weather-coherent-atmosphere",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-017",
+        "SYS-021"
+      ],
+      "verification": [
+        "V-WEATHER"
+      ],
+      "boundary_or_failure_fixture": "Accumulate supported icing and apply anti-ice; absent capability cannot show physical success.",
+      "open_decisions": [
+        "D-004",
+        "D-005"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WEATHER-07",
+      "title": "Time and celestial state",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Date/location/timezone/UTC map sun/moon/stars and day-night transitions reproducibly",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-weather-coherent-atmosphere",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-017",
+        "SYS-021"
+      ],
+      "verification": [
+        "V-WEATHER"
+      ],
+      "boundary_or_failure_fixture": "Compare UTC/location sun/moon fixtures across date/timezone changes without FDM reset.",
+      "open_decisions": [
+        "D-004",
+        "D-005"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WEATHER-08",
+      "title": "Season and visibility",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Seasonal ground/foliage and fog/haze preserve contrast and georeferenced lighting",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-weather-coherent-atmosphere",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-017",
+        "SYS-021"
+      ],
+      "verification": [
+        "V-WEATHER"
+      ],
+      "boundary_or_failure_fixture": "Change season/haze at fixed location; inspect landcover and visibility contrast continuity.",
+      "open_decisions": [
+        "D-004",
+        "D-005"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WEATHER-09",
+      "title": "Optional live weather",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Explicit user-enabled fetch/cache/source age; offline fallback never blocks flight or silently changes scenario",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-weather-coherent-atmosphere",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-017",
+        "SYS-021"
+      ],
+      "verification": [
+        "V-WEATHER",
+        "V-NETWORK",
+        "V-OFFLINE"
+      ],
+      "boundary_or_failure_fixture": "Opt in then timeout service; annotate age and preserve offline snapshot without freeze.",
+      "open_decisions": [
+        "D-004",
+        "D-005"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "WEATHER-10",
+      "title": "Weather tests",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Calm/windy/storm/snow/low-visibility cross-state fixtures include measured FDM and rendered evidence",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-weather-coherent-atmosphere",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-010",
+        "SYS-017",
+        "SYS-021"
+      ],
+      "verification": [
+        "V-WEATHER"
+      ],
+      "boundary_or_failure_fixture": "Run calm/wind/storm/snow/low-visibility fixtures across state boundaries with telemetry and pixels.",
+      "open_decisions": [
+        "D-004",
+        "D-005"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "TRAFFIC-01",
+      "title": "Air traffic schedules",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Airport-dependent departures/arrivals and enroute traffic with reproducible schedule seeds",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-airtraffic-routeschedule-lifecycle",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022"
+      ],
+      "verification": [
+        "V-TRAFFIC"
+      ],
+      "boundary_or_failure_fixture": "Repeat airport schedule seed and compare departure/arrival identities and routes.",
+      "open_decisions": [
+        "D-006",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "TRAFFIC-02",
+      "title": "AI flight behavior",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Performance-bounded climb/cruise/approach and coherent gear/lights; no teleport at tiles",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-airtraffic-routeschedule-lifecycle",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022"
+      ],
+      "verification": [
+        "V-TRAFFIC"
+      ],
+      "boundary_or_failure_fixture": "Observe each flight phase within performance limits across tile handoff.",
+      "open_decisions": [
+        "D-006",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "TRAFFIC-03",
+      "title": "Traffic separation",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Conflict/yield and runway occupancy prevent simultaneous takeoff/landing collisions in acceptance cases",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-airtraffic-routeschedule-lifecycle",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022"
+      ],
+      "verification": [
+        "V-TRAFFIC"
+      ],
+      "boundary_or_failure_fixture": "Contest one runway with arrival/departure/crossing traffic; require reservation/hold/go-around.",
+      "open_decisions": [
+        "D-006",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "TRAFFIC-04",
+      "title": "Road traffic",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Moving cars follow eligible roads and preserve bridges/tunnels/direction; source gaps disclosed",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-ground-roads-and-services",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022"
+      ],
+      "verification": [
+        "V-TRAFFIC"
+      ],
+      "boundary_or_failure_fixture": "Follow moving cars through one-way junction/bridge/tunnel with stable lane elevation.",
+      "open_decisions": [
+        "D-006",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "TRAFFIC-05",
+      "title": "Ground agents",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Airport vehicles respect taxi/runway boundaries and flight pause",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-ground-roads-and-services",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022"
+      ],
+      "verification": [
+        "V-TRAFFIC"
+      ],
+      "boundary_or_failure_fixture": "Pause during airport service crossing and revoke runway clearance; agents must respect both.",
+      "open_decisions": [
+        "D-006",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "TRAFFIC-06",
+      "title": "ATC interaction",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Clearance/taxi/takeoff/approach/landing messages respond to actual flight/airport state",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-atc-offline-controller-behavior",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022"
+      ],
+      "verification": [
+        "V-TRAFFIC"
+      ],
+      "boundary_or_failure_fixture": "Request/amend/cancel clearances out of order and compare real facility/aircraft state.",
+      "open_decisions": [
+        "D-006",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "TRAFFIC-07",
+      "title": "Radio and ATC audio",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Text/voice and frequency selection, subtitle/repeat and volume controls; no live network required for offline ATC",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-atc-offline-controller-behavior",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022"
+      ],
+      "verification": [
+        "V-TRAFFIC"
+      ],
+      "boundary_or_failure_fixture": "Change frequency/power/volume and repeat subtitles offline without implying compliance.",
+      "open_decisions": [
+        "D-006",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "TRAFFIC-08",
+      "title": "Density and continuity",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Adjustable density, offscreen streaming and despawn avoid performance spikes and ghost traffic",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-airtraffic-routeschedule-lifecycle",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022"
+      ],
+      "verification": [
+        "V-TRAFFIC",
+        "V-STREAM",
+        "V-PERF"
+      ],
+      "boundary_or_failure_fixture": "Sweep density zero/high during streaming and inspect bounded entities, no ghosts/spikes.",
+      "open_decisions": [
+        "D-006",
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "COMBAT-01",
+      "title": "Guns-only baseline",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Player and opponent clean F-16 with no missiles/stores; easy nearby start and free-flight exit preserved",
+      "detailed_contract": "COMBAT.md#cb-encounter",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-019",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-COMBAT",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Inspect both clean aircraft, nearby initial contact and free-flight exit; no loaded missiles.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "COMBAT-02",
+      "title": "Radar and visual acquisition",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Detected contact, unlocked/locked world-view diamond and auto range scale tested across head angles",
+      "detailed_contract": "COMBAT.md#cb-sensors",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-019",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-COMBAT",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Sweep radar hysteresis and lock boundaries while panning head independently.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "COMBAT-03",
+      "title": "Projectile physics",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Inherit shooter velocity, gravity/drag/wind integration, swept collision and depth-tested tracers",
+      "detailed_contract": "COMBAT.md#cb-ballistics",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-019",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-COMBAT",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Fire during maneuver, cross a moving target/obstacle and compare world trajectories/depth.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "COMBAT-04",
+      "title": "Opponent response",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Visible bank/turn/pursuit/break and return fire; physical bounds documented separately from player FDM",
+      "detailed_contract": "COMBAT.md#cb-encounter",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-019",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-COMBAT",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Observe pursuit/break/return fire under declared turn/speed/acceleration bounds.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "COMBAT-05",
+      "title": "Encounter lifecycle",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Ammo/health/victory/defeat/restart and paused/focus/menu invariants never leak stale shots or targets",
+      "detailed_contract": "COMBAT.md#cb-acceptance",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-019",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-COMBAT",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Pause/reset/defeat while firing; verify ammo/health and generation-cleared projectiles.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "COMBAT-06",
+      "title": "Test pilot",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Acquire, lock, maneuver and fire via normal action mapping to win through genuine hits; fail if HUD/tracer/target absent",
+      "detailed_contract": "COMBAT.md#cb-acceptance",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-019",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-COMBAT",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Win through normal acquisition/lock/maneuver/trigger actions with rendered target and genuine hits.",
+      "open_decisions": [
+        "D-001",
+        "D-004"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AUDIO-01",
+      "title": "Engine and airflow",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Power/spool/airspeed/environment drives layered audio without sample discontinuities",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-audio-rendering-and-mix",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-014",
+        "SYS-017",
+        "SYS-021",
+        "SYS-022"
+      ],
+      "verification": [
+        "V-PLAYER",
+        "V-SYSTEMS",
+        "V-PERF"
+      ],
+      "boundary_or_failure_fixture": "Run cold/start/idle/power/shutdown and relative-speed sweeps; inspect continuous layers.",
+      "open_decisions": [
+        "D-002"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AUDIO-02",
+      "title": "Spatial audio",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Exterior/inside attenuation, Doppler and occlusion consistent with vehicle and camera motion",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-audio-rendering-and-mix",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-014",
+        "SYS-017",
+        "SYS-021",
+        "SYS-022"
+      ],
+      "verification": [
+        "V-PLAYER",
+        "V-SYSTEMS",
+        "V-PERF"
+      ],
+      "boundary_or_failure_fixture": "Move inside/outside and past source; compare attenuation/occlusion/Doppler with camera.",
+      "open_decisions": [
+        "D-002"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AUDIO-03",
+      "title": "Systems and alerts",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Gear/actuator/impact/warning/radio sounds correspond to actual events and priorities",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-audio-rendering-and-mix",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-014",
+        "SYS-017",
+        "SYS-021",
+        "SYS-022"
+      ],
+      "verification": [
+        "V-PLAYER",
+        "V-SYSTEMS",
+        "V-PERF"
+      ],
+      "boundary_or_failure_fixture": "Correlate gear/impact/warnings/radio and empty-gun events to authoritative state transitions.",
+      "open_decisions": [
+        "D-002"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AUDIO-04",
+      "title": "Mix controls",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Separate engine/weather/radio/UI volume, mute, pause fade and device-loss recovery",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-audio-rendering-and-mix",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-014",
+        "SYS-017",
+        "SYS-021",
+        "SYS-022"
+      ],
+      "verification": [
+        "V-PLAYER",
+        "V-SYSTEMS",
+        "V-PERF",
+        "V-FAULT"
+      ],
+      "boundary_or_failure_fixture": "Mute independent buses, pause and unplug audio device; recover without resuming flight.",
+      "open_decisions": [
+        "D-002"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "AUDIO-05",
+      "title": "Audio acceptance",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Finite unclipped output, quiet cold shutdown, no callback allocations/stalls and original/licensed sample provenance",
+      "detailed_contract": "ENVIRONMENT-TRAFFIC.md#et-audio-rendering-and-mix",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-014",
+        "SYS-017",
+        "SYS-021",
+        "SYS-022"
+      ],
+      "verification": [
+        "V-PLAYER",
+        "V-SYSTEMS",
+        "V-PERF"
+      ],
+      "boundary_or_failure_fixture": "Record finite unclipped samples and callback timing/allocations; audit each sample license.",
+      "open_decisions": [
+        "D-002"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "TOOLS-01",
+      "title": "Property inspection",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Typed unit-tagged state tree and safe command API with subscriptions and finite-data validation",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-authoring",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-020",
+        "SYS-023",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-REPLAY",
+        "V-PACKAGE",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Inspect typed units/ownership and attempt invalid/unauthorized property writes/subscriptions.",
+      "open_decisions": [
+        "D-007"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "TOOLS-02",
+      "title": "Replay and recording",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Timestamped aircraft/controls/weather/AI state plus seeded events; pause/scrub/replay doesn't command live world",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-replay",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-020",
+        "SYS-023",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-REPLAY",
+        "V-PACKAGE",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Record seeded events and replay/scrub while asserting no live control commands.",
+      "open_decisions": [
+        "D-007"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "TOOLS-03",
+      "title": "Save and restore",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Versioned scenario includes aircraft configuration, route, systems, weather and state; incompatible save explains failure",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-replay",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-020",
+        "SYS-023",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-REPLAY",
+        "V-PACKAGE",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Save full systems/solver state and reject incompatible hash/schema without mutating session.",
+      "open_decisions": [
+        "D-007"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "TOOLS-04",
+      "title": "Tutorials and checkrides",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Scripted prompts tied to real actions; taxi/takeoff/navigation/approach/fault scenarios and scored outcomes",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-authoring",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-020",
+        "SYS-023",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-REPLAY",
+        "V-PACKAGE",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Skip tutorial action and perform wrong action; score actual state and reproducible checkride outcome.",
+      "open_decisions": [
+        "D-007"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "TOOLS-05",
+      "title": "Aircraft packages",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Version/capability/dependency/asset manifests and import validation; no untrusted script autoexecution",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-authoring",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-020",
+        "SYS-023",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-REPLAY",
+        "V-PACKAGE",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Import missing dependency/unsupported capability and untrusted script package; reject safely.",
+      "open_decisions": [
+        "D-007"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "TOOLS-06",
+      "title": "Scenery authoring",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Documented geodata conversion/airport editing with unit/datum checks and reproducible asset build",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-authoring",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-020",
+        "SYS-023",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-REPLAY",
+        "V-PACKAGE",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Rebuild same geodata/airport input and compare conversion metadata, units and hashes.",
+      "open_decisions": [
+        "D-007"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "TOOLS-07",
+      "title": "Diagnostics and captures",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Built-in screenshots, telemetry, input monitor, solver health and support bundle omit credentials/private data",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-authoring",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-020",
+        "SYS-023",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-REPLAY",
+        "V-PACKAGE",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Capture telemetry/support bundle and inspect redaction plus solver/input diagnostics.",
+      "open_decisions": [
+        "D-007"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "TOOLS-08",
+      "title": "Accessibility/localization",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Scalable UI, color-independent alerts, remapping and text externalization; test one alternate locale",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-platform",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-020",
+        "SYS-023",
+        "SYS-024"
+      ],
+      "verification": [
+        "V-REPLAY",
+        "V-PACKAGE",
+        "V-PLAYER"
+      ],
+      "boundary_or_failure_fixture": "Run alternate locale, enlarged text, remaps and color-independent alerts without clipping.",
+      "open_decisions": [
+        "D-007"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "NETWORK-01",
+      "title": "Opt-in multiplayer",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Disconnected local play remains complete; joining uses explicit connection configuration",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-network",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-002",
+        "SYS-008",
+        "SYS-025"
+      ],
+      "verification": [
+        "V-NETWORK",
+        "V-OFFLINE"
+      ],
+      "boundary_or_failure_fixture": "Launch offline then explicitly join/leave; local flight must not depend on remote service.",
+      "open_decisions": [
+        "D-007"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "NETWORK-02",
+      "title": "Replication",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Timestamp interpolation, stale entity cleanup, aircraft identity and consistent pose conventions",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-network",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-002",
+        "SYS-008",
+        "SYS-025"
+      ],
+      "verification": [
+        "V-NETWORK",
+        "V-OFFLINE"
+      ],
+      "boundary_or_failure_fixture": "Exchange timestamped entities with two clients; reorder/drop packets and age out peers.",
+      "open_decisions": [
+        "D-007"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "NETWORK-03",
+      "title": "External flight services",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "VATSIM or equivalent compatibility is researched/tested separately; unavailable integration shown honestly",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-network",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-002",
+        "SYS-008",
+        "SYS-025"
+      ],
+      "verification": [
+        "V-NETWORK",
+        "V-OFFLINE"
+      ],
+      "boundary_or_failure_fixture": "Run actual declared external-service adapter or retain explicit unsupported/blocked status.",
+      "open_decisions": [
+        "D-007"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "NETWORK-04",
+      "title": "External hardware and displays",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Versioned telemetry/input protocol, multi-monitor frusta and synchronized views",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-network",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-002",
+        "SYS-008",
+        "SYS-025"
+      ],
+      "verification": [
+        "V-NETWORK",
+        "V-OFFLINE"
+      ],
+      "boundary_or_failure_fixture": "Compare external display frusta/timestamps and inject validated hardware commands.",
+      "open_decisions": [
+        "D-007"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "NETWORK-05",
+      "title": "Security and lifecycle",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Validate message sizes/types/senders, no implicit LAN listeners, timeout/reconnect without freeze",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-network",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-002",
+        "SYS-008",
+        "SYS-025"
+      ],
+      "verification": [
+        "V-NETWORK",
+        "V-OFFLINE"
+      ],
+      "boundary_or_failure_fixture": "Fuzz sizes/types/senders, disconnect/reconnect and inspect bind addresses and responsiveness.",
+      "open_decisions": [
+        "D-007"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "NETWORK-06",
+      "title": "Server compatibility",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Document reference server/client versions and run actual two-client session before claiming support",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-network",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-03",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-002",
+        "SYS-008",
+        "SYS-025"
+      ],
+      "verification": [
+        "V-NETWORK",
+        "V-OFFLINE"
+      ],
+      "boundary_or_failure_fixture": "Run actual two-client/reference-server matrix and record compatible negotiated versions.",
+      "open_decisions": [
+        "D-007"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "PARITY-01",
+      "title": "Aircraft class inventory",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "List fixed wing, rotorcraft, glider, lighter-than-air and spacecraft capabilities as separate open rows until supported",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-parity",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-015",
+        "SYS-023",
+        "SYS-026"
+      ],
+      "verification": [
+        "V-TRACE",
+        "V-FDM",
+        "V-SYSTEMS"
+      ],
+      "boundary_or_failure_fixture": "Inventory and test class-specific controls/forces for rotorcraft/glider/buoyant/space profiles.",
+      "open_decisions": [
+        "D-002",
+        "D-003",
+        "D-009"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "PARITY-02",
+      "title": "Carrier and refueling",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Deck motion/catapult/arrest/refuel behavior where supported with explicit benchmark aircraft and scenario",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-parity",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-015",
+        "SYS-023",
+        "SYS-026"
+      ],
+      "verification": [
+        "V-TRACE",
+        "V-FDM",
+        "V-SYSTEMS"
+      ],
+      "boundary_or_failure_fixture": "Run moving-deck contact/catapult/arrest and tanker contact/fuel-conservation fixtures.",
+      "open_decisions": [
+        "D-002",
+        "D-003",
+        "D-009"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "PARITY-03",
+      "title": "Global versus regional scope",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Six-state release distinguished from global scenery; worldwide equivalence remains unfulfilled unless demonstrated",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-parity",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-015",
+        "SYS-023",
+        "SYS-026"
+      ],
+      "verification": [
+        "V-TRACE"
+      ],
+      "boundary_or_failure_fixture": "Distinguish six-state inventory from global coverage including dateline/poles.",
+      "open_decisions": [
+        "D-002",
+        "D-003",
+        "D-009"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "PARITY-04",
+      "title": "Cross-platform inventory",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Windows current; macOS/Linux builds stay open until packaged and tested rather than inferred from engine portability",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-parity",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-015",
+        "SYS-023",
+        "SYS-026"
+      ],
+      "verification": [
+        "V-TRACE",
+        "V-PACKAGE"
+      ],
+      "boundary_or_failure_fixture": "Run native packages on Windows/macOS/Linux separately; engine support is not proof.",
+      "open_decisions": [
+        "D-002",
+        "D-003",
+        "D-009"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "PARITY-05",
+      "title": "Rendering architecture",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Compare effective scene/lighting features without requiring FlightGear implementation or renderer internals",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-parity",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-015",
+        "SYS-023",
+        "SYS-026"
+      ],
+      "verification": [
+        "V-TRACE"
+      ],
+      "boundary_or_failure_fixture": "Compare effective lighting/scene features on matched output without requiring same renderer.",
+      "open_decisions": [
+        "D-002",
+        "D-003",
+        "D-009"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "PARITY-06",
+      "title": "Extension compatibility",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "FlightGear aircraft/Nasal/property APIs are not silently claimed compatible; enumerate actual supported formats",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-parity",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-015",
+        "SYS-023",
+        "SYS-026"
+      ],
+      "verification": [
+        "V-TRACE",
+        "V-NETWORK",
+        "V-PACKAGE"
+      ],
+      "boundary_or_failure_fixture": "Load real declared aircraft/script/property formats; unsupported compatibility stays open.",
+      "open_decisions": [
+        "D-002",
+        "D-003",
+        "D-009"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "PARITY-07",
+      "title": "Reference differential suite",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Pin aircraft/data/version and run matched state/input/environment cases in both simulators",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-parity",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-015",
+        "SYS-023",
+        "SYS-026"
+      ],
+      "verification": [
+        "V-TRACE",
+        "V-FDM"
+      ],
+      "boundary_or_failure_fixture": "Run matched input/state/weather fixtures in pinned FlightGear and Flightline builds.",
+      "open_decisions": [
+        "D-002",
+        "D-003",
+        "D-009"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "PARITY-08",
+      "title": "Parity closure",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Every target ID has fresh build-specific evidence; unimplemented or blocked requirements prevent complete equivalence claim",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-parity",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-015",
+        "SYS-023",
+        "SYS-026"
+      ],
+      "verification": [
+        "V-TRACE"
+      ],
+      "boundary_or_failure_fixture": "Audit all required rows for fresh hash-matched evidence; any unmet row prevents equivalence.",
+      "open_decisions": [
+        "D-002",
+        "D-003",
+        "D-009"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "QUALITY-01",
+      "title": "Representative hardware",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "RTX5060 Laptop/8GB and32GB RAM measured at actual adapter1920x1080 settings; no software adapter acceptance",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-quality",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-013",
+        "SYS-022",
+        "SYS-024",
+        "SYS-026"
+      ],
+      "verification": [
+        "V-PERF",
+        "V-PLAYER",
+        "V-TRACE"
+      ],
+      "boundary_or_failure_fixture": "Record actual GPU adapter/driver/power/1920x1080 settings and reject software-rendered evidence.",
+      "open_decisions": [
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "QUALITY-02",
+      "title": "Frame pacing",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Proposed warmed median below16.7ms p95 below22ms p99 below33ms; no recurring250ms streaming stalls on60min route",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-quality",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-013",
+        "SYS-022",
+        "SYS-024",
+        "SYS-026"
+      ],
+      "verification": [
+        "V-PERF",
+        "V-PLAYER",
+        "V-TRACE"
+      ],
+      "boundary_or_failure_fixture": "Log every frame of warmed 60-minute moving route; calculate tails and recurring stalls.",
+      "open_decisions": [
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "QUALITY-03",
+      "title": "Memory and cache",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Proposed steady VRAM below7GB RAM below24GB with bounded caches; compare60min trend not startup snapshot",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-quality",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-013",
+        "SYS-022",
+        "SYS-024",
+        "SYS-026"
+      ],
+      "verification": [
+        "V-PERF",
+        "V-PLAYER",
+        "V-TRACE"
+      ],
+      "boundary_or_failure_fixture": "Trend VRAM/RAM/cache/entity counts over route and repeated reset cycles.",
+      "open_decisions": [
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "QUALITY-04",
+      "title": "Thread ownership",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Background workers only immutable data; game-thread scene/UObject commits budgeted and measured",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-quality",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-013",
+        "SYS-022",
+        "SYS-024",
+        "SYS-026"
+      ],
+      "verification": [
+        "V-PERF",
+        "V-PLAYER",
+        "V-TRACE"
+      ],
+      "boundary_or_failure_fixture": "Trace worker ownership and game-thread commit duration under burst streaming.",
+      "open_decisions": [
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "QUALITY-05",
+      "title": "Graphics regression",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "No fallback shaders, invalid UV metadata, wrong winding, z-fighting or scene effects painting over cockpit in inspected fixtures",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-quality",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-013",
+        "SYS-022",
+        "SYS-024",
+        "SYS-026"
+      ],
+      "verification": [
+        "V-PERF",
+        "V-PLAYER",
+        "V-TRACE"
+      ],
+      "boundary_or_failure_fixture": "Inspect packaged pixels/material diagnostics for UV/winding/shader/depth/shadow defects.",
+      "open_decisions": [
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "QUALITY-06",
+      "title": "Long-route reliability",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Cross all six state boundaries and dense/sparse/coastal/mountain tiles without solver loss, empty terrain or orphan AI",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-quality",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-013",
+        "SYS-022",
+        "SYS-024",
+        "SYS-026"
+      ],
+      "verification": [
+        "V-PERF",
+        "V-PLAYER",
+        "V-TRACE",
+        "V-STREAM"
+      ],
+      "boundary_or_failure_fixture": "Cross all six-state boundaries and terrain classes with solver/traffic continuity logs.",
+      "open_decisions": [
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "QUALITY-07",
+      "title": "Freshness and reproducibility",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Artifacts include source/binary/data hashes, timestamps, seeds, route and exact required-test identities",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-quality",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-013",
+        "SYS-022",
+        "SYS-024",
+        "SYS-026"
+      ],
+      "verification": [
+        "V-PERF",
+        "V-PLAYER",
+        "V-TRACE",
+        "V-PACKAGE"
+      ],
+      "boundary_or_failure_fixture": "Reproduce selected artifact from hashes/seeds/route/test identities and UTC timestamp.",
+      "open_decisions": [
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "QUALITY-08",
+      "title": "User workflow acceptance",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Start, joystick detection, calibrate, Fly, pause, focus loss, menu, reset/retry, exit tested on packaged executable",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-quality",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-013",
+        "SYS-022",
+        "SYS-024",
+        "SYS-026"
+      ],
+      "verification": [
+        "V-PERF",
+        "V-PLAYER",
+        "V-TRACE",
+        "V-INPUT",
+        "V-LIFE"
+      ],
+      "boundary_or_failure_fixture": "Perform physical joystick and complete packaged lifecycle workflow with free cursor.",
+      "open_decisions": [
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "QUALITY-09",
+      "title": "Failure accounting",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Keep failed reports and reproduction steps; synthetic inputs never claimed physical movement; missing evidence remains open",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-quality",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-013",
+        "SYS-022",
+        "SYS-024",
+        "SYS-026"
+      ],
+      "verification": [
+        "V-PERF",
+        "V-PLAYER",
+        "V-TRACE"
+      ],
+      "boundary_or_failure_fixture": "Retain failed cases and distinguish synthetic, physical and human inspection evidence.",
+      "open_decisions": [
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "QUALITY-10",
+      "title": "Release handoff",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Concise current status, remaining IDs, next milestone, controls/source ledger and runnable package delivered together",
+      "detailed_contract": "PLATFORM-TOOLS.md#pt-quality",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06"
+      ],
+      "system_requirements": [
+        "SYS-013",
+        "SYS-022",
+        "SYS-024",
+        "SYS-026"
+      ],
+      "verification": [
+        "V-PERF",
+        "V-PLAYER",
+        "V-TRACE",
+        "V-PACKAGE"
+      ],
+      "boundary_or_failure_fixture": "Hand off executable with adjacent folders, status, controls, remaining IDs and source ledger.",
+      "open_decisions": [
+        "D-008"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-01",
+      "title": "Wired Quest 3S PC-VR",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Packaged Windows app renders immersive stereo on physical Quest 3S through USB Meta Link and Meta OpenXR; no standalone APK, wireless path or floating desktop screen substitutes.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-setup",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-027"
+      ],
+      "verification": [
+        "V-VRSETUP"
+      ],
+      "boundary_or_failure_fixture": "Validate physical wired device and distinguish stereo VR from virtual desktop.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-02",
+      "title": "Runtime and plugin compatibility",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Record and validate Unreal/OpenXR/plugin/Meta runtime/headset/driver versions; detect incompatible runtime without automatically changing global vendor settings.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-setup",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-027"
+      ],
+      "verification": [
+        "V-VRSETUP"
+      ],
+      "boundary_or_failure_fixture": "Launch with wrong/missing runtime and retain a paused actionable desktop path.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-03",
+      "title": "USB connection qualification",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Document data-capable cable/port/hub and record Meta USB test; qualify USB 3.x wired target and report lower-rate/charge-only/disconnected cases.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-setup",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-027"
+      ],
+      "verification": [
+        "V-VRSETUP"
+      ],
+      "boundary_or_failure_fixture": "Test qualified cable, charge-only cable and an unavailable port; do not infer bandwidth from USB-C shape.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-04",
+      "title": "Explicit desktop and VR launch",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Offer explicit mode/profile choice; packaged headset absence or Link failure yields paused desktop recovery or clear restart instructions without crashing or silently resuming.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-setup",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-027"
+      ],
+      "verification": [
+        "V-VRSETUP"
+      ],
+      "boundary_or_failure_fixture": "Boot each mode without a headset and with stopped Link; desktop controls remain functional.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-05",
+      "title": "Independent six-DOF head pose",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Tracked head/eye pose uses predicted runtime presentation transforms independently of solver/control state; physical head movement cannot steer or add flight forces.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-pose",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-028"
+      ],
+      "verification": [
+        "V-VRPOSE"
+      ],
+      "boundary_or_failure_fixture": "Rotate/lean head at a fixed state and compare unchanged solver authority and flight commands.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-06",
+      "title": "Physical cockpit scale and stereo eyes",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Use runtime eye projections/offsets and calibrated metre scale; one-metre world-transform fixture within 1%, with actual-headset cockpit proportions and binocular depth reviewed.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-pose",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-028"
+      ],
+      "verification": [
+        "V-VRPOSE"
+      ],
+      "boundary_or_failure_fixture": "Check metre bar, eye transforms and scale after rebase; never approximate IPD from cockpit width.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-07",
+      "title": "Seated origin and recenter",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Seated height/forward calibration and recenter work via menu/key/joystick without moving aircraft or changing dynamics; handle runtime reference-space changes.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-pose",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-028"
+      ],
+      "verification": [
+        "V-VRPOSE"
+      ],
+      "boundary_or_failure_fixture": "Recenter while banked and after reference-space/origin changes; compare aircraft state before/after.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-08",
+      "title": "Tracked-view comfort and desktop bindings",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Do not clamp or smooth physical tracked pose with desktop limits; avoid artificial head bob; Q/A/M and desktop look cannot distort VR optical FOV, world scale or steering.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-pose",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-028"
+      ],
+      "verification": [
+        "V-VRPOSE"
+      ],
+      "boundary_or_failure_fixture": "Lean beyond desktop limits and use all old view keys in VR; verify no additive rotation or scale change.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-09",
+      "title": "Binocular cockpit and effects",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Both eyes render cabin, glass, shadows, weather, terrain, traffic, enemy and depth-tested tracers correctly at legal poses without one-eye artifacts, holes or cockpit overlays.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-visuals",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-029"
+      ],
+      "verification": [
+        "V-VRPLAY"
+      ],
+      "boundary_or_failure_fixture": "Inspect both eyes at 19 poses with rain/snow, sunlight, traffic, active gunfire and head motion.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-10",
+      "title": "In-headset instrument legibility",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Review gauges, radar, labels and warnings in physical Quest 3S at normal seated distance; record render/encode resolutions and provide seat adjustment or labeled magnifier.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-visuals",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-029"
+      ],
+      "verification": [
+        "V-VRPLAY"
+      ],
+      "boundary_or_failure_fixture": "Have a wearer identify required gauge/radar values without relying on mirror-window pixel clarity.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-11",
+      "title": "Stereo HUD and target registration",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Per-eye HUD/diamond/lead cue remains registered to enemy under head translation and bank; collimation implemented or disclosed; no mono overlay or tracers over cockpit.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-visuals",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-029"
+      ],
+      "verification": [
+        "V-VRPLAY"
+      ],
+      "boundary_or_failure_fixture": "Track the same enemy through lateral head lean and banking with both-eye captures.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-12",
+      "title": "Headset-visible menus and actions",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Mission/weather/pause/health/recenter/Exit work in headset through joystick navigation/select/back; optional Touch ray uses same actions; normal play does not require headset removal.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-input",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-029"
+      ],
+      "verification": [
+        "V-VRPLAY"
+      ],
+      "boundary_or_failure_fixture": "Prepare, Fly, weather edit, reset and Exit while wearing headset; test lost optional controller.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-13",
+      "title": "Joystick-first flight controls",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Retain calibrated joystick axis signs, throttle pickup, trigger and keyboard fallback; tracked head or Touch controller motion does not steer by default.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-input",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-029"
+      ],
+      "verification": [
+        "V-VRPLAY"
+      ],
+      "boundary_or_failure_fixture": "Physically move joystick through calibrated travel, hotplug and pickup; distinguish injected samples.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-14",
+      "title": "XR pause and trigger safety",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Headset removal, lost tracking/focus/visibility, menus or Link loss pause simulation, clear controls and require readiness plus explicit Fly and trigger release before firing.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-recovery",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-029"
+      ],
+      "verification": [
+        "V-VRPLAY",
+        "V-FAULT"
+      ],
+      "boundary_or_failure_fixture": "Hold trigger through removal, overlay and USB loss; recover with no auto-resume or phantom shots.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-15",
+      "title": "Link and XR session recovery",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Handle USB unplug/replug, sleep, runtime restart and stale pose/session handles without teleport/crash/orphans; restore paused valid session or offer safe restart; never auto-switch wireless.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-recovery",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-029"
+      ],
+      "verification": [
+        "V-VRPLAY",
+        "V-FAULT"
+      ],
+      "boundary_or_failure_fixture": "Restart Link during flight, invalidate reference space and replug cable; verify clean ownership and paused recovery.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-16",
+      "title": "Headset audio routing",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Route flight/radio/UI audio to selected headset with mute/levels and explicit desktop fallback; endpoint loss/recovery never resumes flight; no microphone permission required.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-recovery",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-029"
+      ],
+      "verification": [
+        "V-VRPLAY"
+      ],
+      "boundary_or_failure_fixture": "Disconnect headset audio while paused and flying; verify volume, spatial orientation and fallback state.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-17",
+      "title": "Dedicated VR graphics profile",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Maintain separate desktop/VR quality and validate D3D12/stereo/AA/Lumen/Nanite/glass compatibility; negotiate supported optimizations without requiring eye tracking.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-visuals",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-030"
+      ],
+      "verification": [
+        "V-VRPERF"
+      ],
+      "boundary_or_failure_fixture": "Switch quality profiles and inspect both eyes; unsupported runtime features fail visibly or stay disabled.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-18",
+      "title": "Native headset frame pacing",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Qualify runtime-supported 72 Hz baseline or approved replacement; proposed CPU/GPU p95 <=12.5 ms each and p99 <=13.89 ms at 72 Hz; optional 90 Hz uses 10.0/11.11 ms; distinguish ASW half-rate.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-performance",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-030"
+      ],
+      "verification": [
+        "V-VRPERF"
+      ],
+      "boundary_or_failure_fixture": "Record app/compositor timing and ASW state; compositor refresh alone cannot certify native delivery.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-19",
+      "title": "Link transport and VR endurance",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Run 60-minute wired physical-headset route with weather/combat/head motion; record cable/encode/compression/memory, <1% warmed missed app frames and at most two consecutive misses; latency calibration remains D-010.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-performance",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-030"
+      ],
+      "verification": [
+        "V-VRPERF"
+      ],
+      "boundary_or_failure_fixture": "Cross dense/scenery transitions during rapid head movement; inspect compression, cable continuity and native timing.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "VR-20",
+      "title": "Physical-headset release gate",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Quest 3S USB packaged evidence, per-eye captures, actual joystick/head movement, human comfort/legibility review and versioned performance logs required; desktop/editor/mocks never close VR alone.",
+      "detailed_contract": "VR-QUEST-LINK.md#vr-acceptance",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-09"
+      ],
+      "system_requirements": [
+        "SYS-030"
+      ],
+      "verification": [
+        "V-VRSETUP",
+        "V-VRPOSE",
+        "V-VRPLAY",
+        "V-VRPERF"
+      ],
+      "boundary_or_failure_fixture": "Audit exact package/device/transport evidence; absent target hardware remains OPEN with BLOCKED/NOT_RUN test result.",
+      "open_decisions": [
+        "D-010"
+      ],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "MARINE-01",
+      "title": "Docked Boston cruise ship",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "At least one recognizable modern cruise ship is moored at a verified Flynn Cruiseport berth in the default Boston scene, visible during a normal Logan departure without searching far offshore.",
+      "detailed_contract": "MARINE-TRAFFIC.md#marine-01",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06",
+        "ICD-10"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022",
+        "SYS-031"
+      ],
+      "verification": [
+        "V-MARINE"
+      ],
+      "boundary_or_failure_fixture": "Cruise ship loads at the measured berth, with waterline/heading/clearance checks and no active cruise-ship wake.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "MARINE-02",
+      "title": "Berth geography and scale",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Use source-recorded WGS84 berth endpoints, orientation and vessel dimensions; the hull stays afloat beside the quay without intersecting land, piers, buildings or another ship.",
+      "detailed_contract": "MARINE-TRAFFIC.md#marine-02",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06",
+        "ICD-10"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022",
+        "SYS-031"
+      ],
+      "verification": [
+        "V-MARINE"
+      ],
+      "boundary_or_failure_fixture": "Reject a reversed berth, unavailable water height, land-overlapping hull or vessel exceeding its usable berth length.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "MARINE-03",
+      "title": "Cruise and vessel visual models",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Render curved hulls/bows/sterns, coherent decks/bridge/funnels, lifeboats, windows, surface materials and night appearance from credited references and compatible assets; inspect close and aerial LODs.",
+      "detailed_contract": "MARINE-TRAFFIC.md#marine-03",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06",
+        "ICD-10"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022",
+        "SYS-031"
+      ],
+      "verification": [
+        "V-MARINE"
+      ],
+      "boundary_or_failure_fixture": "Inspect both sides, bow, stern and elevated views for angular silhouettes, holes, aliasing, inverted normals, opaque windows and material/LOD discontinuities.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "MARINE-04",
+      "title": "Visible harbor traffic mix",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Default Boston harbor includes at least eight additional civilian vessels with at least four moving at startup; include ferry, tug, cargo and recreational archetypes in plausible water locations.",
+      "detailed_contract": "MARINE-TRAFFIC.md#marine-04",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06",
+        "ICD-10"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022",
+        "SYS-031"
+      ],
+      "verification": [
+        "V-MARINE"
+      ],
+      "boundary_or_failure_fixture": "Check initial counts/classes and visibility from Logan and harbor viewpoints; density0 preserves only the docked cruise landmark.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "MARINE-05",
+      "title": "Water-valid marine routes",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Moving vessels follow versioned offline water routes with verified channel/bridge/shore clearance and source-backed operating areas; no routes cross islands, quays, runways or nonnavigable polygons.",
+      "detailed_contract": "MARINE-TRAFFIC.md#marine-05",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06",
+        "ICD-10"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022",
+        "SYS-031"
+      ],
+      "verification": [
+        "V-MARINE"
+      ],
+      "boundary_or_failure_fixture": "Inject a land-crossing segment, missing height, narrow passage or insufficient bridge clearance; reject/hold the route instead of snapping or sailing through geometry.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "MARINE-06",
+      "title": "Continuous vessel motion and separation",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Vessels follow arc-length routes with bounded speed, acceleration and turn rate; yield/hold maintains hull clearance; offscreen streaming and route cycling never visibly teleport or reset heading.",
+      "detailed_contract": "MARINE-TRAFFIC.md#marine-06",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06",
+        "ICD-10"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022",
+        "SYS-031"
+      ],
+      "verification": [
+        "V-MARINE"
+      ],
+      "boundary_or_failure_fixture": "Track60seconds of position/heading/waterline and test crossing paths, head-on approach, loop seams, spawn conflicts and streaming reentry.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "MARINE-07",
+      "title": "Wakes and water contact",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Moving vessels generate coherent speed-dependent stern/bow wakes that follow recent paths, fade smoothly and remain above the correct local water surface; docked/stopped craft have no persistent propulsion wake.",
+      "detailed_contract": "MARINE-TRAFFIC.md#marine-07",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06",
+        "ICD-10"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022",
+        "SYS-031"
+      ],
+      "verification": [
+        "V-MARINE"
+      ],
+      "boundary_or_failure_fixture": "Stop/turn/pause/despawn a vessel and inspect wake history, clipping, shoreline intersections, duplicate transparent layers and shimmering in consecutive frames.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "MARINE-08",
+      "title": "Vessel and port night lighting",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Vessel-type reference-backed port/starboard/stern/mast/deck lighting and terminal illumination remain legible at night with bounded emissive intensity and distance LOD.",
+      "detailed_contract": "MARINE-TRAFFIC.md#marine-08",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06",
+        "ICD-10"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022",
+        "SYS-031"
+      ],
+      "verification": [
+        "V-MARINE"
+      ],
+      "boundary_or_failure_fixture": "Inspect both sides and fore/aft at dusk/night, verify red/green orientation, no swapped lights, runaway bloom or one point light per window.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "MARINE-09",
+      "title": "Offline lifecycle and reproducibility",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Ships/routes/assets run entirely offline with seeded traffic state, independent entity IDs and versioned data; flight pause freezes ships/wakes and streaming preserves state without changing aircraft, combat or joystick authority.",
+      "detailed_contract": "MARINE-TRAFFIC.md#marine-09",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06",
+        "ICD-10"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022",
+        "SYS-031"
+      ],
+      "verification": [
+        "V-MARINE"
+      ],
+      "boundary_or_failure_fixture": "Run with network blocked; pause/resume/reset/exit and focus/Link loss; verify stable ship pose/clock, cleared stale wakes and unchanged aircraft/control/session state.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "MARINE-10",
+      "title": "Marine rendering and frame budgets",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Use bounded active sets, shared materials/instancing and screen-size LOD; retain current desktop/VR pacing and scenery, measuring real moving flight through Boston harbor with marine traffic.",
+      "detailed_contract": "MARINE-TRAFFIC.md#marine-10",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06",
+        "ICD-10"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022",
+        "SYS-031"
+      ],
+      "verification": [
+        "V-MARINE"
+      ],
+      "boundary_or_failure_fixture": "Compare same build/data/weather/camera/control route with marine traffic off/on; record CPU/GPU/DXGI/memory, density counts, worst uploads and visible LOD transitions.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "MARINE-11",
+      "title": "Marine acceptance evidence",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Tie native logic, route/asset audits, actual rendered dock/traffic/wake/day/night/low/high-angle captures, moving-flight timing and USB ownership checks to the exact package and data identities before claiming implementation complete.",
+      "detailed_contract": "MARINE-TRAFFIC.md#marine-11",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06",
+        "ICD-10"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022",
+        "SYS-031"
+      ],
+      "verification": [
+        "V-MARINE"
+      ],
+      "boundary_or_failure_fixture": "A missing ship, static supposed-moving vessel, airborne/grounded hull, bad wake, visual defect or performance regression remains a failing fixture; screenshots alone cannot pass motion or headset acceptance.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "parent_id": "MARINE-12",
+      "title": "Stable vessel water reflections",
+      "classification": "TARGET",
+      "binding_parent_acceptance": "Optional later enhancement: render spatially registered vessel reflections on water with documented coverage/fallback and independent desktop/Quest performance and shimmer validation; do not label environment-only reflections as vessel reflections.",
+      "detailed_contract": "MARINE-TRAFFIC.md#marine-12",
+      "interface_dependencies": [
+        "ICD-01",
+        "ICD-02",
+        "ICD-06",
+        "ICD-10"
+      ],
+      "system_requirements": [
+        "SYS-018",
+        "SYS-021",
+        "SYS-022",
+        "SYS-031"
+      ],
+      "verification": [
+        "V-MARINE"
+      ],
+      "boundary_or_failure_fixture": "Check moving/moored hull reflection registration under camera motion, both sides of canopy, occlusion and sun/night conditions; keep this requirement OPEN when only sky/sun reflections exist.",
+      "open_decisions": [],
+      "implementation_status_source": "../requirements.json",
+      "execution_status": "NOT_RUN"
+    }
+  ],
+  "updated": "2026-12-18"
+}

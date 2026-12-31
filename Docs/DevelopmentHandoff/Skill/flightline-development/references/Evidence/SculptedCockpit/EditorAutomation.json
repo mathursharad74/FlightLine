@@ -1,0 +1,115 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "BOSE-LENOVO-TST",
+			"instance": "14F81DAB4E87B18BADF4419F45D64D5D",
+			"instanceName": "BOSE-LENOVO-TST-6636",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (25H2) [10.0.26200.9457] ",
+			"model": "Default",
+			"gPU": "Intel(R) Graphics",
+			"cPUModel": "Intel(R) Core(TM) Ultra 9 386H",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.14-04.18.51",
+	"succeeded": 4,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 2.1159019470214844,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "GaugeCalibration",
+			"fullTestPath": "Flightline.Cockpit.GaugeCalibration",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"14F81DAB4E87B18BADF4419F45D64D5D"
+			],
+			"duration": 0.0011662021279335022,
+			"dateTime": "2026.10.14-04.18.48",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OpaqueCabinCoverage",
+			"fullTestPath": "Flightline.Cockpit.OpaqueCabinCoverage",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"14F81DAB4E87B18BADF4419F45D64D5D"
+			],
+			"duration": 0.057126201689243317,
+			"dateTime": "2026.10.14-04.18.48",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Coverage samples nine legal eye positions: 63 cabin rays and 108 side-window frame rays. Glass openings excluded. Frame rays use only frame/seal triangles. This is not proof for every angle or rendering condition.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.14-04.18.48"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RenderMeshIntegrity",
+			"fullTestPath": "Flightline.Cockpit.RenderMeshIntegrity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"14F81DAB4E87B18BADF4419F45D64D5D"
+			],
+			"duration": 0.03353479877114296,
+			"dateTime": "2026.10.14-04.18.48",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Inspected 378 procedural components, 92855 vertices and 137285 triangles. This catches invalid topology and shading bases; visual capture still required for depth overlap, temporal artifacts and static imported meshes.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.14-04.18.48"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TelemetryResetAndIndependentView",
+			"fullTestPath": "Flightline.Pawn.TelemetryResetAndIndependentView",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"14F81DAB4E87B18BADF4419F45D64D5D"
+			],
+			"duration": 2.0240747928619385,
+			"dateTime": "2026.10.14-04.18.48",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

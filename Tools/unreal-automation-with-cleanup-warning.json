@@ -1,0 +1,72 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "BOSE-LENOVO-TST",
+			"instance": "5C1B5CD84D29B80D4655C292E4841430",
+			"instanceName": "BOSE-LENOVO-TST-19412",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (25H2) [10.0.26200.9457] ",
+			"model": "Default",
+			"gPU": "Intel(R) Graphics",
+			"cPUModel": "Intel(R) Core(TM) Ultra 9 386H",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.13-01.46.57",
+	"succeeded": 1,
+	"succeededWithWarnings": 1,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 2.0047338008880615,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "GaugeCalibration",
+			"fullTestPath": "Flightline.Cockpit.GaugeCalibration",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"5C1B5CD84D29B80D4655C292E4841430"
+			],
+			"duration": 0.016464199870824814,
+			"dateTime": "2026.10.13-01.46.55",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TelemetryResetAndIndependentView",
+			"fullTestPath": "Flightline.Pawn.TelemetryResetAndIndependentView",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"5C1B5CD84D29B80D4655C292E4841430"
+			],
+			"duration": 1.9882696866989136,
+			"dateTime": "2026.10.13-01.46.55",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Warning",
+						"message": "LogSpawn: UWorld::DestroyActor: World has no context! World: Untitled, Actor: /Temp/Untitled_1.Untitled:PersistentLevel.FlightlinePawn_0",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.13-01.46.57"
+				}
+			],
+			"warnings": 1,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

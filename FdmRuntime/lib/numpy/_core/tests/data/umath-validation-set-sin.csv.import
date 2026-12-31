@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b32oq4u6387no"
+
+[deps]
+
+files=["res://fdm/lib/numpy/_core/tests/data/umath-validation-set-sin.input.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-sin.output.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-sin.ulperrortol.translation"]
+
+source_file="res://fdm/lib/numpy/_core/tests/data/umath-validation-set-sin.csv"
+dest_files=["res://fdm/lib/numpy/_core/tests/data/umath-validation-set-sin.input.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-sin.output.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-sin.ulperrortol.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

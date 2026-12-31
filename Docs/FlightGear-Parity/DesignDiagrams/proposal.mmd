@@ -1,0 +1,11 @@
+flowchart LR
+    Root[Aircraft actor / composition root] --> Input[Input router]
+    Root --> Dynamics[Solver transport and health]
+    Root --> View[View / VR controller]
+    Root --> Systems[Aircraft systems and instrument bindings]
+    Root --> Scenario[Scenario lifecycle]
+    Stream[Shared scenery commit scheduler] --> Terrain[Terrain / cities / roads / vegetation]
+    Dynamics -->|typed immutable state| Systems
+    Input -->|typed command| Dynamics
+    Dynamics -->|typed state| Root
+    Scenario --> Dynamics

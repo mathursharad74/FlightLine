@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-22",
+  "scope": "Read-only file inventory, not a new runtime validation",
+  "artifacts": [
+    {
+      "path": "WindowsBuild/Flightline/Binaries/Win64/Flightline.exe",
+      "sha256": "b87254be50d021bf88817b997ef00aec07c331ac8727a28620b5136cdbad0d4f",
+      "bytes": 280208896
+    },
+    {
+      "path": "FdmRuntime/models/aircraft/f16/f16.xml",
+      "sha256": "48d79ca80db53a0ed3fb7db3158830cea25a271bcd8cbd9967f409d4b1dd2fdc",
+      "bytes": 61602
+    },
+    {
+      "path": "SceneryRuntime/Massachusetts/elevation/index.json",
+      "sha256": "cb63db4eed9a11be9a2358b589c8f162f3b73e179b9e1513acc1a4cbac1a4a74",
+      "bytes": 248258
+    },
+    {
+      "path": "SceneryRuntime/Massachusetts/imagery/index.json",
+      "sha256": "662e0451e8bc93e58e8a972248973954dbf3d2844e995a165773da97c5291f45",
+      "bytes": 469862
+    },
+    {
+      "path": "Source/Flightline/FlightlinePawn.cpp",
+      "sha256": "ed5c201a5fff4f820f3f33e39aa2ab2c05312a093705a1e0b764350aeb81cb93",
+      "bytes": 25803
+    }
+  ]
+}

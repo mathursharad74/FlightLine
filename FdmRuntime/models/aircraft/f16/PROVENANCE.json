@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-10",
+  "repository": "https://github.com/JSBSim-Team/jsbsim",
+  "files": [
+    "aircraft/f16/f16.xml",
+    "aircraft/f16/reset00.xml",
+    "aircraft/f16/Systems/hook.xml",
+    "aircraft/f16/Systems/pushback.xml",
+    "engine/F100-PW-229.xml",
+    "engine/direct.xml"
+  ],
+  "license": "F16 aircraft declares GPL (version unspecified); GPL-2.0.txt included as reference; upstream JSBSim LGPL copying separately retained. No manufacturer endorsement.",
+  "commit": "911b2d48ce934da183556983ec60b2069faa46fb",
+  "sha256_scope": "original upstream bytes; installed fighter XML has local changes listed below",
+  "local_modifications": {
+    "aircraft/f16/f16.xml": {
+      "date": "2026-12-18",
+      "sha256": "85bedb9bde5df2b35fb978904baebce13f162207de0562e8419c1912a9993b57",
+      "changes": [
+        "Average the physical left/right flaperon angles with the opposite hinge signs, using the existing 20-degree normalization, before the symmetric lift and drag terms.",
+        "Use measured leading-edge-flap actuator deflection, in radians, in the aerodynamic force terms.",
+        "Honor intermediate speedbrake commands while retaining automatic extension, gear scheduling and actuator rate.",
+        "Add explicitly selected simulator manual TEF detents through the existing rate-limited actuator; retain automatic LEF/default TEF schedule and250KIAS extension protection."
+      ],
+      "previous_sha256": "48d79ca80db53a0ed3fb7db3158830cea25a271bcd8cbd9967f409d4b1dd2fdc"
+    }
+  },
+  "sha256": {
+    "aircraft/f16/f16.xml": "78edd90534338204913c35ed50d7c222eecac1b83c454c73ad70bf6d4907ea2f",
+    "aircraft/f16/reset00.xml": "738c7d0f3495b072bcdb570c203c92cbd7ae5af3c4213f01183a46dd861a0c85",
+    "aircraft/f16/Systems/hook.xml": "9067ea104820d9d2d2f438b0361cbfdc9cea28a7969bd46eaa540fd7d9dfdd62",
+    "aircraft/f16/Systems/pushback.xml": "a3c0e2fc8a494b18b7158718cfc96d51fb34aac440965c0c73a1b7f33bb1a64b",
+    "engine/F100-PW-229.xml": "92fd101fdcc60dc8f41f449a297e134419ff062f5293c2e58678fd07d8127e69",
+    "engine/direct.xml": "f116b6f6d25d4b2b46c2f0faa713e85d0064db7a634105bc96e391fb52e4dde5"
+  }
+}

@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cxwdm6r4bjbo"
+
+[deps]
+
+files=["res://fdm/lib/numpy/random/tests/data/pcg64-testset-2. 0x0.translation"]
+
+source_file="res://fdm/lib/numpy/random/tests/data/pcg64-testset-2.csv"
+dest_files=["res://fdm/lib/numpy/random/tests/data/pcg64-testset-2. 0x0.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

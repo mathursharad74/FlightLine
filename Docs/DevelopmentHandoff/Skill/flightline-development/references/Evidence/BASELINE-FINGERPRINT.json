@@ -1,0 +1,84 @@
+{
+  "created_utc": "2026-10-14T03:34:38.8112154Z",
+  "scope": "Selected source and current package fingerprint; not a build-embedded revision or retrospective proof of report-to-binary identity.",
+  "files": [
+    {
+      "path": "Flightline.uproject",
+      "bytes": 512,
+      "modified_utc": "2026-10-14T00:36:32.6604047Z",
+      "sha256": "514492DE604630580156AFC7886864DEA2B05A0E2EF75EA435EA61A7B84D56B7"
+    },
+    {
+      "path": "Build-Unreal.ps1",
+      "bytes": 2252,
+      "modified_utc": "2026-10-13T10:45:47.0684113Z",
+      "sha256": "62D6B0CF3019D88D2B5DF5DB3339C6F9A31726206436C9AF1ACDF20FE1983F65"
+    },
+    {
+      "path": "Source/Flightline/FlightlinePawn.cpp",
+      "bytes": 15341,
+      "modified_utc": "2026-10-14T00:17:00.3654840Z",
+      "sha256": "777F46CD002F3D7DCFD31434F98BCB256660D7385CC94AB1A94F57752EEC83F1"
+    },
+    {
+      "path": "Source/Flightline/FlightlineCockpit.cpp",
+      "bytes": 2348,
+      "modified_utc": "2026-10-13T12:07:46.1263554Z",
+      "sha256": "9F73FF4F0256DE402FF0F60B44E432509690BE7E12070DD860D744553ED422F2"
+    },
+    {
+      "path": "Source/Flightline/FlightlineCockpitGeometry.cpp",
+      "bytes": 36169,
+      "modified_utc": "2026-10-14T02:54:52.6182706Z",
+      "sha256": "7B3FB5160217351A893C7AA9DBFC2CBBB0E9A3AF4972998567BECD18394F46C5"
+    },
+    {
+      "path": "Source/Flightline/FlightlineCockpitDrawing.cpp",
+      "bytes": 13661,
+      "modified_utc": "2026-10-14T03:00:32.6919835Z",
+      "sha256": "47A97CB5927EA236F7BF623E0DBDE0119BB92696A029FD72B2621D978AB5D2BC"
+    },
+    {
+      "path": "Source/Flightline/CockpitLayout.h",
+      "bytes": 696,
+      "modified_utc": "2026-10-14T03:00:06.9068806Z",
+      "sha256": "5536399C7F491A8A8D9C422EB925338B10EBF77F3DF2E52D2F8258B4B6889AC0"
+    },
+    {
+      "path": "Source/Flightline/Tests/FlightlineMeshAutomation.cpp",
+      "bytes": 5062,
+      "modified_utc": "2026-10-14T02:56:55.0171693Z",
+      "sha256": "EDFD846F1BB5FB3C26D6DC5BD94F51E09C97376033342DA47ED83DC03EBEC0C7"
+    },
+    {
+      "path": "FdmRuntime/backend.py",
+      "bytes": 4679,
+      "modified_utc": "2026-10-07T11:14:23.4939121Z",
+      "sha256": "999A5E7C4A073175B6EA93E98CC4305390B01469505CB5275D334F400DE0F88B"
+    },
+    {
+      "path": "FdmRuntime/prepare-model.py",
+      "bytes": 2971,
+      "modified_utc": "2026-10-07T11:19:32.5477276Z",
+      "sha256": "4B3120BE3214BDB0CC027286459B6390FD0829E39EFC56465144675D332C6C76"
+    },
+    {
+      "path": "WindowsBuild/Flightline.exe",
+      "bytes": 171520,
+      "modified_utc": "2026-10-14T03:02:28.7399115Z",
+      "sha256": "B94C811B33C067C0A044FFBE9D14B8B60C2C0E1573BC1D57B2E91AC188D17757"
+    },
+    {
+      "path": "WindowsBuild/Flightline/Binaries/Win64/Flightline.exe",
+      "bytes": 332024832,
+      "modified_utc": "2026-10-14T03:02:12.1537405Z",
+      "sha256": "382269FA729E079CB436EAD1DA9B73A9DF4540E2A21B276A9698CE3BBC7BB538"
+    },
+    {
+      "path": "FdmRuntime/models/aircraft/c170b/c170b.xml",
+      "bytes": 37925,
+      "modified_utc": "2026-10-07T11:14:23.4939121Z",
+      "sha256": "4CE1225574C6172099D8206088C2DFD18725FCB71B4D58419E3492AA6BCCA727"
+    }
+  ]
+}

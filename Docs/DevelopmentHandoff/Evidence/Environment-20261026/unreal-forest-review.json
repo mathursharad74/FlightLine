@@ -1,0 +1,9 @@
+{
+	"trees": 104,
+	"shrubs": 45,
+	"grass": 47,
+	"screenshots_requested": 3,
+	"actual_forest_found": true,
+	"pawn_telemetry_modified": false,
+	"scope": "External camera at actual deterministic class9/10 forest instances inside existing rendered terrain; no invented tree placement or aircraft teleport."
+}

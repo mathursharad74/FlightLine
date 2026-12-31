@@ -1,0 +1,8 @@
+{
+	"menu_open": true,
+	"paused": true,
+	"cursor_released": true,
+	"controller_cursor_visible": true,
+	"resume_and_capture_blocked": true,
+	"scope": "Actual packaged Slate layout and menu handlers; physical keyboard/touchpad event delivery still requires interactive review."
+}

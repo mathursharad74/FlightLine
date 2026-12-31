@@ -1,0 +1,281 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Flightline static scenery: private S3 Standard with a public read-only CloudFront HTTPS endpoint. No game server or client credentials.",
+  "Resources": {
+    "SceneryBucket": {
+      "Type": "AWS::S3::Bucket",
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "Properties": {
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "BlockPublicPolicy": true,
+          "IgnorePublicAcls": true,
+          "RestrictPublicBuckets": true
+        },
+        "OwnershipControls": {
+          "Rules": [
+            {
+              "ObjectOwnership": "BucketOwnerEnforced"
+            }
+          ]
+        },
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256"
+              }
+            }
+          ]
+        },
+        "LifecycleConfiguration": {
+          "Rules": [
+            {
+              "Id": "AbortIncompleteUploads",
+              "Status": "Enabled",
+              "AbortIncompleteMultipartUpload": {
+                "DaysAfterInitiation": 7
+              }
+            }
+          ]
+        },
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "FlightlineScenery"
+          }
+        ]
+      },
+      "Condition": "CreateStorage"
+    },
+    "OriginAccess": {
+      "Type": "AWS::CloudFront::OriginAccessControl",
+      "Properties": {
+        "OriginAccessControlConfig": {
+          "Name": {
+            "Fn::Sub": "${AWS::StackName}-s3-oac"
+          },
+          "OriginAccessControlOriginType": "s3",
+          "SigningBehavior": "always",
+          "SigningProtocol": "sigv4"
+        }
+      }
+    },
+    "BinaryCachePolicy": {
+      "Type": "AWS::CloudFront::CachePolicy",
+      "Properties": {
+        "CachePolicyConfig": {
+          "Name": {
+            "Fn::Sub": "${AWS::StackName}-binary-cache"
+          },
+          "MinTTL": 0,
+          "DefaultTTL": 86400,
+          "MaxTTL": 31536000,
+          "ParametersInCacheKeyAndForwardedToOrigin": {
+            "EnableAcceptEncodingGzip": false,
+            "EnableAcceptEncodingBrotli": false,
+            "CookiesConfig": {
+              "CookieBehavior": "none"
+            },
+            "HeadersConfig": {
+              "HeaderBehavior": "none"
+            },
+            "QueryStringsConfig": {
+              "QueryStringBehavior": "none"
+            }
+          }
+        }
+      }
+    },
+    "SceneryDistribution": {
+      "Type": "AWS::CloudFront::Distribution",
+      "Properties": {
+        "DistributionConfig": {
+          "Enabled": true,
+          "Comment": "Flightline read-only scenery; public CDN, private S3 origin",
+          "PriceClass": "PriceClass_100",
+          "HttpVersion": "http2and3",
+          "IPV6Enabled": true,
+          "Origins": [
+            {
+              "Id": "private-s3",
+              "DomainName": {
+                "Fn::If": [
+                  "CreateStorage",
+                  {
+                    "Fn::GetAtt": [
+                      "SceneryBucket",
+                      "RegionalDomainName"
+                    ]
+                  },
+                  {
+                    "Fn::Sub": "${ExistingBucketName}.s3.${AWS::Region}.${AWS::URLSuffix}"
+                  }
+                ]
+              },
+              "OriginAccessControlId": {
+                "Ref": "OriginAccess"
+              },
+              "S3OriginConfig": {
+                "OriginAccessIdentity": ""
+              }
+            }
+          ],
+          "DefaultCacheBehavior": {
+            "TargetOriginId": "private-s3",
+            "ViewerProtocolPolicy": "https-only",
+            "AllowedMethods": [
+              "GET",
+              "HEAD"
+            ],
+            "CachedMethods": [
+              "GET",
+              "HEAD"
+            ],
+            "Compress": false,
+            "CachePolicyId": {
+              "Ref": "BinaryCachePolicy"
+            }
+          },
+          "ViewerCertificate": {
+            "CloudFrontDefaultCertificate": true
+          }
+        },
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "FlightlineScenery"
+          }
+        ]
+      }
+    },
+    "SceneryBucketPolicy": {
+      "Type": "AWS::S3::BucketPolicy",
+      "Properties": {
+        "Bucket": {
+          "Fn::If": [
+            "CreateStorage",
+            {
+              "Ref": "SceneryBucket"
+            },
+            {
+              "Ref": "ExistingBucketName"
+            }
+          ]
+        },
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ReadOnlyFromThisDistribution",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "cloudfront.amazonaws.com"
+              },
+              "Action": "s3:GetObject",
+              "Resource": {
+                "Fn::If": [
+                  "CreateStorage",
+                  {
+                    "Fn::Sub": "${SceneryBucket.Arn}/*"
+                  },
+                  {
+                    "Fn::Sub": "arn:${AWS::Partition}:s3:::${ExistingBucketName}/*"
+                  }
+                ]
+              },
+              "Condition": {
+                "StringEquals": {
+                  "AWS:SourceArn": {
+                    "Fn::Sub": "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${SceneryDistribution}"
+                  }
+                }
+              }
+            },
+            {
+              "Sid": "DenyUnencryptedTransport",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": "s3:*",
+              "Resource": [
+                {
+                  "Fn::If": [
+                    "CreateStorage",
+                    {
+                      "Fn::GetAtt": [
+                        "SceneryBucket",
+                        "Arn"
+                      ]
+                    },
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:s3:::${ExistingBucketName}"
+                    }
+                  ]
+                },
+                {
+                  "Fn::If": [
+                    "CreateStorage",
+                    {
+                      "Fn::Sub": "${SceneryBucket.Arn}/*"
+                    },
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:s3:::${ExistingBucketName}/*"
+                    }
+                  ]
+                }
+              ],
+              "Condition": {
+                "Bool": {
+                  "aws:SecureTransport": "false"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "BucketName": {
+      "Value": {
+        "Fn::If": [
+          "CreateStorage",
+          {
+            "Ref": "SceneryBucket"
+          },
+          {
+            "Ref": "ExistingBucketName"
+          }
+        ]
+      }
+    },
+    "DistributionId": {
+      "Value": {
+        "Ref": "SceneryDistribution"
+      }
+    },
+    "BaseUrl": {
+      "Value": {
+        "Fn::Sub": "https://${SceneryDistribution.DomainName}"
+      }
+    }
+  },
+  "Parameters": {
+    "ExistingBucketName": {
+      "Type": "String",
+      "Default": "",
+      "Description": "Reuse the private Flightline bucket retained after the account-verification rollback; blank creates a new bucket."
+    }
+  },
+  "Conditions": {
+    "CreateStorage": {
+      "Fn::Equals": [
+        {
+          "Ref": "ExistingBucketName"
+        },
+        ""
+      ]
+    }
+  }
+}

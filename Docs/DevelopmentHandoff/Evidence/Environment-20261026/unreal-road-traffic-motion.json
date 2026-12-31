@@ -1,0 +1,12 @@
+{
+	"seconds": 30.006158828735352,
+	"cars": 150,
+	"rendered_car_count": 134,
+	"camera_world_x_cm": -226044.10388115267,
+	"camera_world_y_cm": -314029.29955186293,
+	"camera_world_z_cm": 6717.9371948242188,
+	"camera": "Fixed external diagnostic camera centered on real rendered traffic; aircraft state unchanged.",
+	"total_actual_arc_travel_m": 40770.017438286915,
+	"moving": true,
+	"scope": "Actual component ticks and instance transforms; no fabricated bridge heights, paused aircraft."
+}

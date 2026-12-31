@@ -1,0 +1,14 @@
+# VR frame rate and tearing investigation
+User reports low frame rate/tearing in actual Quest session. Baseline accepted5000ft build aaf337a3. RTX5060 selected, tier0 default. Previous run scenery commits max51.12ms, preparations multiple seconds; timing not equivalent to compositor tearing diagnosis. Laptop10% battery/charging reported. Preserve controls, calibration, route altitude, source data and offline behavior. Measure focused stereo CPU/GPU/wall timing and hardware pressure; tune only supported bottleneck, compare and retain rollback. Missing tracked poses invalidate physical performance claims.
+
+## Baseline result
+Timed packaged VR run observed3720stereo frames but0tracked poses and0focused timing samples. Inconclusive for physical headset performance. Tier0 already enabled, ideal stereo3648x1872, secondary80. Current preparation/commit recovered to milliseconds after prior overloaded run closed; no causal fix established. No code/graphics/calibration changes promoted. GPU snapshot99%,5744MiB,1822MHz,39.89W; battery10%,charging. Await worn tracking/focus for valid comparison.
+
+## Worn baseline and rejected comparison
+First worn run:2311trackedframes,1947focused samples, flight running and joystick connected. Wall median27.625ms/p9528.711ms (~36.2appFPS); GPU median15.101ms/p9519.457ms, game counter27.277ms may include XR wait. No compositor/ASW delivery measurement. Head moved28cm/56.8deg. Temporary55primary/75secondary resolution comparison produced6751tracked but0focused samples, near-zero head motion and paused flight. It is NOT accepted as a performance improvement. Existing graphics defaults/executable/calibration unchanged; overrides process-local only. See comparison.json.
+
+## Focused resolution candidate
+55primary/75secondary:4227tracked frames,3491focused samples; wall13.927ms (~71.8FPS),GPUp9511.105ms vs baseline19.457. Aircraft paused, so not a moving-flight acceptance. Implement these scales only in Performance tier; retain Balanced/Sharper and desktop restore. Add unpaused focused sample count to prevent ambiguous qualification. Run native controls/profile regressions, installed input smoke, then actual focused moving flight and visual inspection before promotion.
+
+## Compiled candidate not accepted
+Candidate `9463c58214d9318e6e348ea9492c401843ae44c9c7e94f9b8feec9e5ef805afa`,45native passes. Only Performance55/75 plus focused-unpaused counter changed. Automated moving VR had1073tracked/710focused unpaused samples but wallp95182.249ms andmax900ms; rejected. Live driver screenshot callback consumes VR mirror capture, so fresh mirror absent; preserve failed artifacts rather than declare success. Normal path retry had311tracked but0focused/unpaused samples after focus loss; rejected. Candidate remains staged, accepted executable aaf337a3 unchanged. Ask wearer what Quest displayed on focus loss before another run. No tearing fix claim.

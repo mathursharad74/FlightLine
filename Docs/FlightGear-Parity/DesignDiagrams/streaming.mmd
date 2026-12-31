@@ -1,0 +1,13 @@
+flowchart TD
+    Move[Aircraft moves or selected start changes] --> Plan[Select wanted tiles and quality tiers]
+    Plan --> Queue[Queue nearest missing / changed tiles]
+    Queue --> Worker[Worker loads and validates local source data]
+    Worker --> Prepare[Prepare immutable geometry, mips and masks]
+    Prepare --> Current{Result still wanted at this quality?}
+    Current -->|No| Discard[Discard stale work / retire staging]
+    Current -->|Yes| Commit[Game thread creates a bounded scene chunk]
+    Commit --> More{Replacement complete?}
+    More -->|No| Commit
+    More -->|Yes| Swap[Reveal replacement; hide old tile]
+    Swap --> Retire[Retire old components over later ticks]
+    Retire --> Plan

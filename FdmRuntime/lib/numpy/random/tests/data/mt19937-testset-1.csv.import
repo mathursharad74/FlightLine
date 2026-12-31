@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cjm5geban3ht5"
+
+[deps]
+
+files=["res://fdm/lib/numpy/random/tests/data/mt19937-testset-1. 0xdeadbeaf.translation"]
+
+source_file="res://fdm/lib/numpy/random/tests/data/mt19937-testset-1.csv"
+dest_files=["res://fdm/lib/numpy/random/tests/data/mt19937-testset-1. 0xdeadbeaf.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

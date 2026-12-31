@@ -1,0 +1,164 @@
+{
+	"scope": "Fourteen rendered cabin inspection views, 40/60/85/105 degree horizontal FOV, including legal head-lean extremes. Each view settles for five seconds. Images require visual gap/clipping review; no pixel-based geometry completeness assertion.",
+	"adapter": "NVIDIA GeForce RTX 5060 Laptop GPU",
+	"rhi": "D3D12",
+	"fixtures": [],
+	"captures": [
+		{
+			"file": "cabin-forward-wide.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 1601201006,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": -10,
+			"head_yaw_degrees": 0,
+			"head_lean_cm": "X=0.000 Y=0.000 Z=0.000"
+		},
+		{
+			"file": "cabin-left.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 1907505115,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": -10,
+			"head_yaw_degrees": -90,
+			"head_lean_cm": "X=0.000 Y=0.000 Z=0.000"
+		},
+		{
+			"file": "cabin-right.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 308358276,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": -10,
+			"head_yaw_degrees": 90,
+			"head_lean_cm": "X=0.000 Y=0.000 Z=0.000"
+		},
+		{
+			"file": "cabin-rear.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 275167006,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": -10,
+			"head_yaw_degrees": 165,
+			"head_lean_cm": "X=0.000 Y=0.000 Z=0.000"
+		},
+		{
+			"file": "cabin-floor.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 797024456,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": -75,
+			"head_yaw_degrees": 0,
+			"head_lean_cm": "X=0.000 Y=0.000 Z=0.000"
+		},
+		{
+			"file": "cabin-roof.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 3272038855,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": 65,
+			"head_yaw_degrees": 0,
+			"head_lean_cm": "X=0.000 Y=0.000 Z=0.000"
+		},
+		{
+			"file": "cabin-lean-left.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 456922599,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": -10,
+			"head_yaw_degrees": -90,
+			"head_lean_cm": "X=-18.000 Y=-22.000 Z=12.000"
+		},
+		{
+			"file": "cabin-lean-right.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 2373280707,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": -10,
+			"head_yaw_degrees": 90,
+			"head_lean_cm": "X=18.000 Y=22.000 Z=12.000"
+		},
+		{
+			"file": "cabin-lean-forward-floor.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 3669479492,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": -70,
+			"head_yaw_degrees": 0,
+			"head_lean_cm": "X=18.000 Y=0.000 Z=-12.000"
+		},
+		{
+			"file": "cabin-lean-rear-roof.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 1510414063,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": 60,
+			"head_yaw_degrees": 165,
+			"head_lean_cm": "X=-18.000 Y=0.000 Z=12.000"
+		},
+		{
+			"file": "cabin-panel-close.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 777204177,
+			"horizontal_fov_degrees": 40,
+			"head_pitch_degrees": -18,
+			"head_yaw_degrees": 0,
+			"head_lean_cm": "X=0.000 Y=0.000 Z=0.000"
+		},
+		{
+			"file": "cabin-panel-oblique.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 1838536988,
+			"horizontal_fov_degrees": 60,
+			"head_pitch_degrees": -20,
+			"head_yaw_degrees": 35,
+			"head_lean_cm": "X=18.000 Y=0.000 Z=0.000"
+		},
+		{
+			"file": "cabin-door-left-framed.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 314861225,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": 0,
+			"head_yaw_degrees": -90,
+			"head_lean_cm": "X=0.000 Y=22.000 Z=0.000"
+		},
+		{
+			"file": "cabin-door-right-framed.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 777678773,
+			"horizontal_fov_degrees": 85,
+			"head_pitch_degrees": 0,
+			"head_yaw_degrees": 90,
+			"head_lean_cm": "X=0.000 Y=0.000 Z=0.000"
+		}
+	],
+	"elapsed_seconds": 73.767696402966976,
+	"gpu_timing_limit": "Missing or zero RHI cycles are omitted. Verify adapter and rendering settings in engine log; frame Dt includes game/render/vsync scheduling."
+}

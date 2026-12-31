@@ -1,0 +1,9 @@
+# Black highway surfaces
+
+User requests clear black highways. Change the existing mapped road ribbon material from blue-gray asphalt to neutral near-black, matte with suppressed specular glare. Preserve source route widths, terrain contact, moving traffic and regional/VR controls. No new geometry, runtime shader effects or added per-frame work. Cook and stage an isolated package, inspect an actual Boston/Fenway aerial view for dark road contrast and runtime material errors before promotion.
+
+Visual inspection exposed roads skipped at initial startup when neighbouring terrain was not resident. Add a debounced refresh after active terrain count settles across consecutive3s polls; reuse existing asynchronous preparation and0.5ms commit slices. Movement refresh remains unchanged. Extra49s diagnostic duration permits terrain/road settling before capture.
+
+Additional root cause: traffic_eligible excludes long one-way/unresolved-bridge routes, including major highways. Permit MassDOT class1/2 visual ribbons independently of traffic eligibility, retaining facility3/4/11/12 exclusions. Skip water-level quads (source ground<=5cm); no claimed bridge deck reconstruction. Traffic eligibility unchanged. Existing native fixture now uses a class1 route with traffic_eligible=false and still excludes facility3.
+
+Acceptance:27native tests0warnings. Actual cooked Boston/Fenway view inspected with30,989published road quads; highway contrast clearly improved. Some ribbon gaps remain from ground-only height/slope checks and unresolved spans. Final Boston9.917km flight:17.761msmedian/19.604msp95/35.191msmax. Installed WindowsBuild-VR-Candidate; rollback WindowsBuild-VR-Previous-Highways-20261215. Saved joystick calibration/session preserved. Physical VR review pending. Report Saved/Validation/BlackHighways-20261215/release.json.

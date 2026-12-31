@@ -1,0 +1,11 @@
+# Smooth shoreline edges —18December2026
+
+User requests edges without jagged steps, following beach work. Smooth mapped shoreline rendering; no decorative rocks/pebbles. Existing1024binary coverage over~10km tiles quantizes coastlines. Rebuild sea-clip coverage from the same cached vectors using supersampled rasterization and area-filtered2048coverage; retain2048near-view masks,1024midrange,512far. Do not blur/resculpt source polygons, erase docks/islands/courtyards, alter measured heights/nodata, add coplanar ribbons, or use stochastic/dithered transparency. Existing opaque masked material, water/beach appearance, controls/calibration/offline policy remain.
+
+Validate analytical curved-edge and rectangular-pier fixtures, source/image identities and height preservation, native regressions, same actual close/overhead coastal frames and moving Boston frame times. Compare to accepted beach-only frames; no need to rerun an unchanged reference. Publish code and loose shoreline data together with rollback; cooked shaders remain unchanged. Source cartographic generalization remains a limit, not a claim of surveyed smoothness or all-edge artifact elimination.
+
+Distance-field refinement: seed from4096 area coverage, store2048 vector signed distance in the narrow edge band;85/255 represents the unchanged mapped boundary and matches both existing masked-material cutoff and HeightAt. Preserve area coverage for subpixel isolated features. Bilinear reconstruction reduces staircase contours without source-polygon smoothing, additional materials or temporal dithering. The scaled analytical curve/pier fixture is a reconstruction test, not a surveyed real-world accuracy measurement.
+
+Published:158sea masks,154lake hashes unchanged; matched actual views and43native checks passed.120second flight median16.7119ms, no warm33ms/50ms stalls, median ratio1.0011/GPU p95ratio0.9989 against beach release. Cooked containers unchanged. See Saved/Validation/ShoreEdges-20261218/release.json and visual-review.json; prior area-only pass preserved separately.
+
+Published smoke passed:1195connected joystick samples, primary axis ownership error0, calibration/session/display settings byte-preserved. Existing released stick reports roll~-0.0401; no silent recalibration. Game remains paused after diagnostic closure.

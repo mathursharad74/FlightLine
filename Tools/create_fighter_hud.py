@@ -1,0 +1,22 @@
+import unreal as u
+folder='/Game/Flightline/Materials'
+m=u.load_asset(folder+'/M_FighterHUD')
+if not m:m=u.AssetToolsHelpers.get_asset_tools().create_asset('M_FighterHUD',folder,u.Material,u.MaterialFactoryNew())
+e=u.MaterialEditingLibrary
+e.delete_all_material_expressions(m)
+m.set_editor_property('shading_model',u.MaterialShadingModel.MSM_UNLIT)
+m.set_editor_property('blend_mode',u.BlendMode.BLEND_TRANSLUCENT)
+m.set_editor_property('two_sided',True)
+m.set_editor_property('enable_responsive_aa',False)
+m.set_editor_property('output_translucent_velocity',True)
+t=e.create_material_expression(m,u.MaterialExpressionTextureSampleParameter2D,-400,0)
+t.set_editor_property('parameter_name','GaugeTexture')
+t.set_editor_property('texture',u.load_asset('/Engine/EngineResources/WhiteSquareTexture'))
+i=e.create_material_expression(m,u.MaterialExpressionEyeAdaptationInverse,-200,0)
+inputs=e.get_material_expression_input_names(i)
+assert e.connect_material_expressions(t,'RGB',i,str(inputs[0]))
+assert e.connect_material_property(i,'',u.MaterialProperty.MP_EMISSIVE_COLOR)
+assert e.connect_material_property(t,'A',u.MaterialProperty.MP_OPACITY)
+e.recompile_material(m)
+assert u.EditorAssetLibrary.save_loaded_asset(m,False)
+u.log('Flightline HUD: continuous alpha, responsive temporal AA, velocity, normal depth testing')

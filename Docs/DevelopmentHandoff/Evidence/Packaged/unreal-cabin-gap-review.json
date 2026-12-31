@@ -1,0 +1,142 @@
+{
+	"scope": "Twelve rendered cabin inspection views, 40/60/105 degree horizontal FOV, including legal head-lean extremes. Each view settles for five seconds. Images require visual gap/clipping review; no pixel-based geometry completeness assertion.",
+	"adapter": "NVIDIA GeForce RTX 5060 Laptop GPU",
+	"rhi": "D3D12",
+	"fixtures": [],
+	"captures": [
+		{
+			"file": "cabin-forward-wide.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 370213424,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": -10,
+			"head_yaw_degrees": 0,
+			"head_lean_cm": "X=0.000 Y=0.000 Z=0.000"
+		},
+		{
+			"file": "cabin-left.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 1743341947,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": -10,
+			"head_yaw_degrees": -90,
+			"head_lean_cm": "X=0.000 Y=0.000 Z=0.000"
+		},
+		{
+			"file": "cabin-right.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 3282181460,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": -10,
+			"head_yaw_degrees": 90,
+			"head_lean_cm": "X=0.000 Y=0.000 Z=0.000"
+		},
+		{
+			"file": "cabin-rear.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 776540507,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": -10,
+			"head_yaw_degrees": 165,
+			"head_lean_cm": "X=0.000 Y=0.000 Z=0.000"
+		},
+		{
+			"file": "cabin-floor.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 4017464270,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": -75,
+			"head_yaw_degrees": 0,
+			"head_lean_cm": "X=0.000 Y=0.000 Z=0.000"
+		},
+		{
+			"file": "cabin-roof.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 3806923143,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": 65,
+			"head_yaw_degrees": 0,
+			"head_lean_cm": "X=0.000 Y=0.000 Z=0.000"
+		},
+		{
+			"file": "cabin-lean-left.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 4041479686,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": -10,
+			"head_yaw_degrees": -90,
+			"head_lean_cm": "X=-18.000 Y=-22.000 Z=12.000"
+		},
+		{
+			"file": "cabin-lean-right.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 3049659642,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": -10,
+			"head_yaw_degrees": 90,
+			"head_lean_cm": "X=18.000 Y=22.000 Z=12.000"
+		},
+		{
+			"file": "cabin-lean-forward-floor.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 3811228594,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": -70,
+			"head_yaw_degrees": 0,
+			"head_lean_cm": "X=18.000 Y=0.000 Z=-12.000"
+		},
+		{
+			"file": "cabin-lean-rear-roof.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 1170167933,
+			"horizontal_fov_degrees": 105,
+			"head_pitch_degrees": 60,
+			"head_yaw_degrees": 165,
+			"head_lean_cm": "X=-18.000 Y=0.000 Z=12.000"
+		},
+		{
+			"file": "cabin-panel-close.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 3994894463,
+			"horizontal_fov_degrees": 40,
+			"head_pitch_degrees": -18,
+			"head_yaw_degrees": 0,
+			"head_lean_cm": "X=0.000 Y=0.000 Z=0.000"
+		},
+		{
+			"file": "cabin-panel-oblique.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 3664365723,
+			"horizontal_fov_degrees": 60,
+			"head_pitch_degrees": -20,
+			"head_yaw_degrees": 35,
+			"head_lean_cm": "X=18.000 Y=0.000 Z=0.000"
+		}
+	],
+	"elapsed_seconds": 63.237742599099874,
+	"gpu_timing_limit": "Missing or zero RHI cycles are omitted. Verify adapter and rendering settings in engine log; frame Dt includes game/render/vsync scheduling."
+}

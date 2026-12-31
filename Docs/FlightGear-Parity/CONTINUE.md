@@ -1,0 +1,7 @@
+# Continue this project
+
+Use $flightline-development in the Flightline project. Read Docs/FlightGear-Parity/START-HERE.md and STATUS.json. Run Tools/audit_parity.py for the target domain, then implement the next dependency-ready IDs from requirements.json. Keep Boston the hub and the full MA/NY/VT/CT/RI/NH region as the target. Current count:163 required criteria,60partial,103open,0checked. The skill and architecture preserve the existing Unreal/F-16/offline input contracts. Reference runtime installation and immutable FlightGear source/data pinning remain open M0 work. Do not announce recreation or six-state coverage based on the docs or the legacy MA pack.
+
+Detailed design baseline (2 December 2026): read Specifications/INDEX.md, then query Specifications/traceability.json for selected parent IDs and their individual boundary/failure fixtures. Read the linked system/interface/subsystem sections and resolve dependent decisions before implementation. Run Tools/validate_specifications.py for document integrity; use Tools/audit_parity.py for implementation-evidence gaps. Neither a design trace nor a documentary check closes a game requirement.
+
+For VR work, query domain VR (20 OPEN rows) and read Specifications/VR-QUEST-LINK.md plus ICD-09 and D-010. Use physical Quest 3S over USB Meta Link, not wireless or desktop mirroring, for acceptance; preserve current desktop controls and package.

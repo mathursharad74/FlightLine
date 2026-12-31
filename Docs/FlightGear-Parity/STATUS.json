@@ -1,0 +1,811 @@
+{
+  "updated": "2026-12-31",
+  "phase": "Optional compact cloud client prepared; full offline retained; hosting unconfigured",
+  "requirements": 175,
+  "checked": 0,
+  "claimed_parity": false,
+  "reference_runtime_audited": false,
+  "immutable_reference_commit": null,
+  "current_runtime": "WindowsBuild-VR-Candidate/Flightline.exe: MA, NY, VT, CT, RI, NH, MI, Ontario and Quebec;25542 mapped settlement entries,25637740 mapped building parts,2973 source open aviation facilities; measured terrain, schematic cartography/buildings and optional airport locators. Existing aircraft, controls, unlimited fuel and VR code retained.",
+  "next": "Implement and verify LAN-only installer/scenery host at192.168.1.5:8766, separate LAN installer and scoped firewall access; AWS CloudFront remains pending verification.",
+  "milestones": {
+    "M0": "OPEN",
+    "M1": "OPEN",
+    "M2": "OPEN",
+    "M3": "OPEN",
+    "M4": "OPEN",
+    "M5": "OPEN",
+    "M6": "OPEN",
+    "M7": "OPEN",
+    "MVR": "OPEN"
+  },
+  "partial": 60,
+  "open": 115,
+  "audit_tool": "Tools/audit_parity.py",
+  "audit_tests_passed": 5,
+  "specifications": {
+    "index": "Specifications/INDEX.md",
+    "system_requirements": 31,
+    "interface_contracts": 10,
+    "traced_parents": 175,
+    "individual_boundary_fixtures": 175,
+    "verification_procedures": 27,
+    "unresolved_decisions": 10,
+    "document_review": "Specifications/REVIEW.json",
+    "game_tests_executed_this_pass": false
+  },
+  "active_work_unit": "Specifications/LAN-HOSTING.md",
+  "current_release": {
+    "binary_sha256": "aaf337a35ed9358441955610c18af87b95ab546d46d815b99de5323f9aacd241",
+    "report": "Saved/Validation/GuideAltitude5000-20261219/release.json",
+    "native_tests_passed": 45,
+    "physical_headset_acceptance": "NOT_REPEATED_THIS_BUILD",
+    "rollback": "Saved\\Rollback\\GuideAltitude5000-20261219\\Playable",
+    "seasonal_index_sha256": "5dab5a27330c467d216f9e671c6c92320a252da580e72c20ad24968958df0066"
+  },
+  "vr": {
+    "target": "Quest 3S over USB Meta Link / OpenXR PC-VR",
+    "requirements": 20,
+    "implemented": true,
+    "physical_headset_tested": true,
+    "specification": "Specifications/VR-QUEST-LINK.md",
+    "next": "Review new terrain in worn Quest USB Link when comfortable; USB/soak/native cadence qualification remains open",
+    "accepted": false,
+    "candidate": "WindowsBuild-VR-Candidate/Flightline.exe",
+    "native_tests_passed": 26,
+    "evidence": "Saved/Validation/VR-20261214",
+    "limitations": [
+      "Physical optimized run tracked3008frames; GPU p9517.63ms/wall p9528.04ms, native72Hz target not met",
+      "USB qualification, compositor delivery, ASW and60-minute soak not completed",
+      "Ground road overlap fixed and tested; other shimmering not certified absent"
+    ],
+    "latest_physical_report": "Saved/Validation/VRStutter-20261214/Headset/unreal-vr-session.json",
+    "wearer_feedback": "Much smoother and playable",
+    "profile": {
+      "name": "Performance default",
+      "primary_percentage": 65,
+      "xr_percentage": 80,
+      "tsr_history_percentage": 100
+    },
+    "physical_headset_tested_current_terrain_build": false,
+    "latest_physical_report_applies_to": "Historical pre-terrain build; not acceptance of current renderer"
+  },
+  "controls_visuals": {
+    "command_gain": 1.5,
+    "full_command_stick_fraction": 0.6666666666666666,
+    "neutral_calibration_preserved": true,
+    "animations": "Solver-driven ailerons and stabilators; visible cockpit side-stick",
+    "visual_stick_travel_degrees": 12,
+    "visual_stick_scope": "Deliberately visible animation, not exact F16 force-sensing hardware travel",
+    "evidence": "Saved/Validation/ControlsVisuals-20261214",
+    "ground_fix": "Hide staging and retired road meshes; publish replacement without coplanar overlap",
+    "package_sha256": "55ee931622758a04015be8218487e14ccc859e5953b1a423d2f3b3447db292b6",
+    "release_report": "Saved/Validation/ControlsVisuals-20261214/release.json"
+  },
+  "water_city": {
+    "report": "Saved/Validation/WaterCity-20261215/release.json",
+    "package_sha256": "ceb30223359e7400047548abd94a666b44de0be2613f8a36552bcea77e0b2c08",
+    "native_tests_passed": 24,
+    "retired_flat_aerials": 61,
+    "traffic_handover_ms": {
+      "before": 1.7598000122234225,
+      "after": 0.929499976336956
+    },
+    "headset_verified": false,
+    "upscaler": "TSR"
+  },
+  "runway_highway_work": {
+    "package": "WindowsBuild-VR-Candidate",
+    "binary_sha256": "421644f5495cb939d30dbbf9a0490efd5584421dbcf0813d0999081b60be6faa",
+    "native_tests_passed": 24,
+    "scope": "Six Logan runways only; 20-statute-mile locator LOD is navigation assistance, not all-weather physical-light certification; regional airports not added.",
+    "validation": "Saved/Validation/Runways-20261215",
+    "headset_validation": "Not performed this pass",
+    "native_report": "Saved/Validation/Runways-20261215/native-tests.json",
+    "lighting_report": "Saved/Validation/Runways-20261215/Final/unreal-runway-lighting.json",
+    "daylight_capture": "Saved/Validation/Runways-20261215/Final/route-Logan.png",
+    "performance_report": "Saved/Validation/WaterCity-20261215/RunwaysHighwaysFinal/unreal-live-flight-performance.json"
+  },
+  "regional_terrain": {
+    "implemented": true,
+    "states": [
+      "MA",
+      "VT",
+      "NH",
+      "NY"
+    ],
+    "terrain_tiles": 1729,
+    "native_resolution_m": "approximately23\u00e2\u20ac\u201c31",
+    "report": "Saved/Validation/Northeast-20261215/release.json",
+    "binary_sha256": "9685f7bf9640f3134a7422b3fa8261834509733d55f91b4ada7eed89de249fb1",
+    "staged_files_hash_verified": 5704,
+    "native_tests_passed": 26,
+    "source_holdouts": 84,
+    "legacy_aerial_hidden_Boston": "61/61",
+    "calibration_preserved": true,
+    "coverage_note": "All mapped land nodes covered in recorded coastline mask; generalized shoreline/tiny-feature and survey accuracy limits remain",
+    "detailed_multistate_scenery_complete": false,
+    "physical_current_build_headset_review": false,
+    "rollback": "WindowsBuild-VR-Previous-Terrain-20261215",
+    "next": "Wearer review; detailed regional cities/airports, coastline refinement and curved-Earth/geoid contracts"
+  },
+  "landmark_labels": {
+    "package": "WindowsBuild-VR-Candidate",
+    "binary_sha256": "28293fbffbd950d196492002c5c7d34784da97614aac06a87a08881a8211b976",
+    "rollback": "WindowsBuild-VR-Previous-Labels-20261215",
+    "regional_files_hash_verified": 5705,
+    "catalog": {
+      "features": 8541,
+      "mountains": 8482,
+      "stadiums": 59,
+      "unique_source_ids": true,
+      "finite_coordinates_and_native_heights": true,
+      "six_known_landmarks_present": true,
+      "packaged_catalog_matches": true,
+      "explicit_historical_names_removed": true,
+      "catalog_sha256": "11754c9098598f2c6c2b573ef7a9560a0e8abc068ef5dea87cb0b10f4b0ac7b5"
+    },
+    "native_tests_passed": 27,
+    "joystick_calibration_preserved": true,
+    "visual_review": [
+      "Washington.png - readable names above peaks",
+      "Stadium.png - Fenway label above source location, depth occluded by buildings"
+    ],
+    "physical_headset_label_review": false,
+    "flight_wall_frame": {
+      "samples": 2815,
+      "median_ms": 17.739400267601013,
+      "p95_ms": 19.468102604150772,
+      "p99_ms": 21.893300116062164,
+      "max_ms": 32.84969925880432,
+      "over_100ms": 0,
+      "over_250ms": 0
+    },
+    "limits": [
+      "catalog not comprehensive/current-brand guarantee",
+      "labels do not add detailed stadium models",
+      "physical VR text legibility pending"
+    ]
+  },
+  "black_highways": {
+    "package": "WindowsBuild-VR-Candidate",
+    "binary_sha256": "7d249c4fc51032a43767eb9a6f0be3e0614b4ce8355b6995f1ec8ccedec065f7",
+    "material_asset_sha256": "039062df270e893d39670a846d77633ac99069dfd2f63787d74443c184f03195",
+    "material": {
+      "base_color_linear": [
+        0.004,
+        0.004,
+        0.004
+      ],
+      "roughness": 1,
+      "specular": 0
+    },
+    "native_tests_passed": 27,
+    "visual_review": "Actual cooked Stadium.png inspected: black highway ribbons clearly distinguishable from pale aerial terrain; remaining ground-only gaps are visible, no claim of bridge-deck reconstruction",
+    "flight_wall_frame": {
+      "samples": 2807,
+      "median_ms": 17.7605003118515,
+      "p95_ms": 19.60359886288643,
+      "p99_ms": 28.89379858970642,
+      "max_ms": 35.19119694828987,
+      "over_100ms": 0,
+      "over_250ms": 0
+    },
+    "joystick_calibration_and_session_preserved": true,
+    "rollback": "WindowsBuild-VR-Previous-Highways-20261215",
+    "physical_current_headset_review": false,
+    "scope": "Existing MA mapped highway rendering; no new other-state road geometry; traffic routing safety unchanged"
+  },
+  "road_bridge_continuity": {
+    "package": "WindowsBuild-VR-Candidate",
+    "binary_sha256": "805c5eac18efb49eaff671f556322148f54df492be22b79fcc077299ca3a674e",
+    "rollback": "WindowsBuild-VR-Previous-Bridges-20261215",
+    "regional_files_sha256_verified": 5706,
+    "native_tests_passed": 28,
+    "native_test_warnings": 0,
+    "data_validation": {
+      "catalog_features": 6355,
+      "unique_ids_and_finite_geometry": true,
+      "all_source_ids_retained": true,
+      "Zakim_dimensions_present": true,
+      "Tobin_pieces_share_level_elevations": true,
+      "Tobin_source_axis_adjustment_recorded": true,
+      "staged_data_matches": true,
+      "sha256": "0b8ede47fc5315ce4f7e5a2b9609b199118828b65732b19a06e1248d748b401c",
+      "height_scope": "2D official alignments; elevations/widths/approaches generic inferred visual reconstruction except cited landmark dimensions, not survey or navigation clearance certification"
+    },
+    "visual_review": [
+      {
+        "file": "Rendered/bridge-review-0.png",
+        "sha256": "07eb8912c6c7560653a958fe8a01d8a1a946e781641a2d16d2f1d0f4cf092906",
+        "reviewed": true
+      },
+      {
+        "file": "Rendered/bridge-review-1.png",
+        "sha256": "307e42fb691d3e82c9453ee0d2223cf20bd89ac1da016295632e47e9f2a1067c",
+        "reviewed": true
+      },
+      {
+        "file": "Rendered/bridge-review-2.png",
+        "sha256": "38e3ab4a0efcb527ed25a4506d3de3b78f6157a7d147d945f820c8c70aa00722",
+        "reviewed": true
+      },
+      {
+        "file": "Rendered/bridge-review-3.png",
+        "sha256": "1d78603338fb03ef96ee44bb645e6a76a5e7b88c8a9bb64f47b0768490cd2cee",
+        "reviewed": true
+      }
+    ],
+    "rendered_scene": {
+      "region": "Boston",
+      "scope": "Actual packaged terrain stream and rendered view; stationary diagnostic camera, not headset or moving-flight acceptance. Target camera uses published approximate summit height only to aim; geometry stays source-backed.",
+      "legacy_aerial_total": 61,
+      "legacy_aerial_hidden": 61,
+      "road_quads": 56201,
+      "road_max_slice_ms": 3.5303980112075806,
+      "road_max_commit_ms": 3.225299995392561,
+      "active_tiles": 346,
+      "remaining_queue": 0,
+      "max_commit_ms": 5.653199972584844,
+      "summit_rendered_height_available": true,
+      "summit_rendered_height_m": 2.9753775596618652,
+      "wall_median_ms": 12.772198766469955,
+      "wall_p95_ms": 14.19130340218544,
+      "wall_max_ms": 17.58969947695732
+    },
+    "flight_wall_frame": {
+      "samples": 3332,
+      "median_ms": 14.987800270318985,
+      "p95_ms": 18.02070066332817,
+      "p99_ms": 19.972000271081924,
+      "max_ms": 45.407600700855255,
+      "over_100ms": 0,
+      "over_250ms": 0
+    },
+    "flight_distance_m": 9912.644547139893,
+    "hitches_over_50ms": [],
+    "before_fix_report": "flight-before-publish-fix.json",
+    "saved_controls_session_graphics_preserved": true,
+    "physical_current_build_headset_review": false,
+    "limits": [
+      "Generic bridge widths/heights and approaches inferred from official2Dalignments/native terrain; landmark dimensions used where available, not engineering survey fidelity",
+      "Decorative bridges; no new bridge collision/flight-ground physics",
+      "Existing MA road network scope; other-state road networks are not added",
+      "10km major and3.5kmminor road stream limits, mapped nodata/tunnel/source omissions retained",
+      "No exhaustive every-road/bridge or current-build physical headset acceptance"
+    ]
+  },
+  "relief_coast_asphalt": {
+    "date": "2026-12-15",
+    "package": "WindowsBuild-VR-Candidate/Flightline.exe",
+    "binary_sha256": "3e9cc2e47d702619f512e6d716f8683143837e351296985cc4b8c22804f7b11b",
+    "previous_package": "WindowsBuild-VR-Previous-ReliefCoast-20261215",
+    "native_tests": 30,
+    "native_failed": 0,
+    "data_audit": {
+      "passed": true,
+      "checks": [
+        {
+          "native_elevation_and_landmask_hashes_unchanged": 1729
+        },
+        {
+          "quality_tiles": 1122,
+          "sampled_distance_budgets_pass": true
+        },
+        {
+          "shoreline_tiles": 312,
+          "charles_zakim_logan_atlantic_controls_pass": true
+        },
+        {
+          "staged_files_match": 6020,
+          "source_tree_manifest_sha256": "cbbe8208c65b28a00193731f36ccc5c31f9c62df3f22b48d8755f2e0f25961c7"
+        },
+        {
+          "original_texture_hashes": 4
+        }
+      ]
+    },
+    "visually_inspected": {
+      "bridge-review-0.png": "14f7b5d1c1e82124a3736ea977f29b8ff75337d521daf2bde281e43841d91fd8",
+      "bridge-review-1.png": "a65a69e1b21c4e349f272e4c9cbbcf96d6b062559b686ca834ca9db6e7bcdbf2",
+      "bridge-review-2.png": "0e114665f9701547f25ee5ba547e8ab65e262d59d16b504e1cbffc8351cc5a1c",
+      "bridge-review-3.png": "953852b330d83e0534ef1216f6794206a56b04f096bb29c4f44d9ada1c533eba",
+      "region-Washington.png": "dfb7ce95c37fa2fc3e056965c0f71ae406c77231d1bf9962a7b82ddddb403db7",
+      "region-Mansfield.png": "14aa188102f56573c8f936f2d30ad945ec260b62e8cf564b83f3fb55c528f754"
+    },
+    "moving_flights": {
+      "Boston": {
+        "distance_m": 9915.400705604074,
+        "wall_frame": {
+          "samples": 2337,
+          "median_ms": 21.327998489141464,
+          "p95_ms": 23.955300450325012,
+          "p99_ms": 33.248499035835266,
+          "max_ms": 37.58310154080391,
+          "over_100ms": 0,
+          "over_250ms": 0
+        },
+        "hitches_over_50ms": []
+      },
+      "Washington": {
+        "distance_m": 10215.73334494452,
+        "wall_frame": {
+          "samples": 2882,
+          "median_ms": 17.270900309085846,
+          "p95_ms": 19.66959983110428,
+          "p99_ms": 30.46160191297531,
+          "max_ms": 32.65810012817383,
+          "over_100ms": 0,
+          "over_250ms": 0
+        },
+        "hitches_over_50ms": []
+      }
+    },
+    "saved_controls_session_graphics_preserved": true,
+    "physical_headset_review": false,
+    "failed_iteration": "flight-before-upload-guard.json",
+    "limits": [
+      "NAVD88 source heights are unchanged; native grid approximately23-31m, source uncertainty retained",
+      "Quadrant summit loss bounds are sampled LOD criteria, not maximum error over every terrain point",
+      "Fine MA municipal/selected coastal hydrography; Census shoreline outside MA remains generalized; artificial docks/corners retained",
+      "18cm low-coast visual apron; raw flight physics DEM unchanged; no new collision",
+      "Matte asphalt textures add detail; desktop Boston median frame time is slower than previous bridge-only build; no VR performance/comfort claim",
+      "Existing detailed roads/airports primarily MA; full six-state scenery and FlightGear parity remain incomplete"
+    ]
+  },
+  "unlimited_fuel": {
+    "enabled_by_default": true,
+    "method": "JSBSim native propulsion/fuel_freeze set on every reset; finite tank contents and mass retained",
+    "backend_sha256": "a518a4d6dfbe05886ab58ee0bf1e22ae7f6cfc88b25eaaac3e49c4dc1c4686f0",
+    "rollback": "Saved/Validation/UnlimitedFuel-20261215/backend-before.py",
+    "source_and_packaged_checks_each": 7,
+    "packaged_transport": "8/8 passed",
+    "fighter_regression": "passed",
+    "limits": "Backend integration tested; simulator not launched interactively; no graphics/control changes"
+  },
+  "montreal_guides": {
+    "package": "WindowsBuild-VR-Candidate/Flightline.exe",
+    "binary_sha256": "86b7d44b24644db8c130e009036294b6364ea9cc90c8aba98e2cda84bb63e476",
+    "backend_sha256": "a518a4d6dfbe05886ab58ee0bf1e22ae7f6cfc88b25eaaac3e49c4dc1c4686f0",
+    "route": "KBOS-CYUL WGS84 shortest geodesic",
+    "gates": 112,
+    "center_altitude_ft_msl": 10000,
+    "center_altitude_m": 3048,
+    "max_spacing_nm": 2,
+    "width_m": 600,
+    "height_m": 240,
+    "visible_preview_limit": 12,
+    "toggle": "H",
+    "native_tests_passed": 31,
+    "warnings": "One editor connectivity-probe HTTP timeout, unrelated to route assertions; all tests passed",
+    "rendered_views_visually_inspected": {
+      "route-guide-0.png": "576ea7b2de3f8c8ec69c5cb568d9052408a45c6fcd75f5ae324506cafef8a561",
+      "route-guide-1.png": "dab4b1997c38f2a7b1d33e17df0a47863a2562d3e2607881d1ebe59c9cf913a5",
+      "route-guide-2.png": "7ae48e71a650b98e3796bbb1053969e9a69f6ba26f5bb6e89f1d94c584a326e6"
+    },
+    "moving_flight_distance_m": 9882.437295773527,
+    "moving_flight_wall_frame": {
+      "samples": 2345,
+      "median_ms": 21.323297172784805,
+      "p95_ms": 23.784101009368896,
+      "p99_ms": 33.99910032749176,
+      "max_ms": 37.88650035858154,
+      "over_100ms": 0,
+      "over_250ms": 0
+    },
+    "hitches_over_50ms": [],
+    "controls_and_settings_preserved": true,
+    "unlimited_fuel_preserved": true,
+    "rollback": "WindowsBuild-VR-Previous-Montreal-20261215",
+    "limits": [
+      "Last gate is10,000ft MSL above CYUL reference point; no descent/landing guidance",
+      "Quebec terrain and Montreal airport/city are not modeled by this feature",
+      "Geographic route tests plus start/middle/end rendered inspection; not a complete end-to-end physical flight or current-build headset comfort acceptance",
+      "Existing flat AEQD/NAVD88 presentation, not curved-Earth/geoid rendering"
+    ]
+  },
+  "alpine_snow": {
+    "package": "WindowsBuild-VR-Candidate/Flightline.exe",
+    "binary_sha256": "abdd51c0f0e58b04b41504848ec168b0c5ed1d30c669fdf216ebdfed86f5673b",
+    "terrain_material_sha256": "e20d749673da6a71d34e5d786937fd520141e7a1392213ffcd62d402fb8b8358",
+    "method": "Original winter summit color layer from native-grid slope, latitude and elevation; broad world-space800m mipmapped shading, matte roughness",
+    "snow_onset_m_range": [
+      1015,
+      1180
+    ],
+    "vertical_blend_range_m": 400,
+    "native_tests_passed": 32,
+    "native_warnings": 0,
+    "visually_inspected": {
+      "region-Washington.png": "195d7ccb34ab00a9966dd8ba972259e84b2b9c1c3ba4d41d9802a6df15082baf",
+      "region-Mansfield.png": "54593ea22fcd8b9f6cfb45c38b8633a041466c23984b47a94e03578bbff2b76b",
+      "region-Marcy.png": "4ef28e658ee86970dd4bb67ce2db7b0f5259f67651240cea76067e4e6d512601"
+    },
+    "moving_flights": {
+      "Washington": {
+        "distance_m": 10214.469073716382,
+        "wall_frame": {
+          "samples": 2868,
+          "median_ms": 17.32960343360901,
+          "p95_ms": 20.56889981031418,
+          "p99_ms": 30.492600053548813,
+          "max_ms": 32.22170099616051,
+          "over_100ms": 0,
+          "over_250ms": 0
+        },
+        "hitches_over_50ms": []
+      },
+      "Boston": {
+        "distance_m": 9915.4979289031,
+        "wall_frame": {
+          "samples": 2339,
+          "median_ms": 21.3438980281353,
+          "p95_ms": 24.162501096725464,
+          "p99_ms": 33.74980017542839,
+          "max_ms": 38.427501916885376,
+          "over_100ms": 0,
+          "over_250ms": 0
+        },
+        "hitches_over_50ms": []
+      }
+    },
+    "settings_preserved": true,
+    "unlimited_fuel_preserved": true,
+    "route_guides_preserved": true,
+    "rollback": "WindowsBuild-VR-Previous-Snow-20261215",
+    "limits": [
+      "Artistic winter high-peak cover, not measured current snow depths, permanent glaciers or seasonal melt simulation",
+      "Source elevations/terrain geometry/flight physics unchanged; no physical snow accumulation or collision layer",
+      "Desktop packaged image and flight checks, not physical current-build headset comfort acceptance"
+    ]
+  },
+  "major_cities": {
+    "status": "PROMOTED",
+    "centers": 257,
+    "building_parts": 6804639,
+    "jurisdictions": [
+      "MA",
+      "NY",
+      "VT",
+      "CT",
+      "RI",
+      "NH",
+      "QC"
+    ],
+    "candidate": "WindowsBuild-Cities-Candidate",
+    "data_audit": "Saved/Validation/MajorCities-20261215/data-audit.json",
+    "native_tests_passed": 33,
+    "moving_flight": "Boston60s,NewYork90s,Montreal90s;zero wall frames over50ms after first10s warmup",
+    "promoted": true,
+    "limitations": "Mapped extruded geometry, estimated heights where absent, Quebec urban ground buffers only; mixed explicit source vertical datums; physical VR review pending",
+    "build_sha256": "a9ce7bca674bec2bdaca7cffa2a09cefa0639a71e55f82ccf33ba4b06412fd07",
+    "evidence": "Saved/Validation/MajorCities-20261215/release.json",
+    "reviewed_views": [
+      "Boston",
+      "NewYork",
+      "Burlington",
+      "Manchester",
+      "Hartford",
+      "Providence",
+      "Montreal",
+      "QuebecCity"
+    ],
+    "rollback": "WindowsBuild-VR-Previous-Cities-20261215"
+  },
+  "all_towns": {
+    "status": "PROMOTED",
+    "catalogue_entries": 16095,
+    "by_jurisdiction": {
+      "RI": 392,
+      "NY": 7513,
+      "CT": 1049,
+      "MA": 2306,
+      "VT": 886,
+      "QC": 2949,
+      "NH": 1000
+    },
+    "additional_acquisition_envelopes": 132,
+    "population_cutoff": false,
+    "full_administrative_footprint_query_coverage": true,
+    "promoted": true,
+    "work": "Docs/FlightGear-Parity/WORK-2026-12-15-ALL-TOWNS.md",
+    "limits": "Named settlements include neighborhoods/hamlets; no authoritative municipal-register completeness or exact facade claim",
+    "building_parts": 15394724,
+    "native_tiles": 85125,
+    "native_tests_passed": 34,
+    "candidate": "WindowsBuild-VR-Candidate",
+    "settlement_entries": 16095,
+    "binary_sha256": "25a3345040955d8524352e1f4c1d34ba1afe688e3ca7f67c4c08b3e866ef33fd",
+    "evidence": "Saved/Validation/AllTowns-20261215/release.json",
+    "rollback": "WindowsBuild-VR-Previous-Towns-20261215",
+    "physical_current_build_vr_review": false
+  },
+  "density": {
+    "promoted": true,
+    "report": "Saved/Validation/Density-20261216/release.json",
+    "build_sha256": "43d5378069b7a6bb727f752ab61fd52b6335ef8ac3b8dba71d88dc6fe9060a22",
+    "rollback": "WindowsBuild-VR-Previous-Density-20261216",
+    "native_tests": 36,
+    "physical_current_build_vr_review": false
+  },
+  "active_scenery_expansion": {
+    "profile": "SceneryProfiles/northeast-great-lakes.json",
+    "entry_point": "Tools/generate_scenery.ps1",
+    "workspace": "SceneryWork/northeast-great-lakes",
+    "settlement_entries": 25542,
+    "open_airport_sites": 2973,
+    "runway_and_landing_area_records": 2755,
+    "required_terrain_tiles": 27383,
+    "new_terrain_jobs": 19129,
+    "release_state": "PROMOTED_DESKTOP_ACCEPTANCE",
+    "limits": "Source coverage, not a guarantee of every real-world building/airfield. No new physical Quest acceptance.",
+    "building_parts": 25637740,
+    "building_tiles": 158408,
+    "terrain_supplemental_rows": 25723,
+    "missing_airport_elevations_resolved": 147,
+    "active_stage": "complete",
+    "first_build_sha256": "1de40cd12a99afca4c2a484d44aefbaac49da49714f8bb96071478d0ed858db7",
+    "runtime_files": 309485,
+    "runtime_bytes": 37027156927,
+    "build_sha256": "381524b0afef63608858b95f4b1f393c680aed48e30ad2c288a9e3b240e78427",
+    "release_report": "Saved/Validation/GreatLakes-20261216/release.json"
+  },
+  "national_expansion": {
+    "profile": "SceneryProfiles/united-states-canada.json",
+    "scope": "50 US states+DC; all 10 Canadian provinces and 3 territories",
+    "state": "DEFERRED_BY_USER",
+    "storage_budget_gib": 600,
+    "free_space_reserve_gib": 40,
+    "bulk_generated": false,
+    "global_runtime_integrated": false,
+    "storage_estimate_status": "Provisional 600GiB lower-bound admission budget inherited from USA; combined source inventory must replace it before bulk generation",
+    "active": false,
+    "disposition": "Nationwide USA/Canada generation deferred in favor of original nine-region profile; profiles retained; no bulk national downloads started"
+  },
+  "active_scenery_profile": "SceneryProfiles/northeast-great-lakes.json",
+  "regional_readiness_report": "Saved\\Validation\\Water-20261218\\release.json",
+  "offline_policy_evidence": "Saved/Validation/Offline/verified-20261217.json",
+  "visual_disturbance_qa": {
+    "state": "OPEN",
+    "work_spec": "Docs/FlightGear-Parity/WORK-2026-12-17-RUNWAY-VISUAL-QA.md",
+    "artifacts": "Saved/Validation/RunwayVisualQA-20261217",
+    "playable_binary_changed": true,
+    "user_target": "Third clarification option: nose/HUD/aircraft shadow, exact subregion pending",
+    "limitations": "Offscreen captures cannot establish physical display tearing. Initial independent-camera follow-lag measurements are excluded; corrected GroundOnly and cockpit runs are retained separately.",
+    "unrelated_build_update": "Terrain color, lighting, position map and input ownership updates; no general flicker fix claimed"
+  },
+  "terrain_color": {
+    "state": "PROMOTED_DESKTOP",
+    "work_spec": "Docs/FlightGear-Parity/WORK-2026-12-17-TERRAIN-COLOR.md",
+    "dataset": "NASA GIBS BlueMarble_NextGeneration, historical2004 MODIS nominal500m; MassGIS2023 photos retain priority",
+    "data_audit": "Saved/Validation/TerrainColor-20261217/data-audit.json",
+    "geography_reference": "Saved/Validation/TerrainColor-20261217/geography.json",
+    "tiles": 27383,
+    "native_tests_passed": 39,
+    "playable_release_changed": true,
+    "limitations": [
+      "Historical coarse satellite color is not contemporary high-resolution imagery or dynamic seasons.",
+      "Existing schematic buildings, shoreline/drainage artifacts and bright/hazy lighting remain.",
+      "User-reported nose/HUD/shadow flicker remains under separate investigation; this update is not a flicker fix."
+    ],
+    "release_report": "Saved/Validation/TerrainColor-20261217/release.json",
+    "published_package_smoke": "Saved/Validation/TerrainColor-20261217/PublishedSmoke/report.json",
+    "usb_connected_samples": 899
+  },
+  "lighting_map_input": {
+    "state": "PROMOTED_DESKTOP",
+    "work_spec": "Docs/FlightGear-Parity/WORK-2026-12-17-LIGHTING-MAP-INPUT.md",
+    "artifacts": "Saved/Validation/LightingMapInput-20261217",
+    "initial_native_passed": 40,
+    "initial_keyboard_injection_error": 0,
+    "initial_render_rejected": "HDR cache range and map layout/gaps corrected; fresh final checks required",
+    "playable_release_changed": true,
+    "native_passed": 40,
+    "release_report": "Saved/Validation/LightingMapInput-20261217/release.json",
+    "build_sha256": "0e7bcfa04f6fa479deaf3fb81330717d02539752048563d9087efdb22d1f8bda",
+    "published_smoke": "Saved/Validation/LightingMapInput-20261217/PublishedSmoke/report.json"
+  },
+  "frame_pacing": {
+    "state": "PROMOTED_DESKTOP",
+    "release_report": "Saved/Validation/FramePacing-20261217/release.json",
+    "build_sha256": "10b64f6acb0e8b742d8ef76acbf25ddad148cf7dffee374e954e2ecae595810c",
+    "native_passed": 40,
+    "published_smoke": "Saved/Validation/FramePacing-20261217/PublishedSmoke/report.json",
+    "startup_loading_limit": "Diagnostic first10seconds still includes~227ms reset/loading spike; not a startup hitch-free release"
+  },
+  "runway_textures": {
+    "state": "PROMOTED_DESKTOP",
+    "release_report": "Saved\\Validation\\RunwayTexture-20261218\\release.json",
+    "build_sha256": "e3e3e210b4c2dfc22f7780128e95b42519789d3d9c812b4b1c8ecbd0ec01b3d7",
+    "native_passed": 40,
+    "published_smoke": "Saved/Validation/RunwayTexture-20261218/PublishedSmoke/report.json",
+    "released_joystick_neutral_verified": true
+  },
+  "water_appearance": {
+    "state": "PROMOTED_DESKTOP",
+    "release_report": "Saved/Validation/Water-20261218/release.json",
+    "build_sha256": "5abae43184e96b34254eced207aae82600234d849745d0fa11365ea79300fb10",
+    "native_passed": 41,
+    "published_smoke": "Saved/Validation/Water-20261218/PublishedSmoke/report.json",
+    "published_released_axes_neutral": false,
+    "environment_reflections": true,
+    "dynamic_object_reflections": false,
+    "physical_headset_tested": false,
+    "control_qualification": "Real USB detection/keyboard ownership and preference preservation passed. Final probe observed about3-4%left roll and up to8%yaw; saved calibration remains unchanged. Released-neutral requalification remains OPEN."
+  },
+  "marine_traffic": {
+    "state": "SPECIFIED_NOT_IMPLEMENTED",
+    "requirements": [
+      "MARINE-01",
+      "MARINE-02",
+      "MARINE-03",
+      "MARINE-04",
+      "MARINE-05",
+      "MARINE-06",
+      "MARINE-07",
+      "MARINE-08",
+      "MARINE-09",
+      "MARINE-10",
+      "MARINE-11",
+      "MARINE-12"
+    ],
+    "specification": "Specifications/MARINE-TRAFFIC.md",
+    "cruise_port": "Flynn Cruiseport / Black Falcon Terminal, Boston",
+    "docked_cruise_ship_required": true,
+    "moving_harbor_vessels_required": true,
+    "runtime_changed": false
+  },
+  "building_colors": {
+    "state": "PROMOTED_DESKTOP",
+    "published_usb_samples": 1296,
+    "artistic_palette_not_surveyed": true,
+    "joystick_calibration_preserved": true
+  },
+  "coastal_surfaces": {
+    "state": "PROMOTED_DESKTOP_BEACH_ONLY",
+    "decorative_rocks_enabled": false,
+    "source": "Historical MassGIS/MassDEP Wetlands",
+    "source_null_geometry_gap_count": 1,
+    "runtime_mask": "G8",
+    "published_usb_samples": 1210,
+    "calibration_and_preferences_preserved": true
+  },
+  "mount_washington_hud": {
+    "state": "OPT_IN_RENDERING_NOT_QUALIFIED",
+    "native_tests_passed": 44,
+    "candidate_binary_sha256": "b1fd3ef3ac18412bff325eb27a8b923a3efe02b698d564324e138838efb6439b",
+    "work": "WORK-2026-12-18-MOUNT-WASHINGTON-HUD.md",
+    "evidence": "Saved/Validation/MountWashingtonHUD-20261218",
+    "known_limits": [
+      "Existing intermittent pauses also reproduced in old-build control.",
+      "A candidate run crossed an approximately105-minute system time gap.",
+      "Latest check reported3% battery and low-power GPU clocks; stable powered performance test needed."
+    ],
+    "required_test_flag": "-FlightlineMountWashingtonNavigation"
+  },
+  "f16_supersonic_and_calibration": {
+    "report": "Saved/Validation/F16SupersonicCalibration-20261218/summary.json",
+    "model_unchanged": true,
+    "neutral_verified": true,
+    "calibration_sha256": "1541e9ec4648b96883fbf5126d6174926485e7505803095787a2b36f64c3aabf"
+  },
+  "destination_guides": {
+    "default": "Mount Washington NH",
+    "selection_key": "N",
+    "visibility_key": "H",
+    "altitude_ft_msl": 5000,
+    "distance_units": "nautical miles",
+    "distance": "WGS84 ground range to destination, separate next-gate range",
+    "evidence": "Saved/Validation/GuideAltitude5000-20261219/automated-results.json"
+  },
+  "vr_frame_rate_investigation": {
+    "report": "Saved/Validation/VRPerformanceTune-20261219/readiness.json",
+    "status": "NOT_PROMOTED_MOVING_FLIGHT_FAILED"
+  },
+  "cloud_scenery": {
+    "package": "WindowsBuild-Cloud",
+    "report": "Saved/Validation/CloudScenery-20261219/readiness.json",
+    "budget_bytes": 5000000000,
+    "logical_install_bytes": 1978430380,
+    "uploaded": false,
+    "origin_configured": false,
+    "native_tests_passed": 46,
+    "cache_tests_passed": 28,
+    "desktop_performance_gate_passed": true,
+    "physical_headset_acceptance": "PENDING_WORN_FOCUSED_TEST",
+    "joystick_acceptance": "PENDING_DEVICE_CONNECTION",
+    "aws_setup": {
+      "guide": "Specifications/AWS-SCENERY-HOSTING.md",
+      "template": "Tools/CloudScenery/aws-scenery-stack.json",
+      "account_connected": true,
+      "resources_created": true,
+      "uploaded": true,
+      "template_validated_by_aws": true,
+      "identity_type": "ROOT_SESSION",
+      "region": "us-east-1",
+      "cloudfront_status": "BLOCKED_ACCOUNT_VERIFICATION",
+      "stack_status": "ROLLBACK_COMPLETE",
+      "retained_private_bucket": "flightline-scenery-scenerybucket-zxckh4rymz0r",
+      "scenery_storage_upload": "VERIFIED",
+      "public_endpoint_available": false,
+      "storage_receipt": "Saved/AWSSetup/storage-upload-receipt.json",
+      "support_case": "SUBMITTED_BY_USER_AWAITING_AWS"
+    },
+    "installer": {
+      "report": "InstallerRelease/installer-release.json",
+      "bytes": 1040831524,
+      "sha256": "d7146c4f8bebdd37eb432fe5e35c55b094cd818f4e57caa9b3cee38f56edec3d",
+      "installed_payload_bytes": 1831693386,
+      "tests": {
+        "full_installed_hash_check": true,
+        "upgrade_preserves_saved_and_settings": true,
+        "installed_solver_ready": true,
+        "cache_controller_clean_exit": true,
+        "axis_ownership_error": 0,
+        "joystick_connected": false,
+        "uninstall_removed_runtime_preserved_saved": true,
+        "physical_VR": "NOT_TESTED"
+      },
+      "signature": "UNSIGNED",
+      "aws_published": false,
+      "origin_binding": "PENDING_VERIFIED_AWS_ENDPOINT"
+    },
+    "controller_hotfix": {
+      "cache_tests_passed": 31,
+      "report": "Saved/AWSSetup/cache-installer-tests.log",
+      "reason": "Windows status-snapshot sharing retry and background-error propagation",
+      "new_moving_VR_qualification": false
+    },
+    "lan": {
+      "authorized": true,
+      "bind": "192.168.1.5",
+      "port": 8766,
+      "status": "HOST_ACTIVE_OTHER_PC_PENDING",
+      "other_pc_tested": false,
+      "installer_report": "InstallerRelease-LAN/installer-release.json",
+      "installer_bytes": 1040832351,
+      "installer_sha256": "dce773623555a5e5a42026076d68086bf47696ff2fbd6d0ca8863d0f9391b9ee",
+      "cache_tests_passed": 37,
+      "lan_tests_passed": 6,
+      "installed_lan_downloads": 3,
+      "transport_errors": 0,
+      "endpoint_report": "Saved/LANServer/installer-endpoint-verification.json",
+      "firewall_enabled": true,
+      "managed_stop_start_verified": true
+    }
+  },
+  "development_migration": {
+    "target": "gamePC",
+    "storage_host": "192.168.1.5",
+    "specification": "Specifications/GAMEPC-DEVELOPMENT.md",
+    "status": "HOST_READY_GAMEPC_NOT_READY",
+    "local_build_and_play": true,
+    "installer_per_edit_required": false,
+    "authenticated_backup_share_configured": true,
+    "gamepc_accessed": false,
+    "storage_root": "C:/Users/Bose/Documents/Codex/FlightlineShared",
+    "source_seed_bytes": 452021939,
+    "backup_policy": "deduplicated versioned authoring snapshots",
+    "backup_tests_passed": 13,
+    "backup_tests_skipped": 1,
+    "local_full_restore_verified_files": 3217,
+    "local_validation": "Saved/DevelopmentStorage/local-validation.json",
+    "setup_guide": "Specifications/GAMEPC-STORAGE-SETUP.md",
+    "gamepc_scheduled_task_installed": false,
+    "unchanged_snapshot_new_bytes": 0,
+    "activation_report": "Saved/DevelopmentStorage/sharing-status.json",
+    "gamepc_readiness": "USER_REPORTED_NOT_READY",
+    "smb_validation": "Saved/DevelopmentStorage/smb-validation.json",
+    "smb_full_restore_verified_files": 3217,
+    "source_share_write_denied": true,
+    "host_network_profile_unchanged": true
+  },
+  "source_control": {
+    "provider": "GitHub",
+    "repository": "https://github.com/mathursharad74/FlightLine",
+    "visibility": "PUBLIC_EXISTING_USER_SELECTED_REPOSITORY",
+    "branch": "main",
+    "scope_specification": "Specifications/GITHUB-SOURCE.md",
+    "publication_receipt": "Saved/GitHubPublish/upload-receipt.json (machine-local; verify remote commit)"
+  }
+}

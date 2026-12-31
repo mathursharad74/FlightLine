@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://caga7ouewaf2q"
+
+[deps]
+
+files=["res://fdm/lib/numpy/random/tests/data/sfc64-testset-1. 0xdeadbeaf.translation"]
+
+source_file="res://fdm/lib/numpy/random/tests/data/sfc64-testset-1.csv"
+dest_files=["res://fdm/lib/numpy/random/tests/data/sfc64-testset-1. 0xdeadbeaf.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

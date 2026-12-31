@@ -1,0 +1,15 @@
+{
+  "scope": "Documentation/skill integrity and existing evidence checks, not a new simulator test run",
+  "passed": true,
+  "checks": [
+    "Resolved Markdown links/fences in C:\\Users\\Bose\\Documents\\Codex\\2026-10-06\\i-x20\\outputs\\Flightline-Unreal\\Docs\\DevelopmentHandoff",
+    "Resolved Markdown links/fences in C:\\Users\\Bose\\.codex\\skills\\flightline-development\\references",
+    "Resolved Markdown links/fences in C:\\Users\\Bose\\Documents\\Codex\\2026-10-06\\i-x20\\outputs\\Flightline-Unreal\\Docs\\DevelopmentHandoff\\Skill\\flightline-development\\references",
+    "UI metadata and skill references valid: C:\\Users\\Bose\\.codex\\skills\\flightline-development",
+    "UI metadata and skill references valid: C:\\Users\\Bose\\Documents\\Codex\\2026-10-06\\i-x20\\outputs\\Flightline-Unreal\\Docs\\DevelopmentHandoff\\Skill\\flightline-development",
+    "Verified 15 evidence snapshot hashes",
+    "Engine snapshot contains four expected successful tests; game tests not rerun",
+    "Packaged snapshots account for 27 saved captures; no render rerun"
+  ],
+  "errors": []
+}

@@ -1,0 +1,12 @@
+flowchart TD
+    USB[WinMM device polling worker] --> Sample[Sample: axes, buttons, age and identity]
+    Sample --> Valid{Supported, connected, finite and fresh?}
+    Valid -->|No / connection lost| Safe[Neutral controls; pause on disconnect]
+    Valid -->|Yes| Gate{Focus ready and menus closed?}
+    Gate -->|No| Neutral[Neutral axes; disarm throttle pickup]
+    Gate -->|Yes| Map[Map X/Y/twist and button edges]
+    Map --> Own[Joystick exclusively owns primary axes]
+    Keyboard[Keyboard flight axes] --> Fallback[Fallback only when joystick disconnected]
+    Own --> Cmd[Aircraft command packet]
+    Fallback --> Cmd
+    Look[Mouse / look keys / HMD pose] --> Camera[HeadMount and pilot camera only]

@@ -1,0 +1,467 @@
+{
+  "engine": "JSBSim1.3.1 compiledC++",
+  "scope": "Actual atmosphere and aerodynamic response. No certified170B transient matching; actuator timing is inherited proxy. QNH and temperature are simulator settings, not downloadedweather.",
+  "sources": [
+    "https://github.com/JSBSim-Team/jsbsim/blob/v1.3.1/src/models/atmosphere/FGWinds.h",
+    "https://github.com/JSBSim-Team/jsbsim/blob/v1.3.1/src/models/atmosphere/FGStandardAtmosphere.cpp"
+  ],
+  "gust": "Additional wind component, first at5s and every20s;2s rise/2s steady/3s fall in trueNED direction",
+  "turbulence": "Tustin Dryden type4, intensityscaled20ft wind and severity; fixed170145 atmosphere seed",
+  "checks": [
+    {
+      "name": "Meteorological wind FROM 0 vector",
+      "passed": true,
+      "measured": -10.2888888888816,
+      "expected": "20 knots toward opposite direction in NED"
+    },
+    {
+      "name": "Wind reset preserves initial target IAS 0",
+      "passed": true,
+      "measured": 95.0091930697998,
+      "expected": "95 \u00b10.1 knots at first integration step; extraIC engine spin-up can cause short transient"
+    },
+    {
+      "name": "Meteorological wind FROM 180 vector",
+      "passed": true,
+      "measured": 10.2888888888816,
+      "expected": "20 knots toward opposite direction in NED"
+    },
+    {
+      "name": "Wind reset preserves initial target IAS 180",
+      "passed": true,
+      "measured": 94.9881985350337,
+      "expected": "95 \u00b10.1 knots at first integration step; extraIC engine spin-up can cause short transient"
+    },
+    {
+      "name": "Meteorological wind FROM 90 vector",
+      "passed": true,
+      "measured": -10.2888888888816,
+      "expected": "20 knots toward opposite direction in NED"
+    },
+    {
+      "name": "Wind reset preserves initial target IAS 90",
+      "passed": true,
+      "measured": 94.99343743067791,
+      "expected": "95 \u00b10.1 knots at first integration step; extraIC engine spin-up can cause short transient"
+    },
+    {
+      "name": "Crosswind ground drift 90",
+      "passed": true,
+      "measured": -20.51961065850061,
+      "expected": "ground position drifts with airflow without camera changes"
+    },
+    {
+      "name": "Meteorological wind FROM 270 vector",
+      "passed": true,
+      "measured": 10.2888888888816,
+      "expected": "20 knots toward opposite direction in NED"
+    },
+    {
+      "name": "Wind reset preserves initial target IAS 270",
+      "passed": true,
+      "measured": 94.99338873981822,
+      "expected": "95 \u00b10.1 knots at first integration step; extraIC engine spin-up can cause short transient"
+    },
+    {
+      "name": "Crosswind ground drift 270",
+      "passed": true,
+      "measured": 20.647260836720015,
+      "expected": "ground position drifts with airflow without camera changes"
+    },
+    {
+      "name": "Headwind versus tailwind groundspeed",
+      "passed": true,
+      "measured": 20.699654723768553,
+      "expected": "20knot opposed winds produce about20.58m/s ground-speed difference"
+    },
+    {
+      "name": "Cosine gust has physical airflow",
+      "passed": true,
+      "measured": -7.7166666666612,
+      "expected": "additional15kt gust reaches7.72m/s"
+    },
+    {
+      "name": "Cosine gust bounded magnitude",
+      "passed": true,
+      "measured": 7.7166666666612,
+      "expected": "does not exceed configured15kt gust"
+    },
+    {
+      "name": "Cosine gust completes and returns calm",
+      "passed": true,
+      "measured": 0.0,
+      "expected": "zero residual after7second profile ends"
+    },
+    {
+      "name": "Zero turbulence is disabled",
+      "passed": true,
+      "measured": 0.0,
+      "expected": "zero atmospheric perturbation"
+    },
+    {
+      "name": "Dryden turbulence produces disturbances",
+      "passed": true,
+      "measured": 14.528828126784726,
+      "expected": "nonzero stochastic airflow from compiledJSBSim"
+    },
+    {
+      "name": "Fixed atmosphere seed is reproducible",
+      "passed": true,
+      "measured": 0.0,
+      "expected": "repeatable10second sampled turbulence trace"
+    },
+    {
+      "name": "Turbulence integrates finite state",
+      "passed": true,
+      "measured": "",
+      "expected": "actualsixDOF state staysfinite"
+    },
+    {
+      "name": "Sea level temperature setting standard",
+      "passed": true,
+      "measured": 15.0,
+      "expected": "15 Celsius"
+    },
+    {
+      "name": "QNH pressure setting standard",
+      "passed": true,
+      "measured": 1013.25,
+      "expected": "1013.25 hPa"
+    },
+    {
+      "name": "Sea level temperature setting hot",
+      "passed": true,
+      "measured": 40.0,
+      "expected": "40 Celsius"
+    },
+    {
+      "name": "QNH pressure setting hot",
+      "passed": true,
+      "measured": 1013.25,
+      "expected": "1013.25 hPa"
+    },
+    {
+      "name": "Sea level temperature setting cold",
+      "passed": true,
+      "measured": -20.0,
+      "expected": "-20 Celsius"
+    },
+    {
+      "name": "QNH pressure setting cold",
+      "passed": true,
+      "measured": 1013.25,
+      "expected": "1013.25 hPa"
+    },
+    {
+      "name": "Sea level temperature setting low_pressure",
+      "passed": true,
+      "measured": 15.0,
+      "expected": "15 Celsius"
+    },
+    {
+      "name": "QNH pressure setting low_pressure",
+      "passed": true,
+      "measured": 900.0,
+      "expected": "900 hPa"
+    },
+    {
+      "name": "Hot day lowers density",
+      "passed": true,
+      "measured": {
+        "standard": 1.1559862255460203,
+        "hot": 1.068666284373875,
+        "cold": 1.3052214930184232,
+        "low_pressure": 1.0267843743438685
+      },
+      "expected": "samealtitude hot<cold density"
+    },
+    {
+      "name": "Cold day increases density",
+      "passed": true,
+      "measured": {
+        "standard": 1.1559862255460203,
+        "hot": 1.068666284373875,
+        "cold": 1.3052214930184232,
+        "low_pressure": 1.0267843743438685
+      },
+      "expected": "cold>standard density"
+    },
+    {
+      "name": "Lower QNH lowers density",
+      "passed": true,
+      "measured": {
+        "standard": 1.1559862255460203,
+        "hot": 1.068666284373875,
+        "cold": 1.3052214930184232,
+        "low_pressure": 1.0267843743438685
+      },
+      "expected": "lowerpressure decreasesdensity"
+    },
+    {
+      "name": "Weather persists across reset",
+      "passed": true,
+      "measured": {
+        "wind_speed_kts": 17.0,
+        "wind_from_deg": 245.0,
+        "gust_kts": 5.0,
+        "turbulence_norm": 0.3,
+        "temp_c": 31.0,
+        "qnh_hpa": 975.0
+      },
+      "expected": "same six settings unless explicitly replaced"
+    },
+    {
+      "name": "Reject nonfinite weather wind_speed_kts",
+      "passed": true,
+      "measured": "wind_speed_kts",
+      "expected": "NaN rejected"
+    },
+    {
+      "name": "Reject nonfinite weather wind_from_deg",
+      "passed": true,
+      "measured": "wind_from_deg",
+      "expected": "NaN rejected"
+    },
+    {
+      "name": "Reject nonfinite weather gust_kts",
+      "passed": true,
+      "measured": "gust_kts",
+      "expected": "NaN rejected"
+    },
+    {
+      "name": "Reject nonfinite weather turbulence_norm",
+      "passed": true,
+      "measured": "turbulence_norm",
+      "expected": "NaN rejected"
+    },
+    {
+      "name": "Reject nonfinite weather temp_c",
+      "passed": true,
+      "measured": "temp_c",
+      "expected": "NaN rejected"
+    },
+    {
+      "name": "Reject nonfinite weather qnh_hpa",
+      "passed": true,
+      "measured": "qnh_hpa",
+      "expected": "NaN rejected"
+    },
+    {
+      "name": "Invalid weather preserves valid configuration",
+      "passed": true,
+      "measured": {
+        "wind_speed_kts": 17.0,
+        "wind_from_deg": 245.0,
+        "gust_kts": 5.0,
+        "turbulence_norm": 0.3,
+        "temp_c": 31.0,
+        "qnh_hpa": 975.0
+      },
+      "expected": "atomic settings validation"
+    },
+    {
+      "name": "Weather values clamp to supported bounds",
+      "passed": true,
+      "measured": {
+        "wind_speed_kts": 50,
+        "wind_from_deg": 245.0,
+        "gust_kts": 5.0,
+        "turbulence_norm": 0,
+        "temp_c": 31.0,
+        "qnh_hpa": 850
+      },
+      "expected": "50knots /0turbulence /850hPa"
+    },
+    {
+      "name": "Terrain height enters ground-contact model",
+      "passed": true,
+      "measured": [
+        true,
+        251.35326985498668,
+        250.0
+      ],
+      "expected": "taildragger settles above measured250m terrain"
+    },
+    {
+      "name": "Runtime terrain updates solver height",
+      "passed": true,
+      "measured": 250.99999999942818,
+      "expected": "251m sourcebacked groundelevation"
+    },
+    {
+      "name": "Flap actuator reaches 0 degrees",
+      "passed": true,
+      "measured": 0.0,
+      "expected": "0 degrees"
+    },
+    {
+      "name": "Flap actuator reaches 10 degrees",
+      "passed": true,
+      "measured": 10.0,
+      "expected": "10 degrees"
+    },
+    {
+      "name": "Flap actuator reaches 20 degrees",
+      "passed": true,
+      "measured": 20.0,
+      "expected": "20 degrees"
+    },
+    {
+      "name": "Flap actuator reaches 30 degrees",
+      "passed": true,
+      "measured": 30.0,
+      "expected": "30 degrees"
+    },
+    {
+      "name": "Flap actuator reaches 40 degrees",
+      "passed": true,
+      "measured": 40.0,
+      "expected": "40 degrees"
+    },
+    {
+      "name": "Flaps increase lift at every detent",
+      "passed": true,
+      "measured": [
+        {
+          "degrees": 0,
+          "delta_CL": 0.0,
+          "delta_CD": 0.0,
+          "delta_Cm": 0.0
+        },
+        {
+          "degrees": 10,
+          "delta_CL": 0.1,
+          "delta_CD": 0.00595,
+          "delta_Cm": -0.03
+        },
+        {
+          "degrees": 20,
+          "delta_CL": 0.21999999999999997,
+          "delta_CD": 0.0102,
+          "delta_Cm": -0.05000000000000001
+        },
+        {
+          "degrees": 30,
+          "delta_CL": 0.3,
+          "delta_CD": 0.015299999999999998,
+          "delta_Cm": -0.06
+        },
+        {
+          "degrees": 40,
+          "delta_CL": 0.36,
+          "delta_CD": 0.06375,
+          "delta_Cm": -0.06
+        }
+      ],
+      "expected": "higher flap lift increments0/10/20/30/40"
+    },
+    {
+      "name": "Flaps increase drag at every detent",
+      "passed": true,
+      "measured": [
+        {
+          "degrees": 0,
+          "delta_CL": 0.0,
+          "delta_CD": 0.0,
+          "delta_Cm": 0.0
+        },
+        {
+          "degrees": 10,
+          "delta_CL": 0.1,
+          "delta_CD": 0.00595,
+          "delta_Cm": -0.03
+        },
+        {
+          "degrees": 20,
+          "delta_CL": 0.21999999999999997,
+          "delta_CD": 0.0102,
+          "delta_Cm": -0.05000000000000001
+        },
+        {
+          "degrees": 30,
+          "delta_CL": 0.3,
+          "delta_CD": 0.015299999999999998,
+          "delta_Cm": -0.06
+        },
+        {
+          "degrees": 40,
+          "delta_CL": 0.36,
+          "delta_CD": 0.06375,
+          "delta_Cm": -0.06
+        }
+      ],
+      "expected": "higher flapdrag increments0/10/20/30/40"
+    },
+    {
+      "name": "Flaps produce nose-down pitching increment",
+      "passed": true,
+      "measured": [
+        {
+          "degrees": 0,
+          "delta_CL": 0.0,
+          "delta_CD": 0.0,
+          "delta_Cm": 0.0
+        },
+        {
+          "degrees": 10,
+          "delta_CL": 0.1,
+          "delta_CD": 0.00595,
+          "delta_Cm": -0.03
+        },
+        {
+          "degrees": 20,
+          "delta_CL": 0.21999999999999997,
+          "delta_CD": 0.0102,
+          "delta_Cm": -0.05000000000000001
+        },
+        {
+          "degrees": 30,
+          "delta_CL": 0.3,
+          "delta_CD": 0.015299999999999998,
+          "delta_Cm": -0.06
+        },
+        {
+          "degrees": 40,
+          "delta_CL": 0.36,
+          "delta_CD": 0.06375,
+          "delta_Cm": -0.06
+        }
+      ],
+      "expected": "negative flap pitching moment for nonzero flaps"
+    }
+  ],
+  "flap_force_sweep": [
+    {
+      "degrees": 0,
+      "delta_CL": 0.0,
+      "delta_CD": 0.0,
+      "delta_Cm": 0.0
+    },
+    {
+      "degrees": 10,
+      "delta_CL": 0.1,
+      "delta_CD": 0.00595,
+      "delta_Cm": -0.03
+    },
+    {
+      "degrees": 20,
+      "delta_CL": 0.21999999999999997,
+      "delta_CD": 0.0102,
+      "delta_Cm": -0.05000000000000001
+    },
+    {
+      "degrees": 30,
+      "delta_CL": 0.3,
+      "delta_CD": 0.015299999999999998,
+      "delta_Cm": -0.06
+    },
+    {
+      "degrees": 40,
+      "delta_CL": 0.36,
+      "delta_CD": 0.06375,
+      "delta_Cm": -0.06
+    }
+  ],
+  "passed": 48,
+  "total": 48
+}

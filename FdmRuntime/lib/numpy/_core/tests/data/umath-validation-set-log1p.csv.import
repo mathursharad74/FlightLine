@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bgk44w0mx1wyo"
+
+[deps]
+
+files=["res://fdm/lib/numpy/_core/tests/data/umath-validation-set-log1p.input.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-log1p.output.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-log1p.ulperrortol.translation"]
+
+source_file="res://fdm/lib/numpy/_core/tests/data/umath-validation-set-log1p.csv"
+dest_files=["res://fdm/lib/numpy/_core/tests/data/umath-validation-set-log1p.input.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-log1p.output.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-log1p.ulperrortol.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

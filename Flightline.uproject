@@ -1,0 +1,146 @@
+{
+  "FileVersion": 3,
+  "Category": "Simulation",
+  "Description": "Offline Boston F-16 flight and guns-only combat simulator",
+  "Modules": [
+    {
+      "Name": "Flightline",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "PythonScriptPlugin",
+      "Enabled": true
+    },
+    {
+      "Name": "EditorScriptingUtilities",
+      "Enabled": true
+    },
+    {
+      "Name": "ProceduralMeshComponent",
+      "Enabled": true
+    },
+    {
+      "Name": "AlembicImporter",
+      "Enabled": false
+    },
+    {
+      "Name": "ChaosCloth",
+      "Enabled": false
+    },
+    {
+      "Name": "ChaosEditor",
+      "Enabled": false
+    },
+    {
+      "Name": "ChaosNiagara",
+      "Enabled": false
+    },
+    {
+      "Name": "Dataflow",
+      "Enabled": false
+    },
+    {
+      "Name": "GeometryCache",
+      "Enabled": false
+    },
+    {
+      "Name": "Interchange",
+      "Enabled": false
+    },
+    {
+      "Name": "InterchangeEditor",
+      "Enabled": false
+    },
+    {
+      "Name": "InterchangeTests",
+      "Enabled": false
+    },
+    {
+      "Name": "MediaPlate",
+      "Enabled": false
+    },
+    {
+      "Name": "MeshPainting",
+      "Enabled": false
+    },
+    {
+      "Name": "MetaHumanSDK",
+      "Enabled": false
+    },
+    {
+      "Name": "Niagara",
+      "Enabled": false
+    },
+    {
+      "Name": "NiagaraInsights",
+      "Enabled": false
+    },
+    {
+      "Name": "NiagaraPreviewContent",
+      "Enabled": false
+    },
+    {
+      "Name": "NiagaraSimCaching",
+      "Enabled": false
+    },
+    {
+      "Name": "PCG",
+      "Enabled": false
+    },
+    {
+      "Name": "SkeletalMeshModelingTools",
+      "Enabled": false
+    },
+    {
+      "Name": "UVEditor",
+      "Enabled": false
+    },
+    {
+      "Name": "GLTFExporter",
+      "Enabled": false
+    },
+    {
+      "Name": "OpenXR",
+      "Enabled": true
+    },
+    {
+      "Name": "XRBase",
+      "Enabled": true
+    },
+    {
+      "Name": "UdpMessaging",
+      "Enabled": false
+    },
+    {
+      "Name": "TcpMessaging",
+      "Enabled": false
+    },
+    {
+      "Name": "EditorTelemetry",
+      "Enabled": false
+    },
+    {
+      "Name": "RuntimeTelemetry",
+      "Enabled": false
+    },
+    {
+      "Name": "AndroidFileServer",
+      "Enabled": false
+    },
+    {
+      "Name": "RemoteSession",
+      "Enabled": false
+    },
+    {
+      "Name": "RemoteControl",
+      "Enabled": false
+    },
+    {
+      "Name": "PixelStreaming",
+      "Enabled": false
+    }
+  ]
+}

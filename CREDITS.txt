@@ -1,0 +1,82 @@
+Flightline
+
+Independent flight simulator
+
+
+
+FLIGHT MODEL AND ENGINE
+
+JSBSim contributors - flight dynamics and the public F-16 model.
+
+Epic Games - Unreal Engine.
+
+
+
+SCENERY
+
+MassGIS (Commonwealth of Massachusetts) - Massachusetts elevation,
+
+orthoimagery, and geographic data.
+
+Massachusetts Department of Transportation - road data.
+
+USGS and Massachusetts Department of Environmental Protection - water mapping.
+
+
+
+AIRCRAFT REFERENCES
+
+NASA Langley - published F-16 flight dynamics research.
+
+U.S. Air Force and DVIDS - cockpit and airframe reference photography.
+
+FAA - published runway lighting references.
+
+Flightline cockpit, aircraft geometry, and audio were created for the simulator.
+
+
+
+Detailed source and license information accompanies the package.
+
+
+
+FOUR-STATE REGIONAL ELEVATION (2026-12-15)
+
+USGS 3D Elevation Program1arcsecond bare-earth DEM, public domain. 45 source GeoTIFFs with individual URL/Last-Modified/ETag/SHA256 in SourceAssets/Northeast/source-inventory.json. https://data.usgs.gov/datacatalog/data/USGS:35f9c4d4-b113-4c8d-8691-47c428c29a5b
+
+Census TIGERweb2026 state legal boundaries and Census2025 1:500000 cartographic state boundaries (US Census Bureau). https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/0 and https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_state_500k.zip
+
+Coverage: Massachusetts, Vermont, New Hampshire and full New York. Source NAVD88 orthometric heights; source grid approximately23–31m. Flat WGS84 ellipsoidal azimuthal-equidistant presentation, not a geoid-correct curved Earth. Coastline generalized outside Massachusetts. Existing MassGIS2023 imagery reprojected within its real coverage; remaining regional terrain colors originally authored from height/slope, not aerial photography. Other states' detailed airports/buildings/traffic are not included by this elevation pack.
+
+`nLandmark names/coordinates: GeoNames https://www.geonames.org/ , CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . Filtered MA/VT/NH/NY peaks and stadiums; enriched with USGS DEM heights. Names may be historical.
+
+
+
+Bridge alignments: MassDOT BridgesArcs through MassGIS official data, cached source feature IDs retained. Deck elevations and generic dimensions are inferred visual reconstructions. Original Zakim/Tobin landmark geometry informed by MassDOT Big Dig bridge descriptions, Rosales Partners published bridge dimensions and US government Boston Harbor clearance tables; reference URLs recorded in ma-vectors/bridges.json. No reference photographs or third-party bridge meshes copied.
+
+
+RELIEF, SHORELINE AND ASPHALT UPDATE (2026-12-15)
+MassGIS raw municipal boundaries and MassDEP 1:25,000 Hydrography (bay/ocean and selected low coastal wide rivers): https://www.mass.gov/info-details/massgis-data-massdep-hydrography-125000 . Official source geometry is a cartographic reference, not a current tidal or survey guarantee. Outside MA, Census cartographic shoreline remains generalized.
+Asphalt aggregate, patch/mottle and rubber-wear bitmaps: original Flightline mathematical art, CC0-1.0. Versioned sources and SHA256: SourceAssets/SurfaceTextures/provenance.json. No third-party photographs copied into these materials.
+
+Alpine snow: original Flightline latitude/elevation/slope color model and broad variation from original mathematical bitmap; no third-party snow photography copied. Artistic winter cover, not live snow observations.
+
+REGIONAL CITIES / SIX NORTHEAST STATES AND QUEBEC (2026-12-15)
+Regional city data: Overture Maps Foundation, release2026-11-18.0, https://overturemaps.org/ . Buildings, water and transportation derived database licensed under ODbL1.0 https://opendatacommons.org/licenses/odbl/1-0/ . © OpenStreetMap contributors https://www.openstreetmap.org/copyright ; Esri Community Maps contributors (CC BY4.0); Microsoft Global ML Building Footprints (ODbL1.0); Google Open Buildings (CC BY4.0); USGS3DEP. Per-feature sources/versions/license identifiers retained in building-provenance.jsonl.gz. Complete source attribution directory: https://docs.overturemaps.org/attribution/ .
+City names/coordinates/population estimates: GeoNames https://www.geonames.org/ , CC BY4.0 https://creativecommons.org/licenses/by/4.0/ . Population/date/feature types vary; neighborhood entries are not necessarily separate municipalities.
+US terrain: USGS3DEP public domain; Census TIGER2026 state boundaries, US public data. Canadian terrain: Natural Resources Canada, Canadian Digital Elevation Model1945-2011, Open Government Licence Canada https://open.canada.ca/en/open-government-licence-canada . CGVD28 source meters retained; Canadian city-support heights are displayed as approximate orthometric MSL alongside US NAVD88, without a complete geoid/datum harmonization claim.
+Footprints/heights and water/road geometry are data, separate from original simulator code/materials. The supplied binary building tiles and ground map/coverage tiles form the derived database; projection/record format and independent export helper accompany it. Original facade/roof meshes and cartographic palette are independently authored; no commercial map screenshots or facade photographs copied.
+
+All-town expansion: GeoNames complete US/CA settlement data, CC BY4.0 (https://www.geonames.org/); pinned input hashes in SceneryRuntime/RegionalCities/town-catalog-sources.json. Overture2026-11-18.0 buildings/parts/roads/water remain separately supplied ODbL-derived database. Original CDEM/USGS terrain sources and explicit native datums retained. See TOWNS.md and coverage-exceptions.json for source limits.
+
+REGIONAL SATELLITE TERRAIN COLOR (2026-12-17)
+NASA Earth Observatory: Blue Marble: Next Generation, historical2004 MODIS true-color composite, nominal500m. https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/
+We acknowledge imagery services from NASA Global Imagery Browse Services (GIBS), part of NASA Earth Science Data and Information System (ESDIS). https://nasa-gibs.github.io/gibs-api-docs/
+Unshaded BlueMarble_NextGeneration layer, CRS84/500m matrix/level7. Source URLs/hashes and geographic resampling metadata accompany SceneryRuntime/TerrainColor/index.json. Broad historical color, not contemporary high-resolution aerial photography or dynamic seasons. Existing MassGIS2023 photos retain priority. All gameplay imagery is local; acquisition tools are separate.
+
+Runway paving/repair and touchdown rubber update (2026-12-18): original deterministic Flightline textures, CC0-1.0. Generator Tools/prepare_runway_textures.py; hashes SourceAssets/SurfaceTextures/runway-provenance.json. MSFS/REX gallery used as visual reference only; no proprietary image pixels or assets copied. https://rexsimulations.com/airporttextures.html
+
+Water update (2026-12-18): original Flightline analytic wave-slope/reflection shader. Reflected environment reuses CC0-1.0 Poly Haven kloppenheim_06_puresky_2k by existing project provenance (SourceAssets/sky/manifest.json, SHA256 99451201586489ef3288c97bfac2a2ac232a5491c51a1faf0ec8ea39f3ccd533). MSFS screenshots used as appearance references only; no proprietary texture pixels copied. https://polyhaven.com/a/kloppenheim_06_puresky
+
+Coastal surfaces (2026-12-18): MassDEP/MassGIS Wetlands (2005), official hosted DEP Wetland Areas service; historical photo-interpreted beach/dune/rocky-intertidal classifications, planning purposes only, not legal wetland boundaries/current survey/tidal data. Retrieved2026-12-18; exact IDs, source metadata/terms and hashes retained in SourceAssets/CoastalSurfaces/manifest.json. https://www.mass.gov/info-details/massgis-data-massdep-wetlands-2005
+Original periodic beach diffuse texture: Flightline, CC0-1.0; generator Tools/prepare_coastal_art.py. Decorative rock/pebble experiments are deferred and not rendered in this release. No copied game assets or photographs.

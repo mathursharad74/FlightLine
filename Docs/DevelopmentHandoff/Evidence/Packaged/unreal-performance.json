@@ -1,0 +1,59 @@
+{
+	"scope": "Three scripted moving camera routes after 5 seconds warmup and 5 seconds measured per route. This is rendered scene performance, not flight physics timing.",
+	"adapter": "NVIDIA GeForce RTX 5060 Laptop GPU",
+	"rhi": "D3D12",
+	"fixtures": [
+		{
+			"fixture": "Logan",
+			"frame_samples": 354,
+			"frame_median_ms": 14.104198664426804,
+			"frame_p95_ms": 15.31049981713295,
+			"gpu_samples": 354,
+			"gpu_median_ms": 12.040800094604492,
+			"gpu_p95_ms": 13.002599716186523
+		},
+		{
+			"fixture": "Harbor",
+			"frame_samples": 327,
+			"frame_median_ms": 15.278000384569168,
+			"frame_p95_ms": 16.477297991514206,
+			"gpu_samples": 327,
+			"gpu_median_ms": 13.265600204467773,
+			"gpu_p95_ms": 14.280799865722656
+		},
+		{
+			"fixture": "Downtown",
+			"frame_samples": 305,
+			"frame_median_ms": 16.306903213262558,
+			"frame_p95_ms": 17.769899219274521,
+			"gpu_samples": 305,
+			"gpu_median_ms": 14.386599540710449,
+			"gpu_p95_ms": 15.211799621582031
+		}
+	],
+	"captures": [
+		{
+			"file": "route-Logan.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 528508347
+		},
+		{
+			"file": "route-Harbor.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 2078759919
+		},
+		{
+			"file": "route-Downtown.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 3215563995
+		}
+	],
+	"elapsed_seconds": 31.055327098816633,
+	"gpu_timing_limit": "Missing or zero RHI cycles are omitted. Verify adapter and rendering settings in engine log; frame Dt includes game/render/vsync scheduling."
+}

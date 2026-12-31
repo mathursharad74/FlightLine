@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "name": "Unrelated Windows system working directory",
+      "passed": true,
+      "measured": "C:/Windows/System32"
+    },
+    {
+      "name": "Portable solver startup",
+      "passed": true,
+      "measured": "JSBSim 1.3.1 C++"
+    },
+    {
+      "name": "Reset acknowledgement",
+      "passed": true,
+      "measured": 9
+    },
+    {
+      "name": "Duplicate reset idempotence",
+      "passed": true,
+      "measured": 600.0000000005633
+    },
+    {
+      "name": "Pause freezes simulation",
+      "passed": true,
+      "measured": 0
+    },
+    {
+      "name": "Real-time120Hz solver loop",
+      "passed": true,
+      "measured": 119.0
+    },
+    {
+      "name": "Monotonic packet sequence",
+      "passed": true,
+      "measured": [
+        0,
+        119
+      ]
+    },
+    {
+      "name": "Graceful child shutdown",
+      "passed": true,
+      "measured": 0
+    }
+  ],
+  "passed": 8,
+  "total": 8
+}

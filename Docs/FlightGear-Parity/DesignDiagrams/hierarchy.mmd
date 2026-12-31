@@ -1,0 +1,17 @@
+classDiagram
+    AGameModeBase <|-- AFlightlineGameMode
+    APawn <|-- AFlightlinePawn
+    AHUD <|-- AFlightlineDuelHUD
+    UActorComponent <|-- UFlightlineJoystick
+    UActorComponent <|-- UFlightlineCockpit
+    UActorComponent <|-- UFlightlineDogfight
+    UActorComponent <|-- UFlightlineRegionalTerrain
+    UActorComponent <|-- UFlightlineCityScenery
+    UActorComponent <|-- UFlightlineWeather
+    UActorComponent <|-- UFlightlineAircraftAudio
+    UActorComponent <|-- UFlightlineRouteGuides
+    UActorComponent <|-- UFlightlineValidationDriver
+    UStereoLayerComponent <|-- UFlightlineVRLayer
+    USoundWaveProcedural <|-- UFlightlineAircraftSoundWave
+    AFlightlineGameMode --> AFlightlinePawn : DefaultPawnClass
+    AFlightlineGameMode --> AFlightlineDuelHUD : HUDClass

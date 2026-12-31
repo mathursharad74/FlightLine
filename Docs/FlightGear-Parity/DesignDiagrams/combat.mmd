@@ -1,0 +1,12 @@
+flowchart LR
+    Start[Prepare nearby guns-only encounter] --> Enemy[Enemy F-16-inspired actor and duel state]
+    Enemy --> AI[Game steering / turn / speed logic]
+    AI --> Track[Relative position and track velocity]
+    Track --> Radar[Radar detection, scope scale and lock]
+    Radar --> Cue[Canopy diamond and lead cue]
+    Trigger[Allowed trigger edge / held-fire state] --> Muzzle[Muzzle position plus inherited player velocity]
+    Muzzle --> Round[Substepped gravity and wind-relative drag]
+    Round --> Hit[Swept intersection with moving target]
+    Hit --> Health[Health / ammo / encounter outcome]
+    Round --> Tracer[Depth-tested world tracer segment]
+    Health --> Enemy

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "pack_id": "northeast-six-state-v1",
+  "hub": {
+    "city": "Boston",
+    "airport": "KBOS"
+  },
+  "status": "PLANNED",
+  "runtime_integrated": false,
+  "coordinate_target": "WGS84/ECEF with local tangent rendering",
+  "states": [
+    {
+      "code": "MA",
+      "fips": "25",
+      "name": "Massachusetts",
+      "coverage": "PARTIAL_LEGACY_PACK",
+      "boundary_hash": null,
+      "validated_land_coverage_percent": null
+    },
+    {
+      "code": "NY",
+      "fips": "36",
+      "name": "New York",
+      "coverage": "NOT_ACQUIRED",
+      "boundary_hash": null,
+      "validated_land_coverage_percent": null
+    },
+    {
+      "code": "VT",
+      "fips": "50",
+      "name": "Vermont",
+      "coverage": "NOT_ACQUIRED",
+      "boundary_hash": null,
+      "validated_land_coverage_percent": null
+    },
+    {
+      "code": "CT",
+      "fips": "09",
+      "name": "Connecticut",
+      "coverage": "NOT_ACQUIRED",
+      "boundary_hash": null,
+      "validated_land_coverage_percent": null
+    },
+    {
+      "code": "RI",
+      "fips": "44",
+      "name": "Rhode Island",
+      "coverage": "NOT_ACQUIRED",
+      "boundary_hash": null,
+      "validated_land_coverage_percent": null
+    },
+    {
+      "code": "NH",
+      "fips": "33",
+      "name": "New Hampshire",
+      "coverage": "NOT_ACQUIRED",
+      "boundary_hash": null,
+      "validated_land_coverage_percent": null
+    }
+  ],
+  "source_candidates": {
+    "boundaries": "https://www.census.gov/geographies/mapping-files/time-series/geo/carto-boundary-file.html",
+    "elevation": "https://www.usgs.gov/3d-elevation-program",
+    "airports": "https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/"
+  },
+  "quality_targets": {
+    "base_dem_spacing_m": 30,
+    "core_dem_spacing_m": 10,
+    "core_imagery_gsd_m": 2,
+    "base_imagery_gsd_m": 10
+  },
+  "note": "Targets and candidate sources only; no coverage percentages or datum hashes have been fabricated"
+}

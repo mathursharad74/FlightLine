@@ -1,0 +1,228 @@
+{
+  "scope": "Rendered evidence completeness only. Timing values and pixel differences are measurements, not visual quality or stability acceptance guarantees.",
+  "checks": [
+    {
+      "name": "unreal-performance.json GPU adapter recorded",
+      "passed": true,
+      "detail": "NVIDIA GeForce RTX 5060 Laptop GPU"
+    },
+    {
+      "name": "unreal-performance.json actual rendering RHI",
+      "passed": true,
+      "detail": "D3D12"
+    },
+    {
+      "name": "Three actual scene fixture measurements",
+      "passed": true,
+      "detail": [
+        "Logan",
+        "Harbor",
+        "Downtown"
+      ]
+    },
+    {
+      "name": "Logan frame timing evidence",
+      "passed": true,
+      "detail": {
+        "samples": 526,
+        "median_ms": 9.50700044631958,
+        "p95_ms": 10.611701756715775
+      }
+    },
+    {
+      "name": "Logan gpu timing evidence",
+      "passed": true,
+      "detail": {
+        "samples": 526,
+        "median_ms": 7.966000080108643,
+        "p95_ms": 8.289899826049805
+      }
+    },
+    {
+      "name": "Harbor frame timing evidence",
+      "passed": true,
+      "detail": {
+        "samples": 423,
+        "median_ms": 11.835698038339615,
+        "p95_ms": 12.74140179157257
+      }
+    },
+    {
+      "name": "Harbor gpu timing evidence",
+      "passed": true,
+      "detail": {
+        "samples": 423,
+        "median_ms": 10.097999572753906,
+        "p95_ms": 10.43239974975586
+      }
+    },
+    {
+      "name": "Downtown frame timing evidence",
+      "passed": true,
+      "detail": {
+        "samples": 398,
+        "median_ms": 12.536998838186264,
+        "p95_ms": 13.480298221111298
+      }
+    },
+    {
+      "name": "Downtown gpu timing evidence",
+      "passed": true,
+      "detail": {
+        "samples": 398,
+        "median_ms": 10.843299865722656,
+        "p95_ms": 11.230600357055664
+      }
+    },
+    {
+      "name": "Three moving-route scene screenshots",
+      "passed": true,
+      "detail": [
+        "route-Logan.png",
+        "route-Harbor.png",
+        "route-Downtown.png"
+      ]
+    },
+    {
+      "name": "Saved actual route PNG route-Logan.png",
+      "passed": true,
+      "detail": {
+        "path": "C:\\Users\\Bose\\Documents\\Codex\\2026-10-06\\i-x20\\outputs\\Flightline-Unreal\\WindowsBuild\\Flightline\\Saved\\Validation\\route-Logan.png",
+        "dimensions": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "name": "Saved actual route PNG route-Harbor.png",
+      "passed": true,
+      "detail": {
+        "path": "C:\\Users\\Bose\\Documents\\Codex\\2026-10-06\\i-x20\\outputs\\Flightline-Unreal\\WindowsBuild\\Flightline\\Saved\\Validation\\route-Harbor.png",
+        "dimensions": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "name": "Saved actual route PNG route-Downtown.png",
+      "passed": true,
+      "detail": {
+        "path": "C:\\Users\\Bose\\Documents\\Codex\\2026-10-06\\i-x20\\outputs\\Flightline-Unreal\\WindowsBuild\\Flightline\\Saved\\Validation\\route-Downtown.png",
+        "dimensions": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "name": "unreal-capture-stability.json GPU adapter recorded",
+      "passed": true,
+      "detail": "NVIDIA GeForce RTX 5060 Laptop GPU"
+    },
+    {
+      "name": "unreal-capture-stability.json actual rendering RHI",
+      "passed": true,
+      "detail": "D3D12"
+    },
+    {
+      "name": "Six requested cockpit and paused-frame captures",
+      "passed": true,
+      "detail": [
+        "cockpit-forward.png",
+        "cockpit-down.png",
+        "cockpit-right.png",
+        "paused-repeat-0.png",
+        "paused-repeat-1.png",
+        "paused-repeat-2.png"
+      ]
+    },
+    {
+      "name": "Saved actual PNG cockpit-forward.png",
+      "passed": true,
+      "detail": {
+        "path": "C:\\Users\\Bose\\Documents\\Codex\\2026-10-06\\i-x20\\outputs\\Flightline-Unreal\\WindowsBuild\\Flightline\\Saved\\Validation\\cockpit-forward.png",
+        "dimensions": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "name": "Saved actual PNG cockpit-down.png",
+      "passed": true,
+      "detail": {
+        "path": "C:\\Users\\Bose\\Documents\\Codex\\2026-10-06\\i-x20\\outputs\\Flightline-Unreal\\WindowsBuild\\Flightline\\Saved\\Validation\\cockpit-down.png",
+        "dimensions": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "name": "Saved actual PNG cockpit-right.png",
+      "passed": true,
+      "detail": {
+        "path": "C:\\Users\\Bose\\Documents\\Codex\\2026-10-06\\i-x20\\outputs\\Flightline-Unreal\\WindowsBuild\\Flightline\\Saved\\Validation\\cockpit-right.png",
+        "dimensions": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "name": "Saved actual PNG paused-repeat-0.png",
+      "passed": true,
+      "detail": {
+        "path": "C:\\Users\\Bose\\Documents\\Codex\\2026-10-06\\i-x20\\outputs\\Flightline-Unreal\\WindowsBuild\\Flightline\\Saved\\Validation\\paused-repeat-0.png",
+        "dimensions": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "name": "Saved actual PNG paused-repeat-1.png",
+      "passed": true,
+      "detail": {
+        "path": "C:\\Users\\Bose\\Documents\\Codex\\2026-10-06\\i-x20\\outputs\\Flightline-Unreal\\WindowsBuild\\Flightline\\Saved\\Validation\\paused-repeat-1.png",
+        "dimensions": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "name": "Saved actual PNG paused-repeat-2.png",
+      "passed": true,
+      "detail": {
+        "path": "C:\\Users\\Bose\\Documents\\Codex\\2026-10-06\\i-x20\\outputs\\Flightline-Unreal\\WindowsBuild\\Flightline\\Saved\\Validation\\paused-repeat-2.png",
+        "dimensions": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "name": "Two independent paused-frame difference measurements",
+      "passed": true,
+      "detail": [
+        {
+          "file": "paused-repeat-1.png",
+          "mean_absolute_rgb_byte_delta": 0.1657547260802469,
+          "changed_pixel_fraction": 0.3837808641975309,
+          "max_rgb_byte_delta": 11
+        },
+        {
+          "file": "paused-repeat-2.png",
+          "mean_absolute_rgb_byte_delta": 0.06472736625514403,
+          "changed_pixel_fraction": 0.13085792824074075,
+          "max_rgb_byte_delta": 29
+        }
+      ]
+    }
+  ],
+  "passed": 23,
+  "total": 23
+}

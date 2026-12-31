@@ -1,0 +1,97 @@
+{
+	"capture_render_states": [
+		{
+			"capture_seconds": 10.001006126403809,
+			"rain_intensity": 0,
+			"snow_intensity": 0,
+			"cloud_cover_control": 0,
+			"cloud_registered": true,
+			"cloud_visible": false,
+			"cloud_should_render": false,
+			"cloud_component_material_matches": true,
+			"cloud_volume_material_domain": true,
+			"cloud_base_km": 1.3999999761581421,
+			"cloud_thickness_km": 1.7999999523162842,
+			"Cloud_GlobalCoverage": -0.30000001192092896,
+			"Cloud_GlobalDensity": 0.0040000001899898052,
+			"Layout_CloudGlobalScale": 64,
+			"r.VolumetricCloud": 1,
+			"r.VolumetricCloud.Support": 1,
+			"r.VolumetricCloud.SampleClampCount": 64,
+			"r.VolumetricRenderTarget": 1,
+			"showflag_cloud": true,
+			"showflag_atmosphere": true,
+			"rain_visible": false,
+			"rain_center_z_cm": 60074.679260793368,
+			"snow_visible": false,
+			"snow_center_z_cm": 60074.679260793368
+		},
+		{
+			"capture_seconds": 25.001407623291016,
+			"rain_intensity": 0,
+			"snow_intensity": 0,
+			"cloud_cover_control": 1,
+			"cloud_registered": true,
+			"cloud_visible": true,
+			"cloud_should_render": true,
+			"cloud_component_material_matches": true,
+			"cloud_volume_material_domain": true,
+			"cloud_base_km": 1.3999999761581421,
+			"cloud_thickness_km": 1.7999999523162842,
+			"Cloud_GlobalCoverage": 0.99999994039535522,
+			"Cloud_GlobalDensity": 0.016000000759959221,
+			"Layout_CloudGlobalScale": 64,
+			"r.VolumetricCloud": 1,
+			"r.VolumetricCloud.Support": 1,
+			"r.VolumetricCloud.SampleClampCount": 64,
+			"r.VolumetricRenderTarget": 1,
+			"showflag_cloud": true,
+			"showflag_atmosphere": true,
+			"rain_visible": false,
+			"rain_center_z_cm": 60074.679260793368,
+			"snow_visible": false,
+			"snow_center_z_cm": 60074.679260793368
+		}
+	],
+	"volumetric_cloud_material_loaded": true,
+	"volumetric_cloud_quality_enabled": true,
+	"warmed_performance": [
+		{
+			"phase": "clear",
+			"frame":
+			{
+				"count": 297,
+				"median_ms": 16.801901161670685,
+				"p95_ms": 18.192000687122345
+			},
+			"gpu":
+			{
+				"count": 297,
+				"median_ms": 15.20989990234375,
+				"p95_ms": 15.513899803161621
+			}
+		},
+		{
+			"phase": "overcast",
+			"frame":
+			{
+				"count": 436,
+				"median_ms": 17.463501542806625,
+				"p95_ms": 19.281797111034393
+			},
+			"gpu":
+			{
+				"count": 436,
+				"median_ms": 15.729700088500977,
+				"p95_ms": 16.864799499511719
+			}
+		}
+	],
+	"cloud_incremental_gpu_p95_ms": 1.3508996963500977,
+	"cloud_gpu_budget_3ms_met": true,
+	"rain_instances": 1200,
+	"snow_instances": 900,
+	"screenshots_requested": 2,
+	"shelter_minimum_horizontal_radius_m": 4,
+	"scope": "Original GPU precipitation and droplets; native Unreal volumetric clouds with reflected scalar controls and bounded raymarch samples; artistic weather, offline and not meteorological forecasting."
+}

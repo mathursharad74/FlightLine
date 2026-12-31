@@ -1,0 +1,3 @@
+from pathlib import Path
+import sys,json
+r=Path(__file__).resolve().parents[1];p=r/'Tools/prepare_city_buildings.py';key=sys.argv[1];sys.argv=[str(p),'--shard='+key];out=r/'SourceAssets/RegionalTowns/Shards'/key/'ground-gaps.jsonl';out.write_text('',encoding='utf-8');s=p.read_text(encoding='utf-8-sig');s=s.replace("if base is None:counts['no_ground_omitted']+=1;continue", "if base is None:\n   with (O/'ground-gaps.jsonl').open('a',encoding='utf-8') as gap:gap.write(json.dumps({'id':id,'lon':lon,'lat':lat,'area':poly.area,'class':cls,'source_geometry':shapely.to_wkt(g)})+'\\n')\n   counts['no_ground_omitted']+=1;continue");exec(compile(s,str(p),'exec'),{'__file__':str(p),'__name__':'__main__'})

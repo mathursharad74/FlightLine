@@ -1,0 +1,8 @@
+from pathlib import Path
+r=Path(__file__).resolve().parents[1];p=r/'Tools/validate_town_database.py';s=p.read_text(encoding='utf-8');a=s.index("head=struct.Struct(");z=s.index("g=json.loads((o/'Ground/index.json')",a);geometry=s[:z]+'''\nreport={'passed':True,'native_index_sha256':hashlib.sha256((o/'index.json').read_bytes()).hexdigest(),'building_parts':total,'native_tiles':len(d['tiles']),'shape_counts':dict(shape),'anchors':anchors,'no_nearby':no_nearby}
+(out/'geometry-audit.json').write_text(json.dumps(report,indent=2),encoding='utf-8');print('Native town geometry and settlement anchors passed:',total,len(d['tiles']))
+''';(r/'Tools/validate_town_geometry.py').write_text(geometry,encoding='utf-8');replace='''cache=out/'geometry-audit.json'
+if not cache.exists():raise RuntimeError('Run validate_town_geometry.py before final ground acceptance')
+gm=json.loads(cache.read_text(encoding='utf-8'));assert gm['passed'] and gm['native_index_sha256']==hashlib.sha256((o/'index.json').read_bytes()).hexdigest();total=gm['building_parts'];shape=collections.Counter(gm['shape_counts']);anchors=gm['anchors'];no_nearby=gm['no_nearby']
+''';s=s[:a]+replace+s[z:];p.write_text(s,encoding='utf-8')
+p=r/'Tools/validate_staged_towns.py';s=p.read_text(encoding='utf-8-sig');s=s.replace('rows=[]', "index=json.loads((a/'index.json').read_text(encoding='utf-8'));expected={x['file']:x['sha256'] for x in index['tiles']}\nrows=[]");s=s.replace('h=sha(p);assert h==sha(q),str(q)', "h=sha(p);assert h==sha(q),str(q)\n if p.relative_to(a).as_posix() in expected:assert h==expected[p.relative_to(a).as_posix()],str(p)");p.write_text(s,encoding='utf-8')

@@ -1,0 +1,14 @@
+flowchart LR
+    Spec[Small requirement / defect work unit] --> Change[Source, data or asset change]
+    Change --> Build[Compile Editor and Game; cook if assets changed]
+    Build --> Native[Native math, controls, VR and gameplay regressions]
+    Native --> Stage[Stage exact executable + matched assets/data]
+    Stage --> Probe[Actual input, solver, visual and moving-play checks]
+    Probe --> VR[Worn tracked VR / focus / readability checks when affected]
+    VR --> Decision{Acceptance evidence sufficient?}
+    Decision -->|No| Preserve[Preserve failure and fix / investigate]
+    Preserve --> Change
+    Decision -->|Yes| Backup[Verify hashes and create rollback]
+    Backup --> Promote[Promote exact tested package]
+    Promote --> Smoke[Published package smoke test]
+    Smoke --> Status[Update release evidence and status]

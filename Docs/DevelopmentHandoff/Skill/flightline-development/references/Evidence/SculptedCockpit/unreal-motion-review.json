@@ -1,0 +1,52 @@
+{
+	"scope": "Thirty-second continuous cockpit/head motion and zoom sweep. Six rendered samples; images require visual artifact review, not proof of artifact absence.",
+	"adapter": "NVIDIA GeForce RTX 5060 Laptop GPU",
+	"rhi": "D3D12",
+	"fixtures": [],
+	"captures": [
+		{
+			"file": "motion-0.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 2212679437
+		},
+		{
+			"file": "motion-1.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 3835546483
+		},
+		{
+			"file": "motion-2.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 2651076322
+		},
+		{
+			"file": "motion-3.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 953728306
+		},
+		{
+			"file": "motion-4.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 2171644425
+		},
+		{
+			"file": "motion-5.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 1570097783
+		}
+	],
+	"elapsed_seconds": 31.656081799417734,
+	"gpu_timing_limit": "Missing or zero RHI cycles are omitted. Verify adapter and rendering settings in engine log; frame Dt includes game/render/vsync scheduling."
+}

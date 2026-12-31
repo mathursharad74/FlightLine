@@ -1,0 +1,217 @@
+{
+  "engine": "JSBSim1.3.1 compiled C++",
+  "model": "C170B approximation derived from C172x",
+  "scope": "Solver validation against selected POH envelope points; derivatives/spins not validated against170flighttest",
+  "checks": [
+    {
+      "name": "120 second trimmed cruise speed",
+      "passed": true,
+      "measured": 94.97478657602504,
+      "expected": "95 \u00b10.5 knots"
+    },
+    {
+      "name": "120 second trimmed altitude",
+      "passed": true,
+      "measured": 600.2964528969616,
+      "expected": "600 \u00b12 m"
+    },
+    {
+      "name": "120 second lateral stability",
+      "passed": true,
+      "measured": 0.0006469647037691326,
+      "expected": "bank within1.72 degrees"
+    },
+    {
+      "name": "Gross weight",
+      "passed": true,
+      "measured": 2200.0,
+      "expected": "2200lb at reset"
+    },
+    {
+      "name": "Full fuel matches42gallons total",
+      "passed": true,
+      "measured": 42.0,
+      "expected": "42gallons total;37usable"
+    },
+    {
+      "name": "Finite six DOF integration",
+      "passed": true,
+      "measured": "",
+      "expected": "no NaN/Inf"
+    },
+    {
+      "name": "Flightpath independent of camera attitude",
+      "passed": true,
+      "measured": [
+        3885.2732957769645,
+        -4618.292840603856
+      ],
+      "expected": "position integrated from NED velocity"
+    },
+    {
+      "name": "Fuel is consumed",
+      "passed": true,
+      "measured": 250.59724219042306,
+      "expected": "less than260lb"
+    },
+    {
+      "name": "elevator direction -1",
+      "passed": true,
+      "measured": -0.12307308525949419,
+      "expected": "correct body rate sign"
+    },
+    {
+      "name": "elevator direction 1",
+      "passed": true,
+      "measured": 0.14631359189173201,
+      "expected": "correct body rate sign"
+    },
+    {
+      "name": "aileron direction -1",
+      "passed": true,
+      "measured": -0.4282427164614894,
+      "expected": "correct body rate sign"
+    },
+    {
+      "name": "aileron direction 1",
+      "passed": true,
+      "measured": 0.42829416331181275,
+      "expected": "correct body rate sign"
+    },
+    {
+      "name": "rudder direction -1",
+      "passed": true,
+      "measured": -0.10356564086574914,
+      "expected": "correct body rate sign"
+    },
+    {
+      "name": "rudder direction 1",
+      "passed": true,
+      "measured": 0.1038020272033503,
+      "expected": "correct body rate sign"
+    },
+    {
+      "name": "Flaps reach40degrees",
+      "passed": true,
+      "measured": 40.0,
+      "expected": "40degrees"
+    },
+    {
+      "name": "Taildragger settles on ground",
+      "passed": true,
+      "measured": [
+        true,
+        1.351870342630148,
+        0.13961474139132588,
+        4.0808912996773566e-08
+      ],
+      "expected": "stable main/tailwheel contact"
+    },
+    {
+      "name": "Ground attitude noseup",
+      "passed": true,
+      "measured": 0.13961474139132588,
+      "expected": "2.9..17.2 degrees noseup"
+    },
+    {
+      "name": "Poweroff aft-control stall warning",
+      "passed": true,
+      "measured": [
+        13.696294006047276,
+        932.8530808450253
+      ],
+      "expected": "high AOA warning and descent"
+    },
+    {
+      "name": "Unload restores substall angle of attack",
+      "passed": true,
+      "measured": [
+        6.42443121218472,
+        100.93988009625916
+      ],
+      "expected": "AOA below12degrees; not a spin-recovery certification"
+    },
+    {
+      "name": "Poststall integration finite",
+      "passed": true,
+      "measured": "",
+      "expected": "no NaN/Inf"
+    },
+    {
+      "name": "POH121mph cruise required power",
+      "passed": true,
+      "measured": 95.40723875804676,
+      "expected": "100 \u00b110hp near sea level"
+    },
+    {
+      "name": "Cruise propeller RPM diagnostic",
+      "passed": true,
+      "measured": 2244.936514534827,
+      "expected": "2400 \u00b1200RPM; proxy map accuracy limit"
+    },
+    {
+      "name": "Solver faster than real time",
+      "passed": true,
+      "measured": 0.1211,
+      "expected": "120seconds simulated in under12seconds wall time"
+    },
+    {
+      "name": "Low altitude climb near POH690fpm",
+      "passed": true,
+      "measured": 710.21,
+      "expected": "690 \u00b1105fpm; ISA, test pilot transient50..60seconds"
+    },
+    {
+      "name": "Poweroff liftcurve stall flaps0",
+      "passed": true,
+      "measured": 57.8654247661647,
+      "expected": "58 \u00b13 mph (force-curve estimate, not dynamic stall certification)"
+    },
+    {
+      "name": "Poweroff liftcurve stall flaps10",
+      "passed": true,
+      "measured": 56.01837909054932,
+      "expected": "56 \u00b13 mph (force-curve estimate, not dynamic stall certification)"
+    },
+    {
+      "name": "Poweroff liftcurve stall flaps20",
+      "passed": true,
+      "measured": 54.018744340503474,
+      "expected": "54 \u00b13 mph (force-curve estimate, not dynamic stall certification)"
+    },
+    {
+      "name": "Poweroff liftcurve stall flaps40",
+      "passed": true,
+      "measured": 51.93436662922569,
+      "expected": "52 \u00b13 mph (force-curve estimate, not dynamic stall certification)"
+    }
+  ],
+  "stall_curve": [
+    {
+      "flaps": 0,
+      "cl_peak": 1.4685968167812344,
+      "mph": 57.8654247661647,
+      "target_mph": 58
+    },
+    {
+      "flaps": 10,
+      "cl_peak": 1.5670389703583467,
+      "mph": 56.01837909054932,
+      "target_mph": 56
+    },
+    {
+      "flaps": 20,
+      "cl_peak": 1.6852017588760753,
+      "mph": 54.018744340503474,
+      "target_mph": 54
+    },
+    {
+      "flaps": 40,
+      "cl_peak": 1.823186911447181,
+      "mph": 51.93436662922569,
+      "target_mph": 52
+    }
+  ],
+  "passed": 28,
+  "total": 28
+}

@@ -1,0 +1,13 @@
+<piston_engine name="Continental C145 approximate">
+  <minmp unit="INHG">        10.0  </minmp>
+  <maxmp unit="INHG">        28.5  </maxmp>	
+  <displacement unit="IN3">301</displacement>
+  <maxhp>145</maxhp>	
+  <bsfc>0.40</bsfc>
+  <cycles>                    4.0  </cycles>
+  <idlerpm>                 550.0  </idlerpm>
+  <maxrpm>2700</maxrpm>
+  <maxthrottle>               1.0  </maxthrottle>
+  <minthrottle>               0.1  </minthrottle>
+  <sparkfaildrop>             0.1 </sparkfaildrop>
+</piston_engine>

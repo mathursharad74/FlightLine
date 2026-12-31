@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "file": "EditorAutomation.json",
+      "sha256": "B08C6464B9DA07FE3D8656E2C1609994A2BB7C9E4F342B1E426B6FFC4707F329"
+    },
+    {
+      "file": "unreal-cloud-benchmark.json",
+      "sha256": "2965F590AA8DD761886249DDF7A1AF858E3E7C801BD2EAC803CEE9A96760309F"
+    },
+    {
+      "file": "unreal-forest-review.json",
+      "sha256": "87EFF0C201E168C4C8C62BBDA3D814E499611C43F9450A131EDC128245B24729"
+    },
+    {
+      "file": "unreal-road-traffic-motion.json",
+      "sha256": "BEFE3AC5D22B5734B6EE29113B616FC3CCA3FBE1235F8A0EC0F1F92C63AC9374"
+    },
+    {
+      "file": "unreal-weather-menu.json",
+      "sha256": "17B4CDD0AFC701CB050D31D6D7481D58744592AEDBBF6863BE7532243A627E05"
+    },
+    {
+      "file": "unreal-weather.json",
+      "sha256": "097BE2EE92296D583FC5BF647A4698B1A4BF67AD58797F8A2B5CBE2AC86B932F"
+    }
+  ],
+  "scope": "Current 14 engine tests and five packaged D3D12 fixture reports; images remain in project Saved validation folders. Earlier snapshots remain historical.",
+  "date": "2026-10-26"
+}

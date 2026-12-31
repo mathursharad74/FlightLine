@@ -1,0 +1,2896 @@
+{
+  "schema_version": 1,
+  "baseline": "FlightGear 2024.1.7 documentation; runtime reference not yet installed",
+  "created": "2026-11-22",
+  "requirements": [
+    {
+      "id": "PLATFORM-01",
+      "domain": "PLATFORM",
+      "title": "Reproducible Windows package",
+      "acceptance": "Build from recorded engine/toolchain, launch inner executable outside project cwd without editor/system Python",
+      "source_categories": [
+        "FG-M",
+        "FG-A"
+      ],
+      "milestone": "M0",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Build-Unreal.ps1",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "PLATFORM-02",
+      "domain": "PLATFORM",
+      "title": "Offline operation",
+      "acceptance": "Disable network adapters; spawn, fly, reset, weather and exit succeed with installed scenery",
+      "source_categories": [
+        "FG-M",
+        "FG-A"
+      ],
+      "milestone": "M0",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "FdmRuntime/backend.py",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "PLATFORM-03",
+      "domain": "PLATFORM",
+      "title": "Visible runtime health",
+      "acceptance": "Show paused/running/solver unavailable/input disconnected distinctly; retry restores a paused valid state",
+      "source_categories": [
+        "FG-M",
+        "FG-A"
+      ],
+      "milestone": "M0",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlinePawn.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "PLATFORM-04",
+      "domain": "PLATFORM",
+      "title": "Settings persistence",
+      "acceptance": "Save and restore aircraft, airport, input profiles, graphics and audio; invalid settings fall back with explanation",
+      "source_categories": [
+        "FG-M",
+        "FG-A"
+      ],
+      "milestone": "M0",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "PLATFORM-05",
+      "domain": "PLATFORM",
+      "title": "Launch configuration",
+      "acceptance": "Versioned scenario file and command-line overrides resolve deterministically and are shown in diagnostics",
+      "source_categories": [
+        "FG-M",
+        "FG-A"
+      ],
+      "milestone": "M0",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "PLATFORM-06",
+      "domain": "PLATFORM",
+      "title": "Package rollback",
+      "acceptance": "Keep last accepted package until replacement passes; verify source/package hashes and no missing runtime dependencies",
+      "source_categories": [
+        "FG-M",
+        "FG-A"
+      ],
+      "milestone": "M0",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "PLATFORM-07",
+      "domain": "PLATFORM",
+      "title": "Clean lifecycle",
+      "acceptance": "Exit/restart 20 times without orphan backend, locked device or growing ports/process count",
+      "source_categories": [
+        "FG-M",
+        "FG-A"
+      ],
+      "milestone": "M0",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlinePawn.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "PLATFORM-08",
+      "domain": "PLATFORM",
+      "title": "Licenses and credits",
+      "acceptance": "Every shipped component and asset resolves to source/version/license; incompatible reuse blocks distribution",
+      "source_categories": [
+        "FG-M",
+        "FG-A"
+      ],
+      "milestone": "M0",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "CREDITS.txt",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "INPUT-01",
+      "domain": "INPUT",
+      "title": "Normalized control actions",
+      "acceptance": "Keyboard, mouse, stick, pedals and gamepad route through one action layer with documented signs",
+      "source_categories": [
+        "FG-U",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlinePawnJoystick.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "INPUT-02",
+      "domain": "INPUT",
+      "title": "Device setup",
+      "acceptance": "Enumerate devices by stable identity and show live axes/buttons without requiring flight to start",
+      "source_categories": [
+        "FG-U",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineJoystick.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "INPUT-03",
+      "domain": "INPUT",
+      "title": "Calibration and inversion",
+      "acceptance": "Persist per-device centers/endpoints/deadzones/curves and verify full travel; startup never silently calibrates held axes",
+      "source_categories": [
+        "FG-U",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineJoystick.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "INPUT-04",
+      "domain": "INPUT",
+      "title": "Hotplug and focus",
+      "acceptance": "Disconnect pauses and clears controls; reconnect consumes held buttons; focus loss returns cursor and requires resume",
+      "source_categories": [
+        "FG-U",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/Tests/FlightlineJoystickControlAutomation.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "INPUT-05",
+      "domain": "INPUT",
+      "title": "Throttle pickup",
+      "acceptance": "Reconnected/mismatched lever does not replace trim throttle until deliberate movement/pickup",
+      "source_categories": [
+        "FG-U",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/Tests/FlightlineJoystickControlAutomation.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "INPUT-06",
+      "domain": "INPUT",
+      "title": "Assignable bindings",
+      "acceptance": "Detect collisions, permit reset/import/export and handle multiple simultaneous devices",
+      "source_categories": [
+        "FG-U",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "INPUT-07",
+      "domain": "INPUT",
+      "title": "Touchpad and access",
+      "acceptance": "Button-free mouse look, keyboard look and visible Fly/Pause/Exit work without held RMB",
+      "source_categories": [
+        "FG-U",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlinePawn.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "INPUT-08",
+      "domain": "INPUT",
+      "title": "Input latency",
+      "acceptance": "Proposed warmed input-to-command p95 below 30ms, no device API blocks game thread; distinguish physical and synthetic tests",
+      "source_categories": [
+        "FG-U",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "FDM-01",
+      "domain": "FDM",
+      "title": "Authoritative six-DOF state",
+      "acceptance": "One fixed-step solver owns pose/velocities; render interpolation and camera do not inject forces",
+      "source_categories": [
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "FdmRuntime/backend.py",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "FDM-02",
+      "domain": "FDM",
+      "title": "Coordinate and time contract",
+      "acceptance": "Test ECEF/geodetic/local axes and radians/degrees/metres/feet/knots with round trips and named signs",
+      "source_categories": [
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "FDM-03",
+      "domain": "FDM",
+      "title": "Mass CG and inertia",
+      "acceptance": "Fuel/payload changes update mass and inertia; compare source conditions at matching configuration",
+      "source_categories": [
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "FdmRuntime/models/aircraft/f16/f16.xml",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "FDM-04",
+      "domain": "FDM",
+      "title": "Trim envelope",
+      "acceptance": "Record residual forces/moments for climb/cruise/approach at multiple altitude/weight points; report unsupported trims",
+      "source_categories": [
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "FdmRuntime/validate_fighter.py",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "FDM-05",
+      "domain": "FDM",
+      "title": "Control responses",
+      "acceptance": "Compare roll/pitch/yaw pulses and recovery to compatible public reference traces with stated tolerances",
+      "source_categories": [
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "FdmRuntime/validate_fighter.py",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "FDM-06",
+      "domain": "FDM",
+      "title": "Energy and propulsion",
+      "acceptance": "Idle/military/augmentation thrust and energy trends match model tables at specified altitude/Mach and temperature",
+      "source_categories": [
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "FdmRuntime/validate_fighter.py",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "FDM-07",
+      "domain": "FDM",
+      "title": "High-lift and speedbrakes",
+      "acceptance": "Measured actuator positions drive forces; opposite roll inputs do not invent signed symmetric drag",
+      "source_categories": [
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "FdmRuntime/models/aircraft/f16/f16.xml",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "FDM-08",
+      "domain": "FDM",
+      "title": "Ground contact",
+      "acceptance": "Taxi, brake, turn, slope, gear compression and takeoff/landing transition preserve surface continuity",
+      "source_categories": [
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "FdmRuntime/validate_fighter.py",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "FDM-09",
+      "domain": "FDM",
+      "title": "Atmosphere and wind",
+      "acceptance": "Compute airspeed from air-relative velocity, true wind-FROM conversion, density and gust/turbulence with reproducible seeds",
+      "source_categories": [
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "FdmRuntime/validate_weather.py",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "FDM-10",
+      "domain": "FDM",
+      "title": "Envelope limits",
+      "acceptance": "Document stalls/departures/overspeed/G/gear limits and protect against nonfinite integration; no exact-replica claim without data",
+      "source_categories": [
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "F16-DYNAMICS.md",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "FDM-11",
+      "domain": "FDM",
+      "title": "Backend recovery",
+      "acceptance": "Reject stale/wrong-reset/wrong-sender/nonfinite packets; retry one owned backend without teleport from stale state",
+      "source_categories": [
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "FdmRuntime/validate_transport.py",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "FDM-12",
+      "domain": "FDM",
+      "title": "Solver determinism",
+      "acceptance": "Replay same initial state/input/weather seed and compare numeric state with declared integration tolerance",
+      "source_categories": [
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "SYSTEMS-01",
+      "domain": "SYSTEMS",
+      "title": "Aircraft capability schema",
+      "acceptance": "Every selectable aircraft declares supported engines, systems, avionics and controls; no decorative feature implied functional",
+      "source_categories": [
+        "FG-U",
+        "FG-A"
+      ],
+      "milestone": "M3",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "SYSTEMS-02",
+      "domain": "SYSTEMS",
+      "title": "Cold start and shutdown",
+      "acceptance": "Battery/power/fuel/starter/ignition sequence produces causal engine startup and shutdown",
+      "source_categories": [
+        "FG-U",
+        "FG-A"
+      ],
+      "milestone": "M3",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "SYSTEMS-03",
+      "domain": "SYSTEMS",
+      "title": "Fuel system",
+      "acceptance": "Tank selection, pump/valve state, burn, imbalance and starvation affect propulsion consistently",
+      "source_categories": [
+        "FG-U",
+        "FG-A"
+      ],
+      "milestone": "M3",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "SYSTEMS-04",
+      "domain": "SYSTEMS",
+      "title": "Electrical distribution",
+      "acceptance": "Generator/battery/buses/circuit breakers power dependent instruments; failures propagate to expected consumers",
+      "source_categories": [
+        "FG-U",
+        "FG-A"
+      ],
+      "milestone": "M3",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "SYSTEMS-05",
+      "domain": "SYSTEMS",
+      "title": "Hydraulics and controls",
+      "acceptance": "Gear/brake/control actuation responds to pressure, locks and alternate procedures appropriate to aircraft",
+      "source_categories": [
+        "FG-U",
+        "FG-A"
+      ],
+      "milestone": "M3",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "SYSTEMS-06",
+      "domain": "SYSTEMS",
+      "title": "Environmental systems",
+      "acceptance": "Cabin pressure/oxygen/heat/defog behavior tied to altitude/power where aircraft supports it",
+      "source_categories": [
+        "FG-U",
+        "FG-A"
+      ],
+      "milestone": "M3",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "SYSTEMS-07",
+      "domain": "SYSTEMS",
+      "title": "Fault injection",
+      "acceptance": "Reproducible engine, sensor, bus and actuator faults have clear controls, warnings and recovery/reset behavior",
+      "source_categories": [
+        "FG-U",
+        "FG-A"
+      ],
+      "milestone": "M3",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "SYSTEMS-08",
+      "domain": "SYSTEMS",
+      "title": "Checklist interaction",
+      "acceptance": "Clickable checklist steps correspond to actual system state; autostart is separate assist mode with disclosed actions",
+      "source_categories": [
+        "FG-U",
+        "FG-A"
+      ],
+      "milestone": "M3",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "COCKPIT-01",
+      "domain": "COCKPIT",
+      "title": "Known aircraft variant",
+      "acceptance": "Choose a reference block/year/configuration; keep layout, controls and FDM differences explicit",
+      "source_categories": [
+        "FG-U",
+        "LOCAL"
+      ],
+      "milestone": "M3",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "F16-COCKPIT-REFERENCES.md",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "COCKPIT-02",
+      "domain": "COCKPIT",
+      "title": "Reference geometry",
+      "acceptance": "Measure reference proportions for panel/HUD/seat/sills/side controls; compare matched driver-eye images",
+      "source_categories": [
+        "FG-U",
+        "LOCAL"
+      ],
+      "milestone": "M3",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "F16-COCKPIT-REFERENCES.md",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "COCKPIT-03",
+      "domain": "COCKPIT",
+      "title": "Continuous interior",
+      "acceptance": "No unintended exterior holes or clipping at all allowed head translations and rotations; true canopy openings remain transparent",
+      "source_categories": [
+        "FG-U",
+        "LOCAL"
+      ],
+      "milestone": "M3",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineFighterCockpit.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "COCKPIT-04",
+      "domain": "COCKPIT",
+      "title": "Rounded physical forms",
+      "acceptance": "Authored fillets, normals, tangents, seals and joined surfaces reproduce silhouettes without anisotropic primitive distortion",
+      "source_categories": [
+        "FG-U",
+        "LOCAL"
+      ],
+      "milestone": "M3",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineFighterCockpit.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "COCKPIT-05",
+      "domain": "COCKPIT",
+      "title": "Functional interaction",
+      "acceptance": "Hover labels, click/drag/scroll controls change real properties and reflect actual state; label decorative controls in documentation",
+      "source_categories": [
+        "FG-U",
+        "LOCAL"
+      ],
+      "milestone": "M3",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "COCKPIT-06",
+      "domain": "COCKPIT",
+      "title": "Instrument fidelity",
+      "acceptance": "IAS/TAS/Mach, altitude/QNH, VSI, heading/variation, fuel and engine units match solver and power/failure state",
+      "source_categories": [
+        "FG-U",
+        "LOCAL"
+      ],
+      "milestone": "M3",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineCockpit.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "COCKPIT-07",
+      "domain": "COCKPIT",
+      "title": "Glass and sunlight",
+      "acceptance": "Glare/reflections change with sun/view; keep dial and HUD contrast usable; test direct/edge/away sun",
+      "source_categories": [
+        "FG-U",
+        "LOCAL"
+      ],
+      "milestone": "M3",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "COCKPIT-08",
+      "domain": "COCKPIT",
+      "title": "Night cockpit",
+      "acceptance": "Dimmable instruments/panel lighting independent of exterior lighting with no emissive fallback artifacts",
+      "source_categories": [
+        "FG-U",
+        "LOCAL"
+      ],
+      "milestone": "M3",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "COCKPIT-09",
+      "domain": "COCKPIT",
+      "title": "Mirrors and views",
+      "acceptance": "Correct rear/side views and external/chase/free views; camera never steers aircraft",
+      "source_categories": [
+        "FG-U",
+        "LOCAL"
+      ],
+      "milestone": "M3",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineValidationDriver.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "COCKPIT-10",
+      "domain": "COCKPIT",
+      "title": "Render QA",
+      "acceptance": "19 or more selected front/side/rear/roof/floor/lean poses plus motion; inspect real packaged pixels, not screenshot-exists flags",
+      "source_categories": [
+        "FG-U",
+        "LOCAL"
+      ],
+      "milestone": "M3",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Tools/Review-FighterCabin.ps1",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "AVIONICS-01",
+      "domain": "AVIONICS",
+      "title": "Navigation database",
+      "acceptance": "Cycle-tag airports, fixes, VOR/DME/NDB/ILS/TACAN and frequencies with source/datum provenance",
+      "source_categories": [
+        "FG-G",
+        "FG-I"
+      ],
+      "milestone": "M4",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AVIONICS-02",
+      "domain": "AVIONICS",
+      "title": "Radio tuning",
+      "acceptance": "Active/standby tune and swap, channel steps and ident correspond to station database",
+      "source_categories": [
+        "FG-G",
+        "FG-I"
+      ],
+      "milestone": "M4",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AVIONICS-03",
+      "domain": "AVIONICS",
+      "title": "VOR and DME",
+      "acceptance": "Bearing/course/CDI TO-FROM and slant distance pass synthetic geometric fixtures and distance tests",
+      "source_categories": [
+        "FG-G",
+        "FG-I"
+      ],
+      "milestone": "M4",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AVIONICS-04",
+      "domain": "AVIONICS",
+      "title": "ILS approach",
+      "acceptance": "Localizer/glideslope capture, deviations and flags track runway geometry and receiver validity",
+      "source_categories": [
+        "FG-G",
+        "FG-I"
+      ],
+      "milestone": "M4",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AVIONICS-05",
+      "domain": "AVIONICS",
+      "title": "ADF and compass",
+      "acceptance": "Relative/absolute bearings, variation and supported modeled errors distinguish true and magnetic headings",
+      "source_categories": [
+        "FG-G",
+        "FG-I"
+      ],
+      "milestone": "M4",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AVIONICS-06",
+      "domain": "AVIONICS",
+      "title": "GPS route navigation",
+      "acceptance": "Direct-to, sequenced legs, cross-track/desired track and distance/ETA update on real flight state",
+      "source_categories": [
+        "FG-G",
+        "FG-I"
+      ],
+      "milestone": "M4",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AVIONICS-07",
+      "domain": "AVIONICS",
+      "title": "Transponder and warnings",
+      "acceptance": "Code/mode/ident state and supported proximity/terrain alerts behave consistently and can fail with power",
+      "source_categories": [
+        "FG-G",
+        "FG-I"
+      ],
+      "milestone": "M4",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AVIONICS-08",
+      "domain": "AVIONICS",
+      "title": "Flight plan UI",
+      "acceptance": "Search origin/destination/fixes, edit route/altitude and persist route; reject missing fixes visibly",
+      "source_categories": [
+        "FG-G",
+        "FG-I"
+      ],
+      "milestone": "M4",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AUTOPILOT-01",
+      "domain": "AUTOPILOT",
+      "title": "Flight director and mode state",
+      "acceptance": "Clearly show armed/active/captured/reversion modes and references",
+      "source_categories": [
+        "FG-U",
+        "FG-I"
+      ],
+      "milestone": "M4",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AUTOPILOT-02",
+      "domain": "AUTOPILOT",
+      "title": "Attitude and heading hold",
+      "acceptance": "Capture targets without runaway controls; test wrap at 359 to 0 degrees",
+      "source_categories": [
+        "FG-U",
+        "FG-I"
+      ],
+      "milestone": "M4",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AUTOPILOT-03",
+      "domain": "AUTOPILOT",
+      "title": "Altitude and vertical speed",
+      "acceptance": "Capture/hold/climb with source-compatible limits and anti-windup; no direct pose writes",
+      "source_categories": [
+        "FG-U",
+        "FG-I"
+      ],
+      "milestone": "M4",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AUTOPILOT-04",
+      "domain": "AUTOPILOT",
+      "title": "Navigation and approach coupling",
+      "acceptance": "Intercept route/LOC/GS using receiver validity; loss of guidance reverts visibly",
+      "source_categories": [
+        "FG-U",
+        "FG-I"
+      ],
+      "milestone": "M4",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AUTOPILOT-05",
+      "domain": "AUTOPILOT",
+      "title": "Autothrottle and energy",
+      "acceptance": "Supported speed hold commands propulsion, honors limits and disconnects explicitly",
+      "source_categories": [
+        "FG-U",
+        "FG-I"
+      ],
+      "milestone": "M4",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AUTOPILOT-06",
+      "domain": "AUTOPILOT",
+      "title": "Manual override",
+      "acceptance": "Pilot input, disconnect button, faults and incompatible modes cannot leave hidden authority",
+      "source_categories": [
+        "FG-U",
+        "FG-I"
+      ],
+      "milestone": "M4",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AUTOPILOT-07",
+      "domain": "AUTOPILOT",
+      "title": "Aircraft compatibility",
+      "acceptance": "Generic assist is labeled separately from aircraft-specific autopilot capability",
+      "source_categories": [
+        "FG-U",
+        "FG-I"
+      ],
+      "milestone": "M4",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AUTOPILOT-08",
+      "domain": "AUTOPILOT",
+      "title": "Envelope acceptance",
+      "acceptance": "Step/disturbance and saturation/recovery tests at recorded altitude, speed and weight",
+      "source_categories": [
+        "FG-U",
+        "FG-I"
+      ],
+      "milestone": "M4",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "WORLD-01",
+      "domain": "WORLD",
+      "title": "Six-state coverage",
+      "acceptance": "Use official polygons for MA NY VT CT RI NH; inventory all land and islands, not only city corridors",
+      "source_categories": [
+        "FG-A",
+        "DEM",
+        "BND",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "WORLD-02",
+      "domain": "WORLD",
+      "title": "Earth model",
+      "acceptance": "WGS84/ECEF/local-tangent transforms with origin rebasing; no Boston flat projection stretched across New York",
+      "source_categories": [
+        "FG-A",
+        "DEM",
+        "BND",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "WORLD-03",
+      "domain": "WORLD",
+      "title": "Vertical datum",
+      "acceptance": "Record ellipsoid/orthometric datum/geoid conversion and units per source; holdout checks before runtime import",
+      "source_categories": [
+        "FG-A",
+        "DEM",
+        "BND",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [
+        "Saved/Validation/ReliefCoastAsphalt-20261215/release.json"
+      ],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "relief_coast_scope_note": "Partial summit/LOD, unchanged-datum and coastal visual evidence; whole-domain acceptance remains open. No status upgrade."
+    },
+    {
+      "id": "WORLD-04",
+      "domain": "WORLD",
+      "title": "Terrain resolution",
+      "acceptance": "Proposed base DEM at most 30m spacing and airport/Boston core at most 10m where available; disclose missing finer sources",
+      "source_categories": [
+        "FG-A",
+        "DEM",
+        "BND",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [
+        "Saved/Validation/ReliefCoastAsphalt-20261215/release.json"
+      ],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "SceneryRuntime/Massachusetts/elevation/index.json",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding.",
+      "relief_coast_scope_note": "Partial summit/LOD, unchanged-datum and coastal visual evidence; whole-domain acceptance remains open. No status upgrade."
+    },
+    {
+      "id": "WORLD-05",
+      "domain": "WORLD",
+      "title": "Seams and LOD",
+      "acceptance": "Adjacent tile heights agree within 0.25m after conversion and no cracks during LOD/rebase transitions",
+      "source_categories": [
+        "FG-A",
+        "DEM",
+        "BND",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [
+        "Saved/Validation/ReliefCoastAsphalt-20261215/release.json"
+      ],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "relief_coast_scope_note": "Partial summit/LOD, unchanged-datum and coastal visual evidence; whole-domain acceptance remains open. No status upgrade."
+    },
+    {
+      "id": "WORLD-06",
+      "domain": "WORLD",
+      "title": "Imagery",
+      "acceptance": "Capture acquisition date/resolution/license; regional base and Boston detail are separate quality tiers",
+      "source_categories": [
+        "FG-A",
+        "DEM",
+        "BND",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [
+        "Saved/Validation/MajorCities-20261215/release.json",
+        "REGIONAL-CITIES.md",
+        "Saved/Validation/AllTowns-20261215/release.json",
+        "TOWNS.md"
+      ],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "SceneryRuntime/Massachusetts/imagery/index.json",
+      "gap": "Existing MA aerial imagery retained. 8,323 original mapped ground atlases support towns, not regional photographic imagery. Coarse new road/coast textures remain visible."
+    },
+    {
+      "id": "WORLD-07",
+      "domain": "WORLD",
+      "title": "Water and coast",
+      "acceptance": "Water masks, rivers/lakes/islands and bridges do not turn into opaque cliffs or fill courtyards",
+      "source_categories": [
+        "FG-A",
+        "DEM",
+        "BND",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [
+        "Saved/Validation/RoadBridges-20261215/release.json",
+        "Saved/Validation/ReliefCoastAsphalt-20261215/release.json"
+      ],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "bridge_scope_note": "Partial bridge/road visual evidence only; inferred deck geometry, no new bridge collision, full water/coast and traffic/direction acceptance still open.",
+      "relief_coast_scope_note": "Partial summit/LOD, unchanged-datum and coastal visual evidence; whole-domain acceptance remains open. No status upgrade."
+    },
+    {
+      "id": "WORLD-08",
+      "domain": "WORLD",
+      "title": "Buildings and landmarks",
+      "acceptance": "Footprints/heights/holes/source dates accurate before facade detail; Boston density and Logan terminal counts reviewed",
+      "source_categories": [
+        "FG-A",
+        "DEM",
+        "BND",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [
+        "Saved/Validation/MajorCities-20261215/release.json",
+        "REGIONAL-CITIES.md",
+        "Saved/Validation/AllTowns-20261215/release.json",
+        "TOWNS.md",
+        "Saved/Validation/Density-20261216/release.json",
+        "DENSITY.md"
+      ],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineTerrainScenery.cpp",
+      "gap": "15,394,724 mapped building parts across six-state/QC polygons; 16,095 catalogue entries include hamlets/neighborhoods. Ten packaged town views reviewed. Generic facades and source/class-estimated heights, two unsupported offshore structures excluded; not every property or landmark independently verified. Adaptive optional mapped detail now passes paired desktop frame-time gates; physical VR cadence and full original acceptance remain open."
+    },
+    {
+      "id": "WORLD-09",
+      "domain": "WORLD",
+      "title": "Vegetation and season",
+      "acceptance": "Landcover-driven species/density/LOD with road/runway/water/building exclusions and seasonal changes",
+      "source_categories": [
+        "FG-A",
+        "DEM",
+        "BND",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [
+        "Saved/Validation/SnowPeaks-20261215/release.json"
+      ],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineVegetation.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding.",
+      "snow_scope_note": "Partial original winter summit cover; no measured snow depth or full season/vegetation acceptance."
+    },
+    {
+      "id": "WORLD-10",
+      "domain": "WORLD",
+      "title": "Collision alignment",
+      "acceptance": "Physics uses rendered terrain and runways with max proposed 0.1m local mismatch; preserve real datum uncertainty",
+      "source_categories": [
+        "FG-A",
+        "DEM",
+        "BND",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineTerrainScenery.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "WORLD-11",
+      "domain": "WORLD",
+      "title": "Coverage failures",
+      "acceptance": "Missing/corrupt tiles use explicit safe coarse fallback and diagnostics rather than silently flat terrain",
+      "source_categories": [
+        "FG-A",
+        "DEM",
+        "BND",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineTerrainElevation.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "WORLD-12",
+      "domain": "WORLD",
+      "title": "Storage and streaming",
+      "acceptance": "Per-tile checksums, manifests, selective offline packs, bounded cache and versioned data update/rollback",
+      "source_categories": [
+        "FG-A",
+        "DEM",
+        "BND",
+        "LOCAL"
+      ],
+      "milestone": "M1",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [
+        "Saved/Validation/MajorCities-20261215/release.json",
+        "REGIONAL-CITIES.md",
+        "Saved/Validation/AllTowns-20261215/release.json",
+        "TOWNS.md",
+        "Saved/Validation/Density-20261216/release.json",
+        "DENSITY.md"
+      ],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Tools/stage_massachusetts.py",
+      "gap": "85,125 native building tiles; all 121,565 staged files verified. Spatial buckets/bounded scene work passed four actual moving desktop flights without >50ms frames. Selective pack UI and full cache/update contracts remain partial. Adaptive optional mapped detail now passes paired desktop frame-time gates; physical VR cadence and full original acceptance remain open."
+    },
+    {
+      "id": "AIRPORT-01",
+      "domain": "AIRPORT",
+      "title": "Airport inventory",
+      "acceptance": "Import all in-scope facilities and identifiers from a fixed cycle; classify closed/private/heli/seaplane fields",
+      "source_categories": [
+        "FAA",
+        "FG-A"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AIRPORT-02",
+      "domain": "AIRPORT",
+      "title": "Runway geometry",
+      "acceptance": "Thresholds, displaced thresholds, headings, lengths, elevations, slopes and surfaces match source with stated uncertainty",
+      "source_categories": [
+        "FAA",
+        "FG-A"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AIRPORT-03",
+      "domain": "AIRPORT",
+      "title": "Taxiways and markings",
+      "acceptance": "Connected pavement, signs, hold-short lines and parking; taxi route does not cross grass unintentionally",
+      "source_categories": [
+        "FAA",
+        "FG-A"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AIRPORT-04",
+      "domain": "AIRPORT",
+      "title": "Airport buildings",
+      "acceptance": "Boston Logan terminals, tower and hangars use verified footprints/heights without random excessive density",
+      "source_categories": [
+        "FAA",
+        "FG-A"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AIRPORT-05",
+      "domain": "AIRPORT",
+      "title": "Lighting systems",
+      "acceptance": "Per-runway edge/end/threshold/centerline/approach/PAPI configuration and viewing colors use recorded airport data",
+      "source_categories": [
+        "FAA",
+        "FG-A"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineRunwayLights.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "AIRPORT-06",
+      "domain": "AIRPORT",
+      "title": "Ground starts",
+      "acceptance": "Cold/running parking/runway/approach starts avoid collisions and align gear with actual surface",
+      "source_categories": [
+        "FAA",
+        "FG-A"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlinePawn.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "AIRPORT-07",
+      "domain": "AIRPORT",
+      "title": "Ground operations",
+      "acceptance": "Parking brake, chocks, pushback/tow/service/refuel where supported; service state feeds aircraft state",
+      "source_categories": [
+        "FAA",
+        "FG-A"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AIRPORT-08",
+      "domain": "AIRPORT",
+      "title": "Airport acceptance",
+      "acceptance": "Day/night approach/taxi/takeoff/landing for each airport class and detailed hubs with ground contact logs",
+      "source_categories": [
+        "FAA",
+        "FG-A"
+      ],
+      "milestone": "M2",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "WEATHER-01",
+      "domain": "WEATHER",
+      "title": "Offline atmosphere editor",
+      "acceptance": "Editable pressure/temperature/visibility/cloud/wind layers with deterministic saved presets",
+      "source_categories": [
+        "FG-W",
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineWeatherMenu.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "WEATHER-02",
+      "domain": "WEATHER",
+      "title": "Wind and shear",
+      "acceptance": "Layered wind, gusts, turbulence and crosswind affect the same solver atmosphere used by visuals",
+      "source_categories": [
+        "FG-W",
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "FdmRuntime/backend.py",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "WEATHER-03",
+      "domain": "WEATHER",
+      "title": "Cloud and fog rendering",
+      "acceptance": "Consistent altitude bases/tops/visibility and no lighting discontinuity when entering cloud",
+      "source_categories": [
+        "FG-W",
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineWeather.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "WEATHER-04",
+      "domain": "WEATHER",
+      "title": "Rain and snow",
+      "acceptance": "Exterior particles, canopy droplets, audio and accumulation respond to intensity and relative motion",
+      "source_categories": [
+        "FG-W",
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineWeather.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "WEATHER-05",
+      "domain": "WEATHER",
+      "title": "Surface conditions",
+      "acceptance": "Wet/icy runway braking and rolling resistance modeled separately from visual wetness",
+      "source_categories": [
+        "FG-W",
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "WEATHER-06",
+      "domain": "WEATHER",
+      "title": "Icing support",
+      "acceptance": "Aircraft-specific accumulation, performance loss and anti-ice systems; absent support explicitly labeled",
+      "source_categories": [
+        "FG-W",
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "WEATHER-07",
+      "domain": "WEATHER",
+      "title": "Time and celestial state",
+      "acceptance": "Date/location/timezone/UTC map sun/moon/stars and day-night transitions reproducibly",
+      "source_categories": [
+        "FG-W",
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "WEATHER-08",
+      "domain": "WEATHER",
+      "title": "Season and visibility",
+      "acceptance": "Seasonal ground/foliage and fog/haze preserve contrast and georeferenced lighting",
+      "source_categories": [
+        "FG-W",
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "WEATHER-09",
+      "domain": "WEATHER",
+      "title": "Optional live weather",
+      "acceptance": "Explicit user-enabled fetch/cache/source age; offline fallback never blocks flight or silently changes scenario",
+      "source_categories": [
+        "FG-W",
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "WEATHER-10",
+      "domain": "WEATHER",
+      "title": "Weather tests",
+      "acceptance": "Calm/windy/storm/snow/low-visibility cross-state fixtures include measured FDM and rendered evidence",
+      "source_categories": [
+        "FG-W",
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "TRAFFIC-01",
+      "domain": "TRAFFIC",
+      "title": "Air traffic schedules",
+      "acceptance": "Airport-dependent departures/arrivals and enroute traffic with reproducible schedule seeds",
+      "source_categories": [
+        "FG-W",
+        "FG-A"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "TRAFFIC-02",
+      "domain": "TRAFFIC",
+      "title": "AI flight behavior",
+      "acceptance": "Performance-bounded climb/cruise/approach and coherent gear/lights; no teleport at tiles",
+      "source_categories": [
+        "FG-W",
+        "FG-A"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "TRAFFIC-03",
+      "domain": "TRAFFIC",
+      "title": "Traffic separation",
+      "acceptance": "Conflict/yield and runway occupancy prevent simultaneous takeoff/landing collisions in acceptance cases",
+      "source_categories": [
+        "FG-W",
+        "FG-A"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "TRAFFIC-04",
+      "domain": "TRAFFIC",
+      "title": "Road traffic",
+      "acceptance": "Moving cars follow eligible roads and preserve bridges/tunnels/direction; source gaps disclosed",
+      "source_categories": [
+        "FG-W",
+        "FG-A"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [
+        "Saved/Validation/RoadBridges-20261215/release.json"
+      ],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineRoadTraffic.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding.",
+      "bridge_scope_note": "Partial bridge/road visual evidence only; inferred deck geometry, no new bridge collision, full water/coast and traffic/direction acceptance still open."
+    },
+    {
+      "id": "TRAFFIC-05",
+      "domain": "TRAFFIC",
+      "title": "Ground agents",
+      "acceptance": "Airport vehicles respect taxi/runway boundaries and flight pause",
+      "source_categories": [
+        "FG-W",
+        "FG-A"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "TRAFFIC-06",
+      "domain": "TRAFFIC",
+      "title": "ATC interaction",
+      "acceptance": "Clearance/taxi/takeoff/approach/landing messages respond to actual flight/airport state",
+      "source_categories": [
+        "FG-W",
+        "FG-A"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "TRAFFIC-07",
+      "domain": "TRAFFIC",
+      "title": "Radio and ATC audio",
+      "acceptance": "Text/voice and frequency selection, subtitle/repeat and volume controls; no live network required for offline ATC",
+      "source_categories": [
+        "FG-W",
+        "FG-A"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "TRAFFIC-08",
+      "domain": "TRAFFIC",
+      "title": "Density and continuity",
+      "acceptance": "Adjustable density, offscreen streaming and despawn avoid performance spikes and ghost traffic",
+      "source_categories": [
+        "FG-W",
+        "FG-A"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineRoadTraffic.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "COMBAT-01",
+      "domain": "COMBAT",
+      "title": "Guns-only baseline",
+      "acceptance": "Player and opponent clean F-16 with no missiles/stores; easy nearby start and free-flight exit preserved",
+      "source_categories": [
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineEnemyF16.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "COMBAT-02",
+      "domain": "COMBAT",
+      "title": "Radar and visual acquisition",
+      "acceptance": "Detected contact, unlocked/locked world-view diamond and auto range scale tested across head angles",
+      "source_categories": [
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineDogfight.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "COMBAT-03",
+      "domain": "COMBAT",
+      "title": "Projectile physics",
+      "acceptance": "Inherit shooter velocity, gravity/drag/wind integration, swept collision and depth-tested tracers",
+      "source_categories": [
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineDogfight.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "COMBAT-04",
+      "domain": "COMBAT",
+      "title": "Opponent response",
+      "acceptance": "Visible bank/turn/pursuit/break and return fire; physical bounds documented separately from player FDM",
+      "source_categories": [
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineDogfight.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "COMBAT-05",
+      "domain": "COMBAT",
+      "title": "Encounter lifecycle",
+      "acceptance": "Ammo/health/victory/defeat/restart and paused/focus/menu invariants never leak stale shots or targets",
+      "source_categories": [
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineDogfight.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "COMBAT-06",
+      "domain": "COMBAT",
+      "title": "Test pilot",
+      "acceptance": "Acquire, lock, maneuver and fire via normal action mapping to win through genuine hits; fail if HUD/tracer/target absent",
+      "source_categories": [
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Tools/validate_player_experience.ps1",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "AUDIO-01",
+      "domain": "AUDIO",
+      "title": "Engine and airflow",
+      "acceptance": "Power/spool/airspeed/environment drives layered audio without sample discontinuities",
+      "source_categories": [
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineAircraftAudio.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "AUDIO-02",
+      "domain": "AUDIO",
+      "title": "Spatial audio",
+      "acceptance": "Exterior/inside attenuation, Doppler and occlusion consistent with vehicle and camera motion",
+      "source_categories": [
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AUDIO-03",
+      "domain": "AUDIO",
+      "title": "Systems and alerts",
+      "acceptance": "Gear/actuator/impact/warning/radio sounds correspond to actual events and priorities",
+      "source_categories": [
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "AUDIO-04",
+      "domain": "AUDIO",
+      "title": "Mix controls",
+      "acceptance": "Separate engine/weather/radio/UI volume, mute, pause fade and device-loss recovery",
+      "source_categories": [
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineAircraftAudio.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "AUDIO-05",
+      "domain": "AUDIO",
+      "title": "Audio acceptance",
+      "acceptance": "Finite unclipped output, quiet cold shutdown, no callback allocations/stalls and original/licensed sample provenance",
+      "source_categories": [
+        "FG-A",
+        "LOCAL"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineAircraftAudio.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "TOOLS-01",
+      "domain": "TOOLS",
+      "title": "Property inspection",
+      "acceptance": "Typed unit-tagged state tree and safe command API with subscriptions and finite-data validation",
+      "source_categories": [
+        "FG-F",
+        "FG-A"
+      ],
+      "milestone": "M6",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "TOOLS-02",
+      "domain": "TOOLS",
+      "title": "Replay and recording",
+      "acceptance": "Timestamped aircraft/controls/weather/AI state plus seeded events; pause/scrub/replay doesn't command live world",
+      "source_categories": [
+        "FG-F",
+        "FG-A"
+      ],
+      "milestone": "M6",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "TOOLS-03",
+      "domain": "TOOLS",
+      "title": "Save and restore",
+      "acceptance": "Versioned scenario includes aircraft configuration, route, systems, weather and state; incompatible save explains failure",
+      "source_categories": [
+        "FG-F",
+        "FG-A"
+      ],
+      "milestone": "M6",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "TOOLS-04",
+      "domain": "TOOLS",
+      "title": "Tutorials and checkrides",
+      "acceptance": "Scripted prompts tied to real actions; taxi/takeoff/navigation/approach/fault scenarios and scored outcomes",
+      "source_categories": [
+        "FG-F",
+        "FG-A"
+      ],
+      "milestone": "M6",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "TOOLS-05",
+      "domain": "TOOLS",
+      "title": "Aircraft packages",
+      "acceptance": "Version/capability/dependency/asset manifests and import validation; no untrusted script autoexecution",
+      "source_categories": [
+        "FG-F",
+        "FG-A"
+      ],
+      "milestone": "M6",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "TOOLS-06",
+      "domain": "TOOLS",
+      "title": "Scenery authoring",
+      "acceptance": "Documented geodata conversion/airport editing with unit/datum checks and reproducible asset build",
+      "source_categories": [
+        "FG-F",
+        "FG-A"
+      ],
+      "milestone": "M6",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "TOOLS-07",
+      "domain": "TOOLS",
+      "title": "Diagnostics and captures",
+      "acceptance": "Built-in screenshots, telemetry, input monitor, solver health and support bundle omit credentials/private data",
+      "source_categories": [
+        "FG-F",
+        "FG-A"
+      ],
+      "milestone": "M6",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Tools/validate_player_experience.ps1",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "TOOLS-08",
+      "domain": "TOOLS",
+      "title": "Accessibility/localization",
+      "acceptance": "Scalable UI, color-independent alerts, remapping and text externalization; test one alternate locale",
+      "source_categories": [
+        "FG-F",
+        "FG-A"
+      ],
+      "milestone": "M6",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "NETWORK-01",
+      "domain": "NETWORK",
+      "title": "Opt-in multiplayer",
+      "acceptance": "Disconnected local play remains complete; joining uses explicit connection configuration",
+      "source_categories": [
+        "FG-F",
+        "FG-W",
+        "FG-A"
+      ],
+      "milestone": "M6",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "NETWORK-02",
+      "domain": "NETWORK",
+      "title": "Replication",
+      "acceptance": "Timestamp interpolation, stale entity cleanup, aircraft identity and consistent pose conventions",
+      "source_categories": [
+        "FG-F",
+        "FG-W",
+        "FG-A"
+      ],
+      "milestone": "M6",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "NETWORK-03",
+      "domain": "NETWORK",
+      "title": "External flight services",
+      "acceptance": "VATSIM or equivalent compatibility is researched/tested separately; unavailable integration shown honestly",
+      "source_categories": [
+        "FG-F",
+        "FG-W",
+        "FG-A"
+      ],
+      "milestone": "M6",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "NETWORK-04",
+      "domain": "NETWORK",
+      "title": "External hardware and displays",
+      "acceptance": "Versioned telemetry/input protocol, multi-monitor frusta and synchronized views",
+      "source_categories": [
+        "FG-F",
+        "FG-W",
+        "FG-A"
+      ],
+      "milestone": "M6",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "NETWORK-05",
+      "domain": "NETWORK",
+      "title": "Security and lifecycle",
+      "acceptance": "Validate message sizes/types/senders, no implicit LAN listeners, timeout/reconnect without freeze",
+      "source_categories": [
+        "FG-F",
+        "FG-W",
+        "FG-A"
+      ],
+      "milestone": "M6",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "NETWORK-06",
+      "domain": "NETWORK",
+      "title": "Server compatibility",
+      "acceptance": "Document reference server/client versions and run actual two-client session before claiming support",
+      "source_categories": [
+        "FG-F",
+        "FG-W",
+        "FG-A"
+      ],
+      "milestone": "M6",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "PARITY-01",
+      "domain": "PARITY",
+      "title": "Aircraft class inventory",
+      "acceptance": "List fixed wing, rotorcraft, glider, lighter-than-air and spacecraft capabilities as separate open rows until supported",
+      "source_categories": [
+        "FG-W",
+        "FG-M"
+      ],
+      "milestone": "M7",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "PARITY-02",
+      "domain": "PARITY",
+      "title": "Carrier and refueling",
+      "acceptance": "Deck motion/catapult/arrest/refuel behavior where supported with explicit benchmark aircraft and scenario",
+      "source_categories": [
+        "FG-W",
+        "FG-M"
+      ],
+      "milestone": "M7",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "PARITY-03",
+      "domain": "PARITY",
+      "title": "Global versus regional scope",
+      "acceptance": "Six-state release distinguished from global scenery; worldwide equivalence remains unfulfilled unless demonstrated",
+      "source_categories": [
+        "FG-W",
+        "FG-M"
+      ],
+      "milestone": "M7",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "PARITY-04",
+      "domain": "PARITY",
+      "title": "Cross-platform inventory",
+      "acceptance": "Windows current; macOS/Linux builds stay open until packaged and tested rather than inferred from engine portability",
+      "source_categories": [
+        "FG-W",
+        "FG-M"
+      ],
+      "milestone": "M7",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "PARITY-05",
+      "domain": "PARITY",
+      "title": "Rendering architecture",
+      "acceptance": "Compare effective scene/lighting features without requiring FlightGear implementation or renderer internals",
+      "source_categories": [
+        "FG-W",
+        "FG-M"
+      ],
+      "milestone": "M7",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "PARITY-06",
+      "domain": "PARITY",
+      "title": "Extension compatibility",
+      "acceptance": "FlightGear aircraft/Nasal/property APIs are not silently claimed compatible; enumerate actual supported formats",
+      "source_categories": [
+        "FG-W",
+        "FG-M"
+      ],
+      "milestone": "M7",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "PARITY-07",
+      "domain": "PARITY",
+      "title": "Reference differential suite",
+      "acceptance": "Pin aircraft/data/version and run matched state/input/environment cases in both simulators",
+      "source_categories": [
+        "FG-W",
+        "FG-M"
+      ],
+      "milestone": "M7",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "PARITY-08",
+      "domain": "PARITY",
+      "title": "Parity closure",
+      "acceptance": "Every target ID has fresh build-specific evidence; unimplemented or blocked requirements prevent complete equivalence claim",
+      "source_categories": [
+        "FG-W",
+        "FG-M"
+      ],
+      "milestone": "M7",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "QUALITY-01",
+      "domain": "QUALITY",
+      "title": "Representative hardware",
+      "acceptance": "RTX5060 Laptop/8GB and32GB RAM measured at actual adapter1920x1080 settings; no software adapter acceptance",
+      "source_categories": [
+        "LOCAL"
+      ],
+      "milestone": "M7",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Tools/validate_player_experience.ps1",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "QUALITY-02",
+      "domain": "QUALITY",
+      "title": "Frame pacing",
+      "acceptance": "Proposed warmed median below16.7ms p95 below22ms p99 below33ms; no recurring250ms streaming stalls on60min route",
+      "source_categories": [
+        "LOCAL"
+      ],
+      "milestone": "M7",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "QUALITY-03",
+      "domain": "QUALITY",
+      "title": "Memory and cache",
+      "acceptance": "Proposed steady VRAM below7GB RAM below24GB with bounded caches; compare60min trend not startup snapshot",
+      "source_categories": [
+        "LOCAL"
+      ],
+      "milestone": "M7",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "QUALITY-04",
+      "domain": "QUALITY",
+      "title": "Thread ownership",
+      "acceptance": "Background workers only immutable data; game-thread scene/UObject commits budgeted and measured",
+      "source_categories": [
+        "LOCAL"
+      ],
+      "milestone": "M7",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Source/Flightline/FlightlineTerrainScenery.cpp",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "QUALITY-05",
+      "domain": "QUALITY",
+      "title": "Graphics regression",
+      "acceptance": "No fallback shaders, invalid UV metadata, wrong winding, z-fighting or scene effects painting over cockpit in inspected fixtures",
+      "source_categories": [
+        "LOCAL"
+      ],
+      "milestone": "M7",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Tools/validate_player_experience.ps1",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "QUALITY-06",
+      "domain": "QUALITY",
+      "title": "Long-route reliability",
+      "acceptance": "Cross all six state boundaries and dense/sparse/coastal/mountain tiles without solver loss, empty terrain or orphan AI",
+      "source_categories": [
+        "LOCAL"
+      ],
+      "milestone": "M7",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category"
+    },
+    {
+      "id": "QUALITY-07",
+      "domain": "QUALITY",
+      "title": "Freshness and reproducibility",
+      "acceptance": "Artifacts include source/binary/data hashes, timestamps, seeds, route and exact required-test identities",
+      "source_categories": [
+        "LOCAL"
+      ],
+      "milestone": "M7",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Tools/validate_unreal.ps1",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "QUALITY-08",
+      "domain": "QUALITY",
+      "title": "User workflow acceptance",
+      "acceptance": "Start, joystick detection, calibrate, Fly, pause, focus loss, menu, reset/retry, exit tested on packaged executable",
+      "source_categories": [
+        "LOCAL"
+      ],
+      "milestone": "M7",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Tools/validate_player_experience.ps1",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "QUALITY-09",
+      "domain": "QUALITY",
+      "title": "Failure accounting",
+      "acceptance": "Keep failed reports and reproduction steps; synthetic inputs never claimed physical movement; missing evidence remains open",
+      "source_categories": [
+        "LOCAL"
+      ],
+      "milestone": "M7",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Docs/FlightGear-Parity/VALIDATION.md",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "QUALITY-10",
+      "domain": "QUALITY",
+      "title": "Release handoff",
+      "acceptance": "Concise current status, remaining IDs, next milestone, controls/source ledger and runnable package delivered together",
+      "source_categories": [
+        "LOCAL"
+      ],
+      "milestone": "M7",
+      "priority": "required",
+      "status": "PARTIAL",
+      "evidence": [],
+      "origin": "Independent product requirement; source keys identify comparison category",
+      "implementation_hint": "Docs/DevelopmentHandoff/START-HERE.md",
+      "gap": "Existing source or historical evidence is present; full new acceptance and fresh package proof are outstanding."
+    },
+    {
+      "id": "VR-01",
+      "domain": "VR",
+      "title": "Wired Quest 3S PC-VR",
+      "acceptance": "Packaged Windows app renders immersive stereo on physical Quest 3S through USB Meta Link and Meta OpenXR; no standalone APK, wireless path or floating desktop screen substitutes.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-02",
+      "domain": "VR",
+      "title": "Runtime and plugin compatibility",
+      "acceptance": "Record and validate Unreal/OpenXR/plugin/Meta runtime/headset/driver versions; detect incompatible runtime without automatically changing global vendor settings.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-03",
+      "domain": "VR",
+      "title": "USB connection qualification",
+      "acceptance": "Document data-capable cable/port/hub and record Meta USB test; qualify USB 3.x wired target and report lower-rate/charge-only/disconnected cases.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-04",
+      "domain": "VR",
+      "title": "Explicit desktop and VR launch",
+      "acceptance": "Offer explicit mode/profile choice; packaged headset absence or Link failure yields paused desktop recovery or clear restart instructions without crashing or silently resuming.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-05",
+      "domain": "VR",
+      "title": "Independent six-DOF head pose",
+      "acceptance": "Tracked head/eye pose uses predicted runtime presentation transforms independently of solver/control state; physical head movement cannot steer or add flight forces.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-06",
+      "domain": "VR",
+      "title": "Physical cockpit scale and stereo eyes",
+      "acceptance": "Use runtime eye projections/offsets and calibrated metre scale; one-metre world-transform fixture within 1%, with actual-headset cockpit proportions and binocular depth reviewed.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-07",
+      "domain": "VR",
+      "title": "Seated origin and recenter",
+      "acceptance": "Seated height/forward calibration and recenter work via menu/key/joystick without moving aircraft or changing dynamics; handle runtime reference-space changes.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-08",
+      "domain": "VR",
+      "title": "Tracked-view comfort and desktop bindings",
+      "acceptance": "Do not clamp or smooth physical tracked pose with desktop limits; avoid artificial head bob; Q/A/M and desktop look cannot distort VR optical FOV, world scale or steering.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-09",
+      "domain": "VR",
+      "title": "Binocular cockpit and effects",
+      "acceptance": "Both eyes render cabin, glass, shadows, weather, terrain, traffic, enemy and depth-tested tracers correctly at legal poses without one-eye artifacts, holes or cockpit overlays.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-10",
+      "domain": "VR",
+      "title": "In-headset instrument legibility",
+      "acceptance": "Review gauges, radar, labels and warnings in physical Quest 3S at normal seated distance; record render/encode resolutions and provide seat adjustment or labeled magnifier.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-11",
+      "domain": "VR",
+      "title": "Stereo HUD and target registration",
+      "acceptance": "Per-eye HUD/diamond/lead cue remains registered to enemy under head translation and bank; collimation implemented or disclosed; no mono overlay or tracers over cockpit.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-12",
+      "domain": "VR",
+      "title": "Headset-visible menus and actions",
+      "acceptance": "Mission/weather/pause/health/recenter/Exit work in headset through joystick navigation/select/back; optional Touch ray uses same actions; normal play does not require headset removal.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-13",
+      "domain": "VR",
+      "title": "Joystick-first flight controls",
+      "acceptance": "Retain calibrated joystick axis signs, throttle pickup, trigger and keyboard fallback; tracked head or Touch controller motion does not steer by default.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-14",
+      "domain": "VR",
+      "title": "XR pause and trigger safety",
+      "acceptance": "Headset removal, lost tracking/focus/visibility, menus or Link loss pause simulation, clear controls and require readiness plus explicit Fly and trigger release before firing.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-15",
+      "domain": "VR",
+      "title": "Link and XR session recovery",
+      "acceptance": "Handle USB unplug/replug, sleep, runtime restart and stale pose/session handles without teleport/crash/orphans; restore paused valid session or offer safe restart; never auto-switch wireless.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-16",
+      "domain": "VR",
+      "title": "Headset audio routing",
+      "acceptance": "Route flight/radio/UI audio to selected headset with mute/levels and explicit desktop fallback; endpoint loss/recovery never resumes flight; no microphone permission required.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-17",
+      "domain": "VR",
+      "title": "Dedicated VR graphics profile",
+      "acceptance": "Maintain separate desktop/VR quality and validate D3D12/stereo/AA/Lumen/Nanite/glass compatibility; negotiate supported optimizations without requiring eye tracking.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-18",
+      "domain": "VR",
+      "title": "Native headset frame pacing",
+      "acceptance": "Qualify runtime-supported 72 Hz baseline or approved replacement; proposed CPU/GPU p95 <=12.5 ms each and p99 <=13.89 ms at 72 Hz; optional 90 Hz uses 10.0/11.11 ms; distinguish ASW half-rate.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-19",
+      "domain": "VR",
+      "title": "Link transport and VR endurance",
+      "acceptance": "Run 60-minute wired physical-headset route with weather/combat/head motion; record cable/encode/compression/memory, <1% warmed missed app frames and at most two consecutive misses; latency calibration remains D-010.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "VR-20",
+      "domain": "VR",
+      "title": "Physical-headset release gate",
+      "acceptance": "Quest 3S USB packaged evidence, per-eye captures, actual joystick/head movement, human comfort/legibility review and versioned performance logs required; desktop/editor/mocks never close VR alone.",
+      "source_categories": [
+        "META-LINK",
+        "EPIC-XR",
+        "LOCAL"
+      ],
+      "milestone": "MVR",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested Quest 3S USB Link extension, 2026-12-13; independent Flightline targets, not a FlightGear parity claim",
+      "gap": "Requirements only; no XR implementation or physical headset validation completed."
+    },
+    {
+      "id": "MARINE-01",
+      "domain": "MARINE",
+      "title": "Docked Boston cruise ship",
+      "acceptance": "At least one recognizable modern cruise ship is moored at a verified Flynn Cruiseport berth in the default Boston scene, visible during a normal Logan departure without searching far offshore.",
+      "source_categories": [
+        "USER-MARINE",
+        "MAR-PORT"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested18December2026 product extension; not a claim about FlightGear implementation.",
+      "implementation_hint": "Specifications/MARINE-TRAFFIC.md#marine-01",
+      "gap": "Specification only. No marine models, routes, runtime code or packaged acceptance added by this documentation update."
+    },
+    {
+      "id": "MARINE-02",
+      "domain": "MARINE",
+      "title": "Berth geography and scale",
+      "acceptance": "Use source-recorded WGS84 berth endpoints, orientation and vessel dimensions; the hull stays afloat beside the quay without intersecting land, piers, buildings or another ship.",
+      "source_categories": [
+        "USER-MARINE",
+        "MAR-PORT"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested18December2026 product extension; not a claim about FlightGear implementation.",
+      "implementation_hint": "Specifications/MARINE-TRAFFIC.md#marine-02",
+      "gap": "Specification only. No marine models, routes, runtime code or packaged acceptance added by this documentation update."
+    },
+    {
+      "id": "MARINE-03",
+      "domain": "MARINE",
+      "title": "Cruise and vessel visual models",
+      "acceptance": "Render curved hulls/bows/sterns, coherent decks/bridge/funnels, lifeboats, windows, surface materials and night appearance from credited references and compatible assets; inspect close and aerial LODs.",
+      "source_categories": [
+        "USER-MARINE",
+        "MAR-PORT"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested18December2026 product extension; not a claim about FlightGear implementation.",
+      "implementation_hint": "Specifications/MARINE-TRAFFIC.md#marine-03",
+      "gap": "Specification only. No marine models, routes, runtime code or packaged acceptance added by this documentation update."
+    },
+    {
+      "id": "MARINE-04",
+      "domain": "MARINE",
+      "title": "Visible harbor traffic mix",
+      "acceptance": "Default Boston harbor includes at least eight additional civilian vessels with at least four moving at startup; include ferry, tug, cargo and recreational archetypes in plausible water locations.",
+      "source_categories": [
+        "USER-MARINE",
+        "MAR-PORT"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested18December2026 product extension; not a claim about FlightGear implementation.",
+      "implementation_hint": "Specifications/MARINE-TRAFFIC.md#marine-04",
+      "gap": "Specification only. No marine models, routes, runtime code or packaged acceptance added by this documentation update."
+    },
+    {
+      "id": "MARINE-05",
+      "domain": "MARINE",
+      "title": "Water-valid marine routes",
+      "acceptance": "Moving vessels follow versioned offline water routes with verified channel/bridge/shore clearance and source-backed operating areas; no routes cross islands, quays, runways or nonnavigable polygons.",
+      "source_categories": [
+        "USER-MARINE",
+        "MAR-PORT"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested18December2026 product extension; not a claim about FlightGear implementation.",
+      "implementation_hint": "Specifications/MARINE-TRAFFIC.md#marine-05",
+      "gap": "Specification only. No marine models, routes, runtime code or packaged acceptance added by this documentation update."
+    },
+    {
+      "id": "MARINE-06",
+      "domain": "MARINE",
+      "title": "Continuous vessel motion and separation",
+      "acceptance": "Vessels follow arc-length routes with bounded speed, acceleration and turn rate; yield/hold maintains hull clearance; offscreen streaming and route cycling never visibly teleport or reset heading.",
+      "source_categories": [
+        "USER-MARINE",
+        "MAR-PORT"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested18December2026 product extension; not a claim about FlightGear implementation.",
+      "implementation_hint": "Specifications/MARINE-TRAFFIC.md#marine-06",
+      "gap": "Specification only. No marine models, routes, runtime code or packaged acceptance added by this documentation update."
+    },
+    {
+      "id": "MARINE-07",
+      "domain": "MARINE",
+      "title": "Wakes and water contact",
+      "acceptance": "Moving vessels generate coherent speed-dependent stern/bow wakes that follow recent paths, fade smoothly and remain above the correct local water surface; docked/stopped craft have no persistent propulsion wake.",
+      "source_categories": [
+        "USER-MARINE",
+        "MAR-PORT"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested18December2026 product extension; not a claim about FlightGear implementation.",
+      "implementation_hint": "Specifications/MARINE-TRAFFIC.md#marine-07",
+      "gap": "Specification only. No marine models, routes, runtime code or packaged acceptance added by this documentation update."
+    },
+    {
+      "id": "MARINE-08",
+      "domain": "MARINE",
+      "title": "Vessel and port night lighting",
+      "acceptance": "Vessel-type reference-backed port/starboard/stern/mast/deck lighting and terminal illumination remain legible at night with bounded emissive intensity and distance LOD.",
+      "source_categories": [
+        "USER-MARINE",
+        "MAR-PORT"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested18December2026 product extension; not a claim about FlightGear implementation.",
+      "implementation_hint": "Specifications/MARINE-TRAFFIC.md#marine-08",
+      "gap": "Specification only. No marine models, routes, runtime code or packaged acceptance added by this documentation update."
+    },
+    {
+      "id": "MARINE-09",
+      "domain": "MARINE",
+      "title": "Offline lifecycle and reproducibility",
+      "acceptance": "Ships/routes/assets run entirely offline with seeded traffic state, independent entity IDs and versioned data; flight pause freezes ships/wakes and streaming preserves state without changing aircraft, combat or joystick authority.",
+      "source_categories": [
+        "USER-MARINE",
+        "MAR-PORT"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested18December2026 product extension; not a claim about FlightGear implementation.",
+      "implementation_hint": "Specifications/MARINE-TRAFFIC.md#marine-09",
+      "gap": "Specification only. No marine models, routes, runtime code or packaged acceptance added by this documentation update."
+    },
+    {
+      "id": "MARINE-10",
+      "domain": "MARINE",
+      "title": "Marine rendering and frame budgets",
+      "acceptance": "Use bounded active sets, shared materials/instancing and screen-size LOD; retain current desktop/VR pacing and scenery, measuring real moving flight through Boston harbor with marine traffic.",
+      "source_categories": [
+        "USER-MARINE",
+        "MAR-PORT"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested18December2026 product extension; not a claim about FlightGear implementation.",
+      "implementation_hint": "Specifications/MARINE-TRAFFIC.md#marine-10",
+      "gap": "Specification only. No marine models, routes, runtime code or packaged acceptance added by this documentation update."
+    },
+    {
+      "id": "MARINE-11",
+      "domain": "MARINE",
+      "title": "Marine acceptance evidence",
+      "acceptance": "Tie native logic, route/asset audits, actual rendered dock/traffic/wake/day/night/low/high-angle captures, moving-flight timing and USB ownership checks to the exact package and data identities before claiming implementation complete.",
+      "source_categories": [
+        "USER-MARINE",
+        "MAR-PORT"
+      ],
+      "milestone": "M5",
+      "priority": "required",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested18December2026 product extension; not a claim about FlightGear implementation.",
+      "implementation_hint": "Specifications/MARINE-TRAFFIC.md#marine-11",
+      "gap": "Specification only. No marine models, routes, runtime code or packaged acceptance added by this documentation update."
+    },
+    {
+      "id": "MARINE-12",
+      "domain": "MARINE",
+      "title": "Stable vessel water reflections",
+      "acceptance": "Optional later enhancement: render spatially registered vessel reflections on water with documented coverage/fallback and independent desktop/Quest performance and shimmer validation; do not label environment-only reflections as vessel reflections.",
+      "source_categories": [
+        "USER-MARINE",
+        "MAR-PORT"
+      ],
+      "milestone": "M5",
+      "priority": "optional",
+      "status": "OPEN",
+      "evidence": [],
+      "origin": "User-requested18December2026 product extension; not a claim about FlightGear implementation.",
+      "implementation_hint": "Specifications/MARINE-TRAFFIC.md#marine-12",
+      "gap": "Specification only. No marine models, routes, runtime code or packaged acceptance added by this documentation update."
+    }
+  ],
+  "updated": "2026-12-18",
+  "extensions": [
+    {
+      "domain": "VR",
+      "requested": "2026-12-13",
+      "scope": "Physical Quest 3S wired USB Meta Link, Windows PC-VR/OpenXR",
+      "status": "requirements only"
+    },
+    {
+      "domain": "MARINE",
+      "requested": "2026-12-18",
+      "scope": "Docked cruise ship at Flynn Cruiseport Boston and moving offline harbor vessels",
+      "requirements": 12,
+      "status": "requirements only",
+      "specification": "Specifications/MARINE-TRAFFIC.md"
+    }
+  ]
+}

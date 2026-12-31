@@ -1,0 +1,18 @@
+flowchart TD
+    Boot[Launch Windows package] --> Mode[GameMode selects Pawn and HUD]
+    Mode --> Init[Create components, load assets/preferences]
+    Init --> Solver[Bind loopback socket and launch solver process]
+    Init --> XR[Optional OpenXR initialization]
+    Solver --> Reset[Send reset request with reset ID]
+    Reset --> Check{Valid matching telemetry?}
+    Check -->|No| Paused[Remain paused; show status / retry]
+    Check -->|Yes| Ready[Ready and paused]
+    Ready --> Fly{Player resumes and input is allowed?}
+    Fly -->|Yes| Frame[Frame input and command processing]
+    Frame --> Physics[JSBSim fixed-step integration]
+    Physics --> State[Newest valid telemetry drives presentation]
+    State --> Frame
+    Frame -->|focus, device or solver fault| Paused
+    Ready --> Exit[Exit requested]
+    Frame --> Exit
+    Exit --> Stop[Restore VR overrides, release UI, send shutdown, stop owned solver]

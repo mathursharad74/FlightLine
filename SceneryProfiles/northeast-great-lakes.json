@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "northeast-great-lakes",
+  "regions": ["US-MA", "US-NY", "US-VT", "US-CT", "US-RI", "US-NH", "CA-QC", "CA-ON", "US-MI"],
+  "add_regions": ["CA-ON", "US-MI"],
+  "overture_release": "2026-11-18.0",
+  "terrain_coverage": "full-requested-regions",
+  "terrain_grid": {"arcseconds": 1, "points_per_tile": 451},
+  "buildings": {"minimum_area_m2": 12, "preserve_holes": true, "preserve_existing": true},
+  "airports": {"include_closed": false, "include_heliports": true, "include_seaplane_bases": true, "locator_enabled": true, "locator_range_m": 32186.88, "real_lights_follow_source": true},
+  "workers": {"acquisition": 3, "ground": 5, "bake": 3, "visuals": 3},
+  "staging_directory": "SceneryWork/northeast-great-lakes",
+  "canonical_build": "WindowsBuild-VR-Candidate",
+  "candidate_build": "WindowsBuild-GreatLakes-Candidate",
+  "rollback_build": "WindowsBuild-VR-Previous-GreatLakes-20261216",
+  "validation_directory": "Saved/Validation/GreatLakes-20261216"
+}

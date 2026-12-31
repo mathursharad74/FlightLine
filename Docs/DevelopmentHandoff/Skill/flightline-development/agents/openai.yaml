@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flightline Development"
+  short_description: "Build and validate the Flightline Unreal simulator"
+  default_prompt: "Use $flightline-development to continue the Windows simulator from its requirements, design, and validation handoff."

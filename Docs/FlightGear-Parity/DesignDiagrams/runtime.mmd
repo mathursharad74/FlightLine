@@ -1,0 +1,19 @@
+flowchart LR
+    Input[Joystick and keyboard] --> Pawn[AFlightlinePawn]
+    XR[Quest Link / OpenXR] --> View[Independent pilot camera]
+    Pawn -->|commands: loopback JSON UDP| Bridge[Python backend.py]
+    Bridge --> Solver[Compiled JSBSim]
+    Solver --> Bridge
+    Bridge -->|validated telemetry| Pawn
+    Pawn --> Cockpit[Cockpit and HUD]
+    Pawn --> Combat[Dogfight / projectile simulation]
+    Pawn --> Audio[Procedural aircraft audio]
+    Data[Local scenery files] --> Workers[Background preparation]
+    Workers --> World[Terrain, cities, roads and airports]
+    Pawn -->|position / weather / pause| World
+    Pawn --> View
+    View --> Render[Unreal renderer / RTX GPU]
+    World --> Render
+    Cockpit --> Render
+    Combat --> Render
+    Render --> Output[Desktop mirror / OpenXR compositor]

@@ -1,0 +1,58 @@
+{
+	"scope": "Actual Unreal stationary cockpit captures. Pixel deltas reported without asserting identical temporal rendering.",
+	"adapter": "NVIDIA GeForce RTX 5060 Laptop GPU",
+	"rhi": "D3D12",
+	"fixtures": [],
+	"captures": [
+		{
+			"file": "cockpit-forward.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 2540589851
+		},
+		{
+			"file": "cockpit-down.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 305889252
+		},
+		{
+			"file": "cockpit-right.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 1138312587
+		},
+		{
+			"file": "paused-repeat-0.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 2298120874
+		},
+		{
+			"file": "paused-repeat-1.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 2269254094,
+			"mean_absolute_rgb_byte_delta": 0.37288676697530859,
+			"changed_pixel_fraction": 0.54264949845679011,
+			"max_rgb_byte_delta": 101
+		},
+		{
+			"file": "paused-repeat-2.png",
+			"saved": true,
+			"width": 1920,
+			"height": 1080,
+			"crc32": 2255075502,
+			"mean_absolute_rgb_byte_delta": 0.40117669753086416,
+			"changed_pixel_fraction": 0.54696518132716054,
+			"max_rgb_byte_delta": 53
+		}
+	],
+	"elapsed_seconds": 24.821279998868704,
+	"gpu_timing_limit": "Missing or zero RHI cycles are omitted. Verify adapter and rendering settings in engine log; frame Dt includes game/render/vsync scheduling."
+}

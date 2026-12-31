@@ -1,0 +1,19 @@
+classDiagram
+    AFlightlinePawn *-- UFlightlineJoystick
+    AFlightlinePawn *-- UFlightlineCockpit
+    AFlightlinePawn *-- UFlightlineDogfight
+    AFlightlinePawn *-- UFlightlineRegionalTerrain
+    AFlightlinePawn *-- UFlightlineCityScenery
+    AFlightlinePawn *-- UFlightlineRouteGuides
+    AFlightlinePawn *-- UFlightlineAircraftAudio
+    AFlightlinePawn *-- UFlightlineWeather
+    AFlightlinePawn *-- UFlightlineMiniMap
+    AFlightlinePawn *-- UFlightlineValidationDriver
+    UFlightlineJoystick --> FFlightlineJoystickWorker : shared worker
+    FFlightlineJoystickWorker --> FFlightlineJoystickSample : produces
+    UFlightlineDogfight *-- FFlightlineDuel
+    FFlightlineDuel *-- FShot
+    UFlightlineAircraftAudio --> UFlightlineAircraftSoundWave
+    UFlightlineAircraftSoundWave *-- FFlightlineAudioSynth
+    UFlightlineCityScenery *-- FFlightlineDensityBudget
+    AFlightlinePawn --> FFlightlineSessionSettings : saves preferences

@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bs6lihg1wrhn8"
+
+[deps]
+
+files=["res://fdm/lib/numpy/_core/tests/data/umath-validation-set-arctanh.input.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-arctanh.output.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-arctanh.ulperrortol.translation"]
+
+source_file="res://fdm/lib/numpy/_core/tests/data/umath-validation-set-arctanh.csv"
+dest_files=["res://fdm/lib/numpy/_core/tests/data/umath-validation-set-arctanh.input.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-arctanh.output.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-arctanh.ulperrortol.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

@@ -1,0 +1,14 @@
+flowchart TD
+    Desktop[Desktop mode] -->|VR launch / F10| Request[Request OpenXR / enable HMD]
+    Request --> Active{Stereo session active?}
+    Active -->|No| Fallback[Paused desktop-safe fallback / status]
+    Active -->|Yes| Conditions{Tracked, focused and worn?}
+    Conditions -->|No| Wait[Paused; neutral controls; explicit resume]
+    Wait --> Conditions
+    Conditions -->|Yes| Ready[HMD camera ready; seated origin / recenter]
+    Ready --> Menu[VR menu / paused]
+    Menu -->|P or joystick resume| Flight[VR flight]
+    Flight -->|tracking / focus lost| Wait
+    Flight -->|menu| Menu
+    Flight -->|F10 / desktop selection| Restore[Disable HMD and restore tagged quality overrides]
+    Restore --> Desktop

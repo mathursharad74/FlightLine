@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant Device as Joystick worker
+    participant Pawn as Unreal pawn tick
+    participant Bridge as Python bridge
+    participant FDM as JSBSim
+    participant View as Cockpit / world / audio
+    Device-->>Pawn: latest timestamped sample
+    Pawn->>Pawn: focus/menu/device checks and axis ownership
+    Pawn->>Bridge: normalized controls, weather, paused flag
+    loop Target 120 Hz solver clock
+        Bridge->>FDM: apply controls; step only when unpaused
+        FDM-->>Bridge: aircraft state
+        Bridge-->>Pawn: telemetry plus reset acknowledgement
+    end
+    Pawn->>Pawn: sender, reset-ID and finite-value checks
+    Pawn->>View: accepted state, transform, instruments, surfaces

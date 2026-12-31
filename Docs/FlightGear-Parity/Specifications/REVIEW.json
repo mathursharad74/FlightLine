@@ -1,0 +1,33 @@
+{
+  "scope": "Document structure and trace integrity only; no simulator tests executed",
+  "passed": true,
+  "parent_count": 175,
+  "traced_parent_count": 175,
+  "individual_fixture_count": 175,
+  "system_requirement_count": 31,
+  "interface_contract_count": 10,
+  "verification_procedure_count": 27,
+  "unresolved_decision_count": 10,
+  "implementation_status_counts": {
+    "PARTIAL": 60,
+    "OPEN": 115
+  },
+  "errors": [],
+  "document_sha256": {
+    "AIRCRAFT.md": "a4f929382bc6ee405f85abf259293a08a95243d57d194cf462ca186c2dffcf9f",
+    "COCKPIT-AVIONICS.md": "c08a321e6e8d1587ee0d5ddff615266c6e1bf5a5541f72e1f3fda93cbfdb6c9c",
+    "COMBAT.md": "2e296b1580e64e845449c1fd6d6595ee7885d767be2fe94d3907bdb293501773",
+    "DECISIONS.md": "0cc4f92a897f8b893f309837772944e7c627e35dde1e67f891da6897041f3899",
+    "ENVIRONMENT-TRAFFIC.md": "61d678ef5b9586a55d456640c0ed24dbb73d2822944f5bb5830a26a160aae499",
+    "INDEX.md": "7111a6403223d79ebbce7f5c5f7cd1601f6032189eeb7c98ddd88202be24de00",
+    "INTERFACES.md": "a44d25f9c847e1622561c62af9cc19adc151efaf4ff225d9e7a0771d4be7262c",
+    "MARINE-TRAFFIC.md": "88005989503b670d22b595d5fe7585186549e67d68a55ed3c4f957a1fdaf3e4d",
+    "PLATFORM-TOOLS.md": "556a0cd24f4d68d784459dd5c3e77bebef6bbb6e0d4efc14af9d9b16da131a5c",
+    "system-requirements.json": "2f5a0085bdb47a63e6104772c1fc470a12af9b2db5ce863dcda59ce61bc3bc73",
+    "SYSTEM.md": "e666cdb121b555cbf7df2cd27a851e79a34f29c982468c7d8504cb86705360ff",
+    "traceability.json": "c2a96a3e06f0e13e0cbec524d85df57c68607b3436af1beed7dbd1b2f256bd14",
+    "VERIFICATION.md": "01a701b9d83bcaca64c7e26c3354fe65dc10ea0b9ed05ed8d300e7d1a5b1421f",
+    "VR-QUEST-LINK.md": "4175c47340d53241b41dfb311000d7e5992c2326e28ad8b9f2559482a8dbb842",
+    "WORLD-AIRPORTS.md": "2fcdce975b4a9015cb7b766578356f56c1f2a12d11b0816531376064062a91fd"
+  }
+}

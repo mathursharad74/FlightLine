@@ -1,0 +1,97 @@
+{
+  "baseline_date": "2026-10-13",
+  "created_utc": "2026-10-14T03:32:06.7623316Z",
+  "scope": "Documentation snapshot. Existing game tests were not rerun for this handoff.",
+  "files": [
+    {
+      "source": "Saved/Automation/ReferenceCockpitRelease/index.json",
+      "snapshot": "Evidence/EditorAutomation.json",
+      "source_modified_utc": "2026-10-14T03:02:17.7949295Z",
+      "sha256": "D187208DD83CF9314FB3397DB8C4206A5CC50C5981F3ADD612FDE6044E3501D7"
+    },
+    {
+      "source": "FdmRuntime/validation-results.json",
+      "snapshot": "Evidence/Solver/validation-results.json",
+      "source_modified_utc": "2026-10-07T11:19:13.8544543Z",
+      "sha256": "213B3307D1F0F4390FF1D6C952AA6CD0BB65E7D06C0A1F4F2B2769E6EFB9AEBA"
+    },
+    {
+      "source": "FdmRuntime/transport-results.json",
+      "snapshot": "Evidence/Solver/transport-results.json",
+      "source_modified_utc": "2026-10-07T11:18:11.7040890Z",
+      "sha256": "0D81FF3E497E3B7EF2BDCF1259A4B7318EF9DE75B37A9D31D279DF74BA1F8583"
+    },
+    {
+      "source": "WindowsBuild/Flightline/Saved/Validation/unreal-cabin-gap-review.json",
+      "snapshot": "Evidence/Packaged/unreal-cabin-gap-review.json",
+      "source_modified_utc": "2026-10-14T03:04:32.0455456Z",
+      "sha256": "9D3DE2E7A40B8EE1C469C023D8610B39F3AA9C853DF9BE73B2EE8CE3B0220F35"
+    },
+    {
+      "source": "WindowsBuild/Flightline/Saved/Validation/unreal-motion-review.json",
+      "snapshot": "Evidence/Packaged/unreal-motion-review.json",
+      "source_modified_utc": "2026-10-14T03:05:07.0267630Z",
+      "sha256": "77EE9CEA9B9C7CE6679F31276AAA90E8A08EDBF4953F4A99A236960465BC74D1"
+    },
+    {
+      "source": "WindowsBuild/Flightline/Saved/Validation/unreal-capture-stability.json",
+      "snapshot": "Evidence/Packaged/unreal-capture-stability.json",
+      "source_modified_utc": "2026-10-14T03:05:34.6466423Z",
+      "sha256": "A00A8186B55D5E4B20AAA844E30110C3A269A7B5C52404FBD83BB77E57808555"
+    },
+    {
+      "source": "WindowsBuild/Flightline/Saved/Validation/unreal-performance.json",
+      "snapshot": "Evidence/Packaged/unreal-performance.json",
+      "source_modified_utc": "2026-10-14T03:06:09.3826917Z",
+      "sha256": "584188889EFBE3183C9693459480E3547FB3B3A8C994A7AAC5F6FFA63CECA972"
+    },
+    {
+      "source": "README.md",
+      "snapshot": "Evidence/SourceGuides/README.md",
+      "source_modified_utc": "2026-10-14T02:50:07.2813930Z",
+      "sha256": "3E44B0497F7C7D9070442257018A49FB032E865D44250FB7883F84CBAA4AB9A3"
+    },
+    {
+      "source": "VALIDATION.md",
+      "snapshot": "Evidence/SourceGuides/VALIDATION.md",
+      "source_modified_utc": "2026-10-14T03:14:52.9643253Z",
+      "sha256": "49E80F6B293712F2A5E7AE370F521F55FAC7A7DE6AEEECE85F4CF3AF03F69381"
+    },
+    {
+      "source": "C170-SOURCES.md",
+      "snapshot": "Evidence/SourceGuides/C170-SOURCES.md",
+      "source_modified_utc": "2026-10-07T04:49:28.5003277Z",
+      "sha256": "C37586F1A7CCEF7224B789DE7242128CDB403048648F879AFEA6786BB47E4E68"
+    },
+    {
+      "source": "C172-COCKPIT-REFERENCES.md",
+      "snapshot": "Evidence/SourceGuides/C172-COCKPIT-REFERENCES.md",
+      "source_modified_utc": "2026-10-14T02:50:07.2833940Z",
+      "sha256": "A06B5C9C26F2CBE1E842A712E78702DD3187F7131B818CD4C01465D40780E2EC"
+    },
+    {
+      "source": "SCENERY-PLAN.md",
+      "snapshot": "Evidence/SourceGuides/SCENERY-PLAN.md",
+      "source_modified_utc": "2026-10-13T10:47:29.7088627Z",
+      "sha256": "0BC2E4ED9513B5361FF632A3D10692BACB5455B537FC180B1C78F5FD72FDEF6D"
+    },
+    {
+      "source": "Tools/building-audit.md",
+      "snapshot": "Evidence/SourceGuides/building-audit.md",
+      "source_modified_utc": "2026-10-13T10:53:09.7706991Z",
+      "sha256": "869A50BB7894DDDD15F124231748CAF6D04420C2B468D96D881DEDED21551153"
+    },
+    {
+      "source": "Tools/building-correction-summary.json",
+      "snapshot": "Evidence/SourceGuides/building-correction-summary.json",
+      "source_modified_utc": "2026-10-13T10:52:15.5357908Z",
+      "sha256": "8CDC34B7019AEDEE1ED604A4714F7202E19B0DD647B84A5D35386B10E33DF64F"
+    },
+    {
+      "source": "Tools/COURTYARD-GEOMETRY.md",
+      "snapshot": "Evidence/SourceGuides/COURTYARD-GEOMETRY.md",
+      "source_modified_utc": "2026-10-13T10:50:26.7764636Z",
+      "sha256": "110BC4AD134884187A232E4C7E75CFFA6316CC19DD26E7EABA51A01DAD92C5B2"
+    }
+  ]
+}

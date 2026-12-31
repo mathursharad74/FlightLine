@@ -1,0 +1,12 @@
+from pathlib import Path
+r=Path(__file__).resolve().parents[1];p=r/'Tools/prepare_town_ground.py';s=p.read_text(encoding='utf-8-sig');s=s.replace("assert report['complete']","assert report['complete']\npartial='--partial' in sys.argv")
+s=s.replace("clip=shape(reg['query_union']);shapely.prepare(clip)","if partial and not all((s/'overture'/(reg['key']+'-'+kind+'.parquet')).exists() for kind in ['building','building_part']):continue\n clip=shape(reg['query_union']);shapely.prepare(clip)")
+s=s.replace("'occupied_building_tiles':len(occupied)","'occupied_keys':[list(k) for k in sorted(occupied)],'partial_scan':partial,'occupied_building_tiles':len(occupied)")
+s=s.replace("prior.update(tiles=", "prior.update(town_support_complete=not partial,tiles=")
+p.write_text(s,encoding='utf-8')
+p=r/'Tools/prepare_city_buildings.py';s=p.read_text(encoding='utf-8-sig');s=s.replace("S=R/'SourceAssets/RegionalCities';O=R/'SceneryRuntime/RegionalCities';", "S=R/'SourceAssets/RegionalCities';RuntimeO=R/'SceneryRuntime/RegionalCities';Shard=next((a.split('=',1)[1] for a in sys.argv if a.startswith('--shard=')),None);O=(R/'SourceAssets/RegionalTowns/Shards'/Shard) if Shard else RuntimeO;")
+s=s.replace("for root in [R/'SceneryRuntime/Northeast',O/'Ground']:","for root in [R/'SceneryRuntime/Northeast',RuntimeO/'Ground']:")
+s=s.replace("for reg in regions:\n clip=", "if Shard:regions=[q for q in regions if q['key']==Shard];assert len(regions)==1\nfor reg in regions:\n clip=")
+s=s.replace("for c in inv['cities']:","for c in ([] if Shard else inv['cities']):")
+s=s.replace("(S/'bake-report.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False),encoding='utf-8');", "\nif not Shard:(S/'bake-report.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False),encoding='utf-8');")
+p.write_text(s,encoding='utf-8')

@@ -1,0 +1,26 @@
+flowchart TD
+    subgraph GameProcess[Flightline Unreal process]
+        Joy[Dedicated FlightlineJoystickUSB thread: WinMM polling]
+        Sample[Latest sample and calibration centers: FCriticalSection]
+        GT[Game thread: input, solver IPC, actor state, menus, AI and scene commits]
+        Pool[Shared worker pool: terrain, cities, roads, traffic, vegetation and map preparation]
+        Future[TFuture readiness and prepared data handoff]
+        Params[Atomic audio parameters and pending gun pulse]
+        Audio[Engine audio render callback: synthesizer and PCM generation]
+        RT[Engine render thread: scene and render-command processing]
+        RHI[Engine RHI submission path: D3D12 commands and resource work]
+        Joy --> Sample --> GT
+        GT -->|schedule async preparation| Pool
+        Pool --> Future -->|consume ready result| GT
+        GT --> Params --> Audio
+        GT -->|scene updates and render commands| RT --> RHI
+    end
+    subgraph SolverProcess[Separate portable Python process]
+        Loop[backend.py serve loop: commands, pause/reset and target 120 Hz scheduling]
+        JSB[Compiled JSBSim called synchronously by the loop]
+        Loop --> JSB --> Loop
+    end
+    GT <-->|nonblocking loopback JSON UDP| Loop
+    RHI --> GPU[RTX GPU: asynchronous rendering and uploads]
+    GPU --> XR[External Meta / OpenXR compositor and Link delivery]
+    XR -->|head pose and readiness through engine XR APIs| GT

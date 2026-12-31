@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bbu5yc6wo21fn"
+
+[deps]
+
+files=["res://fdm/lib/numpy/_core/tests/data/umath-validation-set-log10.input.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-log10.output.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-log10.ulperrortol.translation"]
+
+source_file="res://fdm/lib/numpy/_core/tests/data/umath-validation-set-log10.csv"
+dest_files=["res://fdm/lib/numpy/_core/tests/data/umath-validation-set-log10.input.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-log10.output.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-log10.ulperrortol.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

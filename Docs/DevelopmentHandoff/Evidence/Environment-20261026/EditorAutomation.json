@@ -1,0 +1,304 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "BOSE-LENOVO-TST",
+			"instance": "C7E997B949980B756491EEA3D00C4DFA",
+			"instanceName": "BOSE-LENOVO-TST-34572",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (25H2) [10.0.26200.9457] ",
+			"model": "Default",
+			"gPU": "Intel(R) Graphics",
+			"cPUModel": "Intel(R) Core(TM) Ultra 9 386H",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.26-11.57.51",
+	"succeeded": 13,
+	"succeededWithWarnings": 1,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 3.6361651420593262,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "ProceduralTelemetry",
+			"fullTestPath": "Flightline.Audio.ProceduralTelemetry",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C7E997B949980B756491EEA3D00C4DFA"
+			],
+			"duration": 0.016102299094200134,
+			"dateTime": "2026.10.26-11.57.47",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Original synthesis: idle RMS 2372.2 PCM; peak 12968 PCM. Review: ../../../../../../Users/Bose/Documents/Codex/2026-10-06/i-x20/outputs/Flightline-Unreal/Saved/Validation/aircraft-audio-synthesis-review.wav",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.26-11.57.47"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "GaugeCalibration",
+			"fullTestPath": "Flightline.Cockpit.GaugeCalibration",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C7E997B949980B756491EEA3D00C4DFA"
+			],
+			"duration": 0.016822800040245056,
+			"dateTime": "2026.10.26-11.57.47",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OpaqueCabinCoverage",
+			"fullTestPath": "Flightline.Cockpit.OpaqueCabinCoverage",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C7E997B949980B756491EEA3D00C4DFA"
+			],
+			"duration": 0.20208889245986938,
+			"dateTime": "2026.10.26-11.57.47",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Coverage samples nine legal eye positions: 63 cabin rays and 108 side-window frame rays. Glass openings excluded. Frame rays use only frame/seal triangles. This is not proof for every angle or rendering condition.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.26-11.57.48"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RenderMeshIntegrity",
+			"fullTestPath": "Flightline.Cockpit.RenderMeshIntegrity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C7E997B949980B756491EEA3D00C4DFA"
+			],
+			"duration": 0.038921602070331573,
+			"dateTime": "2026.10.26-11.57.48",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Inspected 378 procedural components, 92855 vertices and 137285 triangles. This catches invalid topology and shading bases; visual capture still required for depth overlap, temporal artifacts and static imported meshes.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.26-11.57.48"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TelemetryResetAndIndependentView",
+			"fullTestPath": "Flightline.Pawn.TelemetryResetAndIndependentView",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C7E997B949980B756491EEA3D00C4DFA"
+			],
+			"duration": 3.1558430194854736,
+			"dateTime": "2026.10.26-11.57.48",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Warning",
+						"message": "LogHttp: HTTP request timed out after 3.00 seconds URL=https://www.google.com/generate_204",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.26-11.57.49"
+				}
+			],
+			"warnings": 1,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RoadSurfaceContact",
+			"fullTestPath": "Flightline.Scenery.RoadSurfaceContact",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C7E997B949980B756491EEA3D00C4DFA"
+			],
+			"duration": 0.014628902077674866,
+			"dateTime": "2026.10.26-11.57.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RoadTrafficMotion",
+			"fullTestPath": "Flightline.Scenery.RoadTrafficMotion",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C7E997B949980B756491EEA3D00C4DFA"
+			],
+			"duration": 0.018773499876260757,
+			"dateTime": "2026.10.26-11.57.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RunwayLightColors",
+			"fullTestPath": "Flightline.Scenery.RunwayLightColors",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C7E997B949980B756491EEA3D00C4DFA"
+			],
+			"duration": 0.018524900078773499,
+			"dateTime": "2026.10.26-11.57.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "VegetationMeshWinding",
+			"fullTestPath": "Flightline.Scenery.VegetationMeshWinding",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C7E997B949980B756491EEA3D00C4DFA"
+			],
+			"duration": 0.016727901995182037,
+			"dateTime": "2026.10.26-11.57.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "VegetationSourceMasks",
+			"fullTestPath": "Flightline.Scenery.VegetationSourceMasks",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C7E997B949980B756491EEA3D00C4DFA"
+			],
+			"duration": 0.01680469885468483,
+			"dateTime": "2026.10.26-11.57.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "VegetationUVStreaming",
+			"fullTestPath": "Flightline.Scenery.VegetationUVStreaming",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C7E997B949980B756491EEA3D00C4DFA"
+			],
+			"duration": 0.016536399722099304,
+			"dateTime": "2026.10.26-11.57.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "WeatherContract",
+			"fullTestPath": "Flightline.Scenery.WeatherContract",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C7E997B949980B756491EEA3D00C4DFA"
+			],
+			"duration": 0.017107702791690826,
+			"dateTime": "2026.10.26-11.57.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ElevationSampling",
+			"fullTestPath": "Flightline.Terrain.ElevationSampling",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C7E997B949980B756491EEA3D00C4DFA"
+			],
+			"duration": 0.070464298129081726,
+			"dateTime": "2026.10.26-11.57.51",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Suppressed expected ('Warning') level log message or higher matching 'ElevationSamplerFixture/missing.f32' 16 times.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": 0,
+					"timestamp": "2026.10.26-11.57.51"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RenderedTriangleConsistency",
+			"fullTestPath": "Flightline.Terrain.RenderedTriangleConsistency",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C7E997B949980B756491EEA3D00C4DFA"
+			],
+			"duration": 0.016818102449178696,
+			"dateTime": "2026.10.26-11.57.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

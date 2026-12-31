@@ -1,0 +1,81 @@
+# This authoring repository sits beside very large local packages and caches.
+# Keep new root-level data opt-in; source folders below are tracked normally.
+/*
+!/.gitignore
+!/.gitattributes
+!/AGENTS.md
+!/*.md
+!/*.txt
+!/*.uproject
+!/*.ps1
+!/*.cmd
+!/*.bat
+!/*.py
+!/*.sh
+!/Source/
+!/Config/
+!/Content/
+!/Build/
+!/FdmRuntime/
+!/Tools/
+!/Docs/
+!/SceneryProfiles/
+
+# Preserve every authored code file found among the geographic archives,
+# without uploading the archives themselves.
+!/SourceAssets/
+/SourceAssets/**
+!/SourceAssets/**/
+!/SourceAssets/**/*.py
+!/SourceAssets/**/*.ps1
+!/SourceAssets/**/*.cmd
+!/SourceAssets/**/*.bat
+!/SourceAssets/**/*.sh
+!/SourceAssets/**/*.cpp
+!/SourceAssets/**/*.h
+!/SourceAssets/**/*.cs
+!/SourceAssets/**/*.js
+!/SourceAssets/**/*.ts
+
+# Machine-installed third-party tools; not Flightline-authored source.
+/Tools/AWSCLI/
+/Tools/CityPython/
+/Tools/NSIS/
+/Tools/SkillPython/
+/Tools/GitHubCLI/
+/Tools/Development/admin-shell.json
+
+# Personal data, credentials and generated output at any depth.
+**/.aws/
+**/.codex/
+**/.env
+**/.env.*
+**/credentials
+**/hosts.yml
+**/dev-settings.json
+**/cloud-settings.json
+**/cloud-host-default.json
+**/Saved/
+**/Intermediate/
+**/Binaries/
+**/DerivedDataCache/
+**/__pycache__/
+**/node_modules/
+**/*.pyc
+**/*.pyo
+**/*.log
+**/*.tmp
+**/*.part
+**/*.pdb
+**/*.pem
+**/*.key
+**/*.pfx
+**/*.zip
+**/*.7z
+**/*.tar
+**/*.gz
+**/*.bak
+**/*~
+
+# Embedded Python requires its standard-library ZIP to start after a clone.
+!/FdmRuntime/python/python*.zip

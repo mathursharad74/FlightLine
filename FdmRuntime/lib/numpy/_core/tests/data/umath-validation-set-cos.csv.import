@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://lypqshwqdojq"
+
+[deps]
+
+files=["res://fdm/lib/numpy/_core/tests/data/umath-validation-set-cos.input.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-cos.output.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-cos.ulperrortol.translation"]
+
+source_file="res://fdm/lib/numpy/_core/tests/data/umath-validation-set-cos.csv"
+dest_files=["res://fdm/lib/numpy/_core/tests/data/umath-validation-set-cos.input.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-cos.output.translation", "res://fdm/lib/numpy/_core/tests/data/umath-validation-set-cos.ulperrortol.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
